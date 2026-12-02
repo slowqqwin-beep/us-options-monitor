@@ -1,62 +1,62 @@
 {
-  "as_of": "2026-12-01",
-  "generated_at_utc": "2026-12-01T16:23:26Z",
+  "as_of": "2026-12-02",
+  "generated_at_utc": "2026-12-02T12:33:44Z",
   "source": "yfinance",
   "vix": {
-    "vix": 19.62,
-    "vix_prev": 21.96,
-    "vix3m": 21.03,
-    "ratio": 0.933,
-    "vix_ma5": 24.1,
+    "vix": 19.39,
+    "vix_prev": 19.26,
+    "vix3m": 20.78,
+    "ratio": 0.9331,
+    "vix_ma5": 22.24,
     "light": "green",
     "right_pool_defensive": false
   },
-  "hurdle_half_year_pct": 2.11,
+  "hurdle_half_year_pct": 2.1,
   "hurdle_source": "^IRX/2",
   "slot_usd": 15519,
   "pillars": [
     {
       "ticker": "SMH",
       "as_of": "2026-12-01",
-      "close": 462.51,
-      "sma200": 526.27,
-      "vs_sma200_pct": -12.12,
-      "ret126_pct": -26.84,
-      "ret252_pct": 31.7,
-      "momentum_pct": 2.43,
+      "close": 467.13,
+      "sma200": 526.29,
+      "vs_sma200_pct": -11.24,
+      "ret126_pct": -26.11,
+      "ret252_pct": 33.01,
+      "momentum_pct": 3.45,
       "eligible": false
     },
     {
       "ticker": "DXJ",
       "as_of": "2026-12-01",
-      "close": 58.94,
+      "close": 59.07,
       "sma200": 57.05,
-      "vs_sma200_pct": 3.32,
-      "ret126_pct": 4.02,
-      "ret252_pct": 27.2,
-      "momentum_pct": 15.61,
+      "vs_sma200_pct": 3.55,
+      "ret126_pct": 4.25,
+      "ret252_pct": 27.48,
+      "momentum_pct": 15.87,
       "eligible": true
     },
     {
       "ticker": "XLE",
       "as_of": "2026-12-01",
-      "close": 63.21,
+      "close": 63.09,
       "sma200": 59.48,
-      "vs_sma200_pct": 6.27,
-      "ret126_pct": 10.5,
-      "ret252_pct": 43.75,
-      "momentum_pct": 27.13,
+      "vs_sma200_pct": 6.07,
+      "ret126_pct": 10.29,
+      "ret252_pct": 43.48,
+      "momentum_pct": 26.88,
       "eligible": true
     },
     {
       "ticker": "IAU",
       "as_of": "2026-12-01",
-      "close": 67.67,
+      "close": 67.8,
       "sma200": 82.37,
-      "vs_sma200_pct": -17.85,
-      "ret126_pct": -19.85,
-      "ret252_pct": -14.79,
-      "momentum_pct": -17.32,
+      "vs_sma200_pct": -17.69,
+      "ret126_pct": -19.69,
+      "ret252_pct": -14.62,
+      "momentum_pct": -17.15,
       "eligible": false
     },
     {
@@ -64,16 +64,16 @@
       "as_of": "2026-12-01",
       "close": 17.83,
       "sma200": 17.83,
-      "vs_sma200_pct": 0.01,
-      "ret126_pct": -0.81,
-      "ret252_pct": 34.74,
-      "momentum_pct": 16.97,
-      "eligible": true
+      "vs_sma200_pct": -0.02,
+      "ret126_pct": -0.83,
+      "ret252_pct": 34.71,
+      "momentum_pct": 16.94,
+      "eligible": false
     }
   ],
   "slots": [
     "XLE",
-    "PDBC",
-    "DXJ"
+    "DXJ",
+    null
   ]
 }

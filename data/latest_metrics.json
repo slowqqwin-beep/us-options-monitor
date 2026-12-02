@@ -1,49 +1,42 @@
 {
   "schema_version": "2.0",
-  "date": "2026-12-01",
-  "as_of": "2026-12-01 交易日 (抓取于 12-01 11:23 EST)",
-  "updated_at_utc": "2026-12-01T16:23:18Z",
+  "date": "2026-12-02",
+  "as_of": "2026-12-02 交易日 (抓取于 12-02 07:33 EST)",
+  "updated_at_utc": "2026-12-02T12:33:40Z",
   "stress_score": 21,
   "metrics": {
-    "vixeq_vix": 2.16,
-    "dspx": 37.6,
-    "nvda": 157.8,
-    "vix": 19.6,
-    "vvix": 92.5,
+    "vixeq_vix": 2.19,
+    "dspx": 37.9,
+    "nvda": 156.7,
+    "vix": 19.4,
+    "vvix": 89.9,
     "vix_vxv": 0.93,
-    "vix9d_vix": 1.02,
-    "skew": 148.5,
-    "eq_pc": 0.57,
-    "total_pc": 0.89,
-    "index_pc": 1.06,
-    "gex": 50.0,
-    "dealer_gamma": 3.7,
-    "net_delta": 41
+    "vix9d_vix": 1.0,
+    "skew": 152.6,
+    "eq_pc": 0.56,
+    "total_pc": 0.88,
+    "index_pc": 1.1,
+    "gex": 56.7,
+    "dealer_gamma": 4.2,
+    "net_delta": 46
   },
   "prev_metrics": {
-    "vixeq_vix": 2.04,
-    "dspx": 39.3,
-    "nvda": 152.6,
-    "vix": 22.0,
-    "vvix": 100.9,
-    "vix_vxv": 0.97,
-    "vix9d_vix": 1.04,
-    "skew": 148.5,
-    "eq_pc": 0.64,
-    "total_pc": 0.96,
-    "index_pc": 1.11,
-    "gex": 50.0,
-    "dealer_gamma": 3.7,
-    "net_delta": 41
+    "vixeq_vix": 2.2,
+    "dspx": 37.9,
+    "nvda": 156.7,
+    "vix": 19.3,
+    "vvix": 89.9,
+    "vix_vxv": 0.93,
+    "vix9d_vix": 1.01,
+    "skew": 152.6,
+    "eq_pc": 0.59,
+    "total_pc": 0.91,
+    "index_pc": 1.06,
+    "gex": 56.7,
+    "dealer_gamma": 4.2,
+    "net_delta": 46
   },
   "history_30d": [
-    {
-      "date": "2026-10-21",
-      "stress_score": 18,
-      "vix": 16.7,
-      "vix_vxv": 0.89,
-      "gex": 81.0
-    },
     {
       "date": "2026-10-22",
       "stress_score": 27,
@@ -243,9 +236,16 @@
     {
       "date": "2026-12-01",
       "stress_score": 21,
-      "vix": 19.6,
+      "vix": 19.3,
       "vix_vxv": 0.93,
-      "gex": 50.0
+      "gex": 56.7
+    },
+    {
+      "date": "2026-12-02",
+      "stress_score": 21,
+      "vix": 19.4,
+      "vix_vxv": 0.93,
+      "gex": 56.7
     }
   ],
   "sources": {
