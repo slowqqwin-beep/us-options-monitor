@@ -10,3 +10,4 @@
 {"date": "2026-12-02", "vix": 18.38, "vix3m": 20.25, "ratio": 0.9077, "light": "green", "slots": ["XLE", "PDBC", "DXJ"]}
 {"date": "2026-12-03", "vix": 18.78, "vix3m": 20.63, "ratio": 0.9103, "light": "green", "slots": ["XLE", "DXJ", null]}
 {"date": "2026-12-03", "vix": 18.46, "vix3m": 20.31, "ratio": 0.9089, "light": "green", "slots": ["XLE", "PDBC", "DXJ"]}
+{"date": "2026-12-04", "vix": 21.67, "vix3m": 22.54, "ratio": 0.9614, "light": "green", "slots": ["XLE", "DXJ", null]}
