@@ -360,6 +360,24 @@ def merge_history_preserving_values(path, new_hist):
     return merged
 
 
+STRESS_INDICATOR_WEIGHTS = {
+    "vixeq_vix": 18 * 0.45,
+    "dspx": 18 * 0.20,
+    "nvda": 18 * 0.35,
+    "vix": 24 * 0.55,
+    "vvix": 24 * 0.45,
+    "vix_vxv": 20 * 0.45,
+    "vix9d_vix": 20 * 0.35,
+    "skew": 20 * 0.20,
+    "eq_pc": 16 * 0.35,
+    "total_pc": 16 * 0.30,
+    "index_pc": 16 * 0.35,
+    "gex": 22 * 0.35,
+    "dealer_gamma": 22 * 0.40,
+    "net_delta": 22 * 0.25,
+}
+
+
 def score_fn(raw_m):
     m = {k: (NEUTRAL_ZERO[k] if raw_m.get(k) is None else float(raw_m[k])) for k in NEUTRAL_ZERO}
     has_vix = raw_m.get("vix") is not None
@@ -388,7 +406,30 @@ def score_fn(raw_m):
         0.25*(0 if raw_m.get("net_delta") is None else clamp01((30-m["net_delta"])/170))
     )
     pen = 5.5 if (has_vix and raw_m.get("vix_vxv") is not None and raw_m.get("dealer_gamma") is not None and m["vix"]>28 and m["vix_vxv"]>1 and m["dealer_gamma"]<0) else 0
-    return max(0, min(100, round(d1+d2+d3+d4+d5+pen)))
+    raw_score = max(0, min(100, round(d1+d2+d3+d4+d5+pen)))
+    active_weight = 0.0
+    missing = []
+    for k, w in STRESS_INDICATOR_WEIGHTS.items():
+        if raw_m.get(k) is None:
+            missing.append(k)
+        else:
+            active_weight += w
+    active_weight = round(active_weight, 2)
+    if active_weight >= 99.999:
+        scaled = raw_score
+        active_weight = 100.0
+    elif active_weight <= 0:
+        scaled = None
+    else:
+        scaled = int(round(raw_score / active_weight * 100))
+        scaled = max(0, min(100, scaled))
+    return {
+        "stress_score": scaled,
+        "stress_score_raw": raw_score,
+        "stress_coverage": active_weight,
+        "stress_missing": missing,
+    }
+
 
 def lookup_asof_with_date(series_dict, d):
     if not series_dict: return None, None
@@ -500,7 +541,20 @@ def run_self_test():
         "eq_pc": 0.72, "total_pc": 1.05, "index_pc": 1.15,
         "gex": -100.5, "dealer_gamma": -7.3, "net_delta": -110.0,
     }
-    assert score_fn({**base_14, **pz}) == 71
+    full_sc = score_fn({**base_14, **pz})
+    assert full_sc["stress_score"] == 71, full_sc
+    assert full_sc["stress_score_raw"] == 71, full_sc
+    assert full_sc["stress_coverage"] == 100, full_sc
+    cut = dict(base_14)
+    for k in ("gex", "dealer_gamma", "net_delta"):
+        cut[k] = None
+    cut_sc = score_fn({**cut, **pz})
+    assert cut_sc["stress_score_raw"] == 47, cut_sc
+    assert cut_sc["stress_coverage"] == 78, cut_sc
+    assert cut_sc["stress_score"] == 60, cut_sc
+    assert cut_sc["stress_missing"] == ["gex", "dealer_gamma", "net_delta"], cut_sc
+    print("[SELF-TEST] full", full_sc)
+    print("[SELF-TEST] without dealer", cut_sc)
     return {
         "schema_version": "2.1_pozsar",
         "date": "2026-12-08",
@@ -642,7 +696,16 @@ def main():
             "gex": gex_v, "dealer_gamma": dg_v, "net_delta": nd_v,
             **pz_vals,
         }
-        hist[d] = {"date": d, "srf_usage": srf_d, "stress_score": score_fn(dm), "metrics": dm}
+        sc = score_fn(dm)
+        hist[d] = {
+            "date": d,
+            "srf_usage": srf_d,
+            "stress_score": sc["stress_score"],
+            "stress_score_raw": sc["stress_score_raw"],
+            "stress_coverage": sc["stress_coverage"],
+            "stress_missing": sc["stress_missing"],
+            "metrics": dm,
+        }
 
     m = dict(hist[last_trade_date]["metrics"])
     src = {}
@@ -664,9 +727,18 @@ def main():
             if isinstance(ov.get(k), (int, float)):
                 m[k] = float(ov[k]); src[k] = "manual_institutional_override"
 
-    sc_val = score_fn(m)
+    sc = score_fn(m)
+    sc_val = sc["stress_score"]
     liq_reg = eval_pozsar_regime(m, latest_srf)
-    hist[last_trade_date] = {"date": last_trade_date, "srf_usage": latest_srf, "stress_score": sc_val, "metrics": m}
+    hist[last_trade_date] = {
+        "date": last_trade_date,
+        "srf_usage": latest_srf,
+        "stress_score": sc_val,
+        "stress_score_raw": sc["stress_score_raw"],
+        "stress_coverage": sc["stress_coverage"],
+        "stress_missing": sc["stress_missing"],
+        "metrics": m,
+    }
 
     sorted_days = sorted(hist.keys())
     prev_m = None
@@ -679,7 +751,15 @@ def main():
     if last_trade_date in hist:
         m = dict(hist[last_trade_date].get("metrics") or m)
         latest_srf = hist[last_trade_date].get("srf_usage", latest_srf)
-        sc_val = hist[last_trade_date].get("stress_score", sc_val)
+    sc = score_fn(m)
+    sc_val = sc["stress_score"]
+    if last_trade_date in hist:
+        hist[last_trade_date]["stress_score"] = sc["stress_score"]
+        hist[last_trade_date]["stress_score_raw"] = sc["stress_score_raw"]
+        hist[last_trade_date]["stress_coverage"] = sc["stress_coverage"]
+        hist[last_trade_date]["stress_missing"] = sc["stress_missing"]
+        hist[last_trade_date]["metrics"] = m
+        hist[last_trade_date]["srf_usage"] = latest_srf
     prev_m = None
     for k in reversed(sorted_days):
         if k < last_trade_date:
@@ -709,6 +789,9 @@ def main():
         "as_of": as_of_display,
         "updated_at_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "stress_score": sc_val,
+        "stress_score_raw": sc["stress_score_raw"],
+        "stress_coverage": sc["stress_coverage"],
+        "stress_missing": sc["stress_missing"],
         "liquidity_regime": liq_reg,
         "srf_usage": latest_srf,
         "metrics": m,
