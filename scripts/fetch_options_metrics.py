@@ -699,6 +699,100 @@ def eval_pozsar_regime(m, srf_usage, srf_stress_alert=None):
     if reds == 1 or warns >= 2: return "NEUTRAL"
     return "LOOSE"
 
+# Stage-3 buffer band, rule v1 (set after replaying VIX / VIX3M / VVIX daily closes from 2020):
+#   enter = VIX > 28, or stress score >= 65, or (dealer gamma < -2.0 and VVIX >= 110),
+#           or VIX/VXV >= 1.03, or VIX/VXV > 1.00 confirmed by at least one of
+#           VIX > 24 / VVIX >= 108 / dealer gamma < -1.0 / stress score >= 55
+#   hold  = stage 3 on the previous trading day, until VIX/VXV < 0.98 and VIX <= 26 and score < 58
+# A missing reading can never confirm an exit.
+STAGE3_RULE_VERSION = "v1_hysteresis"
+STAGE3_VIX_ENTER = 28.0
+STAGE3_SCORE_ENTER = 65
+STAGE3_DEALER_GAMMA_ENTER = -2.0
+STAGE3_VVIX_WITH_DEALER = 110.0
+STAGE3_VXV_ENTER_ALONE = 1.03
+STAGE3_VXV_INVERTED = 1.00
+STAGE3_CONFIRM_VIX = 24.0
+STAGE3_CONFIRM_VVIX = 108.0
+STAGE3_CONFIRM_DEALER_GAMMA = -1.0
+STAGE3_CONFIRM_SCORE = 55
+STAGE3_EXIT_VXV = 0.98
+STAGE3_EXIT_VIX = 26.0
+STAGE3_EXIT_SCORE = 58
+
+
+def _num_or_none(v):
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v)) else None
+
+
+def stage3_eval(m, score, prev_active):
+    """Stage-3 state for one day. m: metrics dict (None = missing); score: stress score or None;
+    prev_active: the state on the previous trading day (anything but True counts as not in stage 3)."""
+    m = m or {}
+    vix, vvix = _num_or_none(m.get("vix")), _num_or_none(m.get("vvix"))
+    vxv, dg = _num_or_none(m.get("vix_vxv")), _num_or_none(m.get("dealer_gamma"))
+    sc = _num_or_none(score)
+    confirm = (
+        (vix is not None and vix > STAGE3_CONFIRM_VIX)
+        or (vvix is not None and vvix >= STAGE3_CONFIRM_VVIX)
+        or (dg is not None and dg < STAGE3_CONFIRM_DEALER_GAMMA)
+        or (sc is not None and sc >= STAGE3_CONFIRM_SCORE)
+    )
+    inverted = vxv is not None and vxv > STAGE3_VXV_INVERTED
+    entry = (
+        (vix is not None and vix > STAGE3_VIX_ENTER)
+        or (sc is not None and sc >= STAGE3_SCORE_ENTER)
+        or (dg is not None and vvix is not None and dg < STAGE3_DEALER_GAMMA_ENTER and vvix >= STAGE3_VVIX_WITH_DEALER)
+        or (vxv is not None and vxv >= STAGE3_VXV_ENTER_ALONE)
+        or (inverted and confirm)
+    )
+    exit_ok = (
+        vxv is not None and vix is not None and sc is not None
+        and vxv < STAGE3_EXIT_VXV and vix <= STAGE3_EXIT_VIX and sc < STAGE3_EXIT_SCORE
+    )
+    held = (not entry) and prev_active is True and not exit_ok
+    return {
+        "active": bool(entry or held),
+        "entry": bool(entry),
+        "held": bool(held),
+        "exit_ok": bool(exit_ok),
+        "unconfirmed_inversion": bool(inverted and not entry),
+    }
+
+
+def stage3_legacy(m, score):
+    """The stateless trigger used before the buffer band (kept for the replay comparison only)."""
+    m = m or {}
+    vix, vvix = _num_or_none(m.get("vix")), _num_or_none(m.get("vvix"))
+    vxv, dg = _num_or_none(m.get("vix_vxv")), _num_or_none(m.get("dealer_gamma"))
+    sc = _num_or_none(score)
+    return bool(
+        (vix is not None and vix > 28.0)
+        or (vxv is not None and vxv > 1.00)
+        or (dg is not None and vvix is not None and dg < -2.0 and vvix >= 110.0)
+        or (sc is not None and sc >= 65)
+    )
+
+
+def apply_stage3_chain(hist):
+    """Walk the stored history oldest -> newest and write stage3_active into every row.
+    The oldest row is seeded with the state stored for it by an earlier run, so the chain does not
+    shift when old rows drop out of the file. Returns {date: detail}."""
+    details = {}
+    prev = None
+    for i, ds in enumerate(sorted(hist.keys())):
+        row = hist[ds]
+        if i == 0:
+            prev = row.get("stage3_active") if isinstance(row.get("stage3_active"), bool) else False
+        met = row.get("metrics") if isinstance(row.get("metrics"), dict) else {}
+        ev = stage3_eval(met, row.get("stress_score"), prev)
+        ev["prev_active"] = bool(prev)
+        row["stage3_active"] = ev["active"]
+        details[ds] = ev
+        prev = ev["active"]
+    return details
+
+
 def calc_net_delta(dg, vix_v, v_vxv, v9_v):
     term_peak = max(v_vxv or 0.95, v9_v or 0.95)
     vp = max(0.0, (vix_v or 20.0) - 20.0) * 2.5 + max(0.0, term_peak - 0.98) * 90.0
@@ -744,10 +838,33 @@ def run_self_test():
     assert srf_alert_asof(srf_t, "2026-12-02")[0] is False, "no red once today's usage is back under the threshold"
     assert srf_alert_asof({"2026-02-13": 0.0, "2026-02-17": 30.5, "2026-02-18": 0.0}, "2026-02-17")[0] is False
     assert eval_pozsar_regime(pz, 23.15, False) == "NEUTRAL" and eval_pozsar_regime(pz, 41.668, True) == "TIGHT"
+    calm = {"vix": 22.0, "vvix": 100.8, "vix_vxv": 1.01, "dealer_gamma": 2.7}
+    s3 = stage3_eval(calm, 38, False)
+    assert s3["active"] is False and s3["unconfirmed_inversion"] is True, "an unconfirmed 1.01 must not trigger stage 3"
+    assert stage3_legacy(calm, 38) is True
+    assert stage3_eval({**calm, "vix": 24.6}, 41, False)["entry"] is True, "1.01 confirmed by VIX > 24"
+    assert stage3_eval({**calm, "vix_vxv": 1.03}, 38, False)["entry"] is True, "1.03 enters on its own"
+    s3 = stage3_eval({**calm, "vix_vxv": 1.0, "vix": 23.8}, 32, True)
+    assert s3["active"] is True and s3["held"] is True and s3["entry"] is False
+    assert stage3_eval({**calm, "vix_vxv": 0.97}, 31, True)["active"] is False, "exit once all three conditions clear"
+    assert stage3_eval({**calm, "vix_vxv": 0.97, "vix": 26.5}, 31, True)["held"] is True
+    assert stage3_eval({**calm, "vix_vxv": 0.97}, 58, True)["held"] is True
+    assert stage3_eval({**calm, "vix_vxv": None}, 31, True)["held"] is True, "a missing reading never confirms an exit"
+    assert stage3_eval({**calm, "vix_vxv": 0.97}, 31, False)["active"] is False
+    chain = {
+        "2026-11-16": {"stress_score": 32, "metrics": {"vix": 22.9, "vvix": 114.2, "vix_vxv": 1.0, "dealer_gamma": 2.6}},
+        "2026-11-17": {"stress_score": 42, "metrics": {"vix": 25.5, "vvix": 121.3, "vix_vxv": 1.02, "dealer_gamma": 1.2}},
+        "2026-11-27": {"stress_score": 32, "metrics": {"vix": 23.8, "vvix": 107.8, "vix_vxv": 1.0, "dealer_gamma": 3.3}},
+        "2026-11-30": {"stress_score": 31, "metrics": {"vix": 22.0, "vvix": 100.9, "vix_vxv": 0.97, "dealer_gamma": 3.7}},
+    }
+    cd = apply_stage3_chain(chain)
+    assert [chain[k]["stage3_active"] for k in sorted(chain)] == [False, True, True, False], chain
+    assert cd["2026-11-27"]["held"] is True and cd["2026-11-27"]["prev_active"] is True
+    assert apply_stage3_chain({k: dict(v) for k, v in chain.items() if k >= "2026-11-27"})["2026-11-27"]["active"] is True, "seed from stored state"
     print("[SELF-TEST] full", full_sc)
     print("[SELF-TEST] without dealer", cut_sc)
     return {
-        "schema_version": "2.1_pozsar",
+        "schema_version": "2.2_pozsar",
         "date": "2026-12-08",
         "as_of": "2026-12-08 交易日 (Pozsar 自检包)",
         "updated_at_utc": "2026-12-09T00:00:00Z",
@@ -780,6 +897,29 @@ def run_srf_replay(start_date):
         print(f"{d}\t{obs[d]}\t{detail['latest_in_month_end_window']}\t{detail['days_over_in_lookback']}\t{detail['consecutive_days']}\t{alert}")
 
 
+def run_stage3_replay(history_path):
+    hist = {}
+    with open(history_path, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            row = json.loads(line)
+            if row.get("date"):
+                row.pop("stage3_active", None)  # replay from a clean seed
+                hist[row["date"]] = row
+    details = apply_stage3_chain(hist)
+    print(f"[STAGE3-REPLAY] rule={STAGE3_RULE_VERSION} rows={len(hist)} file={history_path}")
+    print("date\tvix\tvvix\tvix_vxv\tdealer_gamma\tscore\tlegacy\tnew\tentry\theld\tunconfirmed_inversion")
+    for ds in sorted(hist):
+        met = hist[ds].get("metrics") or {}
+        ev = details[ds]
+        print("\t".join(str(x) for x in (
+            ds, met.get("vix"), met.get("vvix"), met.get("vix_vxv"), met.get("dealer_gamma"), hist[ds].get("stress_score"),
+            stage3_legacy(met, hist[ds].get("stress_score")), ev["active"], ev["entry"], ev["held"], ev["unconfirmed_inversion"],
+        )))
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", default="data/latest_metrics.json")
@@ -787,10 +927,15 @@ def main():
     p.add_argument("--dealer-overrides", default="data/dealer_overrides.json")
     p.add_argument("--self-test", action="store_true")
     p.add_argument("--srf-replay", metavar="START_DATE")
+    p.add_argument("--stage3-replay", action="store_true")
     a = p.parse_args()
 
     if a.srf_replay:
         run_srf_replay(a.srf_replay)
+        return
+
+    if a.stage3_replay:
+        run_stage3_replay(a.history)
         return
 
     if a.self_test:
@@ -1000,9 +1145,23 @@ def main():
         hist[last_trade_date]["metrics"] = m
         hist[last_trade_date]["srf_usage"] = latest_srf
     prev_m = None
+    prev_day = None
     for k in reversed(sorted_days):
         if k < last_trade_date:
-            prev_m = hist[k].get("metrics"); break
+            prev_m = hist[k].get("metrics"); prev_day = k; break
+
+    stage3_details = apply_stage3_chain(hist)
+    s3 = stage3_details.get(last_trade_date) or {}
+    stage3_state = {
+        "rule_version": STAGE3_RULE_VERSION,
+        "active": s3.get("active"),
+        "entry": s3.get("entry"),
+        "held": s3.get("held"),
+        "exit_ok": s3.get("exit_ok"),
+        "unconfirmed_inversion": s3.get("unconfirmed_inversion"),
+        "prev_active": hist[prev_day].get("stage3_active") if prev_day else None,
+        "prev_date": prev_day,
+    }
 
     srf_alert, srf_detail = srf_alert_asof(srf_series_for_alert(fred_data), last_trade_date)
     if latest_srf is None:
@@ -1028,7 +1187,7 @@ def main():
     ny_abbr = ny_now.tzname() or 'ET'
     as_of_display = f"{last_trade_date} 交易日 (抓取于 {ny_now.strftime('%m-%d %H:%M')} {ny_abbr})"
     out_obj = {
-        "schema_version": "2.1_pozsar",
+        "schema_version": "2.2_pozsar",
         "date": last_trade_date,
         "as_of": as_of_display,
         "updated_at_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -1052,6 +1211,7 @@ def main():
         "pozsar_channels": {FRED_SERIES_IDS[k]: v for k, v in fred_channels.items()},
         "pozsar_obs_dates": latest_pozsar_obs,
         "dealer_obs_date": latest_dealer_obs if src.get("dealer_gamma") == "auto_squeezemetrics" else None,
+        "stage3_state": stage3_state,
     }
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(out_obj, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
