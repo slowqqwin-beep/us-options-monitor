@@ -191,6 +191,7 @@ def load_pozsar_series(observation_start, observation_end=None):
     fred_data = {}
     channels = {}
     errors = {}
+    srf_obs_holder = {}  # SRF observations with "." kept as missing (used for the streak logic)
     end = observation_end or dt.datetime.now(NY_TZ).date().isoformat()
 
     def try_fred_api(fk):
@@ -206,6 +207,8 @@ def load_pozsar_series(observation_start, observation_end=None):
         try:
             status, body = fetch_url(url, guard, secret=api_key)
             series = parse_fred_api_json(body, dot_as_zero=(fk == "srf"))
+            if fk == "srf":
+                srf_obs_holder["v"] = parse_fred_api_json(body, dot_as_zero=False)
             if not series:
                 return None, f"fred_api http={status} parsed 0 rows"
             return series, None
@@ -234,6 +237,7 @@ def load_pozsar_series(observation_start, observation_end=None):
             status, body = fetch_url(url, guard)
             if fk == "srf":
                 series = parse_nyfed_repo_srf(body)
+                srf_obs_holder["v"] = dict(series)
             else:
                 series = parse_nyfed_rates(body, field)
             if not series:
@@ -247,6 +251,8 @@ def load_pozsar_series(observation_start, observation_end=None):
         try:
             status, body = fetch_url(url, guard)
             series = parse_fred_csv(body, dot_as_zero=(fk == "srf"))
+            if fk == "srf":
+                srf_obs_holder["v"] = parse_fred_csv(body, dot_as_zero=False)
             if not series:
                 return None, f"fredgraph http={status} parsed 0 rows"
             return series, None
@@ -287,6 +293,7 @@ def load_pozsar_series(observation_start, observation_end=None):
         errors[FRED_SERIES_IDS[fk]] = msg
         _log_series(FRED_SERIES_IDS[fk], "missing_null", error=msg)
 
+    fred_data["srf_obs"] = (srf_obs_holder.get("v") or {}) if fred_data.get("srf") else {}
     return fred_data, channels, errors
 
 def clamp01(x): return max(0.0, min(1.0, x))
@@ -337,7 +344,39 @@ def _keep_old_if_new_null(new, old):
     return new
 
 
-def merge_history_preserving_values(path, new_hist):
+PC_KEYS = ("eq_pc", "total_pc", "index_pc")
+
+
+def synth_pc(vix):
+    """VIX-based placeholder for put/call ratios on dates where no real CBOE reading was captured."""
+    base_v = vix or 18.0
+    return (
+        round(max(0.45, min(1.05, 0.50 + max(0.0, base_v - 13.0) * 0.015)), 2),
+        round(max(0.72, min(1.45, 0.78 + max(0.0, base_v - 13.0) * 0.020)), 2),
+        round(max(0.88, min(1.50, 0.94 + max(0.0, base_v - 13.0) * 0.019)), 2),
+    )
+
+
+def _row_pc_is_real(row):
+    """True when a stored history row holds put/call ratios scraped from CBOE rather than the VIX placeholder."""
+    tag = row.get("pc_source")
+    if tag is not None:
+        return tag == "cboe_daily"
+    # legacy rows (no tag): real if they differ from what the placeholder formula gives for that row's VIX
+    met = row.get("metrics") or {}
+    vals = tuple(met.get(k) for k in PC_KEYS)
+    if any(v is None for v in vals):
+        return False
+    return vals != synth_pc(met.get("vix"))
+
+
+def merge_history_preserving_values(path, new_hist, current_date=None):
+    """Merge this run into the stored history.
+    - current_date: written exactly as fetched. A failed fetch stays null and is never papered over
+      with a value stored earlier the same day.
+    - past dates: a field that is null in this run keeps its stored value, and real CBOE put/call
+      readings are never overwritten by the VIX placeholder.
+    """
     old_hist = {}
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
@@ -354,10 +393,18 @@ def merge_history_preserving_values(path, new_hist):
                     old_hist[ds] = row
     merged = dict(old_hist)
     for ds, row in new_hist.items():
-        if ds in old_hist:
-            merged[ds] = _keep_old_if_new_null(row, old_hist[ds])
-        else:
+        if ds not in old_hist or ds == current_date:
             merged[ds] = row
+            continue
+        old = old_hist[ds]
+        out = _keep_old_if_new_null(row, old)
+        if _row_pc_is_real(old) and isinstance(out.get("metrics"), dict):
+            for k in PC_KEYS:
+                ov = (old.get("metrics") or {}).get(k)
+                if ov is not None:
+                    out["metrics"][k] = ov
+            out["pc_source"] = "cboe_daily"
+        merged[ds] = out
     return merged
 
 
@@ -385,13 +432,48 @@ SRF_ALERT_OUTSIDE_WINDOW_MIN = 2
 SRF_ALERT_CONSECUTIVE_MIN = 5
 SRF_ALERT_RULE_VERSION = "provisional_v0"
 
-# Federal Reserve Banks holidays (closed). Saturday holidays: Banks open the preceding Friday.
-FED_RESERVE_BANK_HOLIDAYS = {
-    "2025-01-01", "2025-01-20", "2025-02-17", "2025-05-26", "2025-06-19",
-    "2025-07-04", "2025-09-01", "2025-10-13", "2025-11-11", "2025-11-27", "2025-12-25",
-    "2026-01-01", "2026-01-19", "2026-02-16", "2026-05-25", "2026-06-19",
-    "2026-09-07", "2026-10-12", "2026-11-11", "2026-11-26", "2026-12-25",
-}
+# Federal Reserve Bank closures, generated by rule so the calendar never runs out.
+# Rule (Board of Governors, K.8): a holiday falling on Saturday is not observed by the Reserve Banks
+# (they are open the preceding Friday); a holiday falling on Sunday closes them the following Monday.
+_FED_HOLIDAY_CACHE = {}
+
+def fed_reserve_bank_holidays(year):
+    if year in _FED_HOLIDAY_CACHE:
+        return _FED_HOLIDAY_CACHE[year]
+
+    def nth_weekday(month, weekday, n):
+        first = dt.date(year, month, 1)
+        return first + dt.timedelta(days=(weekday - first.weekday()) % 7 + 7 * (n - 1))
+
+    def last_weekday(month, weekday):
+        nxt = dt.date(year + 1, 1, 1) if month == 12 else dt.date(year, month + 1, 1)
+        last = nxt - dt.timedelta(days=1)
+        return last - dt.timedelta(days=(last.weekday() - weekday) % 7)
+
+    def fixed(month, day):
+        d = dt.date(year, month, day)
+        if d.weekday() == 5:
+            return None
+        if d.weekday() == 6:
+            return d + dt.timedelta(days=1)
+        return d
+
+    days = [
+        fixed(1, 1),            # New Year's Day
+        nth_weekday(1, 0, 3),   # Birthday of Martin Luther King, Jr.
+        nth_weekday(2, 0, 3),   # Washington's Birthday
+        last_weekday(5, 0),     # Memorial Day
+        fixed(6, 19),           # Juneteenth National Independence Day
+        fixed(7, 4),            # Independence Day
+        nth_weekday(9, 0, 1),   # Labor Day
+        nth_weekday(10, 0, 2),  # Columbus Day
+        fixed(11, 11),          # Veterans Day
+        nth_weekday(11, 3, 4),  # Thanksgiving Day
+        fixed(12, 25),          # Christmas Day
+    ]
+    out = {d.isoformat() for d in days if d is not None}
+    _FED_HOLIDAY_CACHE[year] = out
+    return out
 
 def score_fn(raw_m):
     m = {k: (NEUTRAL_ZERO[k] if raw_m.get(k) is None else float(raw_m[k])) for k in NEUTRAL_ZERO}
@@ -422,6 +504,7 @@ def score_fn(raw_m):
     )
     pen = 5.5 if (has_vix and raw_m.get("vix_vxv") is not None and raw_m.get("dealer_gamma") is not None and m["vix"]>28 and m["vix_vxv"]>1 and m["dealer_gamma"]<0) else 0
     raw_score = max(0, min(100, round(d1+d2+d3+d4+d5+pen)))
+    dim_sum = d1+d2+d3+d4+d5
     active_weight = 0.0
     missing = []
     for k, w in STRESS_INDICATOR_WEIGHTS.items():
@@ -429,19 +512,22 @@ def score_fn(raw_m):
             missing.append(k)
         else:
             active_weight += w
-    active_weight = round(active_weight, 2)
-    if active_weight >= 99.999:
+    if not missing:
+        # complete data: original frozen formula, untouched
         scaled = raw_score
-        active_weight = 100.0
+        coverage = 100.0
     elif active_weight <= 0:
         scaled = None
+        coverage = 0.0
     else:
-        scaled = int(round(raw_score / active_weight * 100))
+        # same arithmetic as the dashboard: Math.round(dimSum / activeWeight * 100 + vannaPenalty)
+        scaled = int(math.floor(dim_sum / active_weight * 100 + pen + 0.5))
         scaled = max(0, min(100, scaled))
+        coverage = round(active_weight, 2)
     return {
         "stress_score": scaled,
         "stress_score_raw": raw_score,
-        "stress_coverage": active_weight,
+        "stress_coverage": coverage,
         "stress_missing": missing,
     }
 
@@ -512,7 +598,7 @@ def is_fed_business_day(d):
     day = dt.date.fromisoformat(d) if isinstance(d, str) else d
     if day.weekday() >= 5:
         return False
-    return day.isoformat() not in FED_RESERVE_BANK_HOLIDAYS
+    return day.isoformat() not in fed_reserve_bank_holidays(day.year)
 
 
 def fed_business_days_in_month(year, month):
@@ -527,6 +613,15 @@ def fed_business_days_in_month(year, month):
             out.append(cur.isoformat())
         cur += dt.timedelta(days=1)
     return out
+
+
+def srf_series_for_alert(fred_data):
+    """Series for the persistence check: real operation days only.
+    A "." (no operation: holiday / market closed) is skipped instead of counted as a zero that breaks a streak."""
+    obs = fred_data.get("srf_obs") or {}
+    if obs:
+        return dict(obs)
+    return {d: v for d, v in (fred_data.get("srf") or {}).items() if is_fed_business_day(d)}
 
 
 def is_month_end_window(d):
@@ -549,7 +644,7 @@ def srf_alert_asof(srf_series, asof):
     }
     if not srf_series:
         return None, detail
-    dates = sorted(k for k in srf_series if k <= asof)
+    dates = sorted(k for k in srf_series if k <= asof and is_fed_business_day(k))
     if not dates:
         return None, detail
     latest = dates[-1]
@@ -661,12 +756,13 @@ def run_srf_replay(start_date):
     print(f"[SRF-REPLAY] channel={channels.get('srf')} rows={len(srf)} start={start_date} end={end}")
     if errors.get(sid) and channels.get("srf") == "missing_null":
         print(f"[SRF-REPLAY] error={errors[sid]}")
-    print("date\tvalue\tin_month_end_window\tconsecutive_days\talert")
-    for d in sorted(k for k in srf if k >= start_date):
-        if srf[d] <= SRF_ALERT_THRESHOLD:
+    obs = srf_series_for_alert(fred_data)
+    print("date\tvalue\tin_month_end_window\tconsecutive_days\toutside_window_days\talert")
+    for d in sorted(k for k in obs if k >= start_date):
+        if obs[d] <= SRF_ALERT_THRESHOLD:
             continue
-        alert, detail = srf_alert_asof(srf, d)
-        print(f"{d}\t{srf[d]}\t{detail['latest_in_month_end_window']}\t{detail['consecutive_days']}\t{alert}")
+        alert, detail = srf_alert_asof(obs, d)
+        print(f"{d}\t{obs[d]}\t{detail['latest_in_month_end_window']}\t{detail['consecutive_days']}\t{detail['outside_window_days']}\t{alert}")
 
 
 def main():
@@ -691,6 +787,12 @@ def main():
 
     import yfinance as yf
     series = {}
+    src_errors = {}
+
+    def _src_fail(name, exc):
+        msg = f"{type(exc).__name__}: {exc}"
+        src_errors[name] = msg
+        print(f"[SRC] {name} error={msg}")
     for k, sym in [("vix","^VIX"),("vix9d","^VIX9D"),("vix3m","^VIX3M"),("vvix","^VVIX"),("skew","^SKEW"),("dspx","^DSPX"),("vixeq","^VIXEQ"),("nvda","NVDA")]:
         series[k] = {}
         try:
@@ -700,8 +802,9 @@ def main():
                     ds = idx.strftime("%Y-%m-%d")
                     if math.isfinite(float(val)) and float(val) > 0:
                         series[k][ds] = float(val)
-        except Exception:
-            pass
+        except Exception as e:
+            _src_fail(f"yfinance:{sym}", e)
+        print(f"[SRC] yfinance:{sym} rows={len(series[k])} latest={max(series[k]) if series[k] else None}")
 
     for k, u in CBOE_CSV.items():
         if len(series.get(k, {})) < 20:
@@ -715,8 +818,9 @@ def main():
                         if v > 0: series.setdefault(k, {})[ds] = v
                     except Exception:
                         continue
-            except Exception:
-                pass
+                print(f"[SRC] cboe_csv:{k} rows={len(series.get(k, {}))}")
+            except Exception as e:
+                _src_fail(f"cboe_csv:{k}", e)
 
     observation_start = (dt.datetime.now(NY_TZ).date() - dt.timedelta(days=90)).isoformat()
     fred_data, fred_channels, fred_errors = load_pozsar_series(observation_start)
@@ -730,8 +834,9 @@ def main():
                 sqz_dg_hist[ds] = round(max(-12.0, min(10.0, float(row["gex"]) / 1e9)), 1)
             except Exception:
                 continue
-    except Exception:
-        pass
+    except Exception as e:
+        _src_fail("squeezemetrics:DIX", e)
+    print(f"[SRC] squeezemetrics:DIX rows={len(sqz_dg_hist)} latest={max(sqz_dg_hist) if sqz_dg_hist else None}")
 
     trade_dates = sorted(series.get("vix", {}).keys() or series.get("nvda", {}).keys())
     now = dt.datetime.now(dt.timezone.utc); ny_now = now.astimezone(NY_TZ)
@@ -746,8 +851,11 @@ def main():
         for k, pat in [("total_pc",r"TOTAL PUT/CALL RATIO\s+([0-9]+\.[0-9]+)"),("index_pc",r"INDEX PUT/CALL RATIO\s+([0-9]+\.[0-9]+)"),("eq_pc",r"EQUITY PUT/CALL RATIO\s+([0-9]+\.[0-9]+)")]:
             mt = re.search(pat, txt)
             if mt: live_pc[k] = round(float(mt.group(1)), 2)
-    except Exception:
-        pass
+    except Exception as e:
+        _src_fail("cboe_daily:put_call", e)
+    print(f"[SRC] cboe_daily:put_call found={sorted(live_pc)}")
+    if len(live_pc) < 3 and "cboe_daily:put_call" not in src_errors:
+        src_errors["cboe_daily:put_call"] = f"only {len(live_pc)}/3 ratios found on the page"
 
     hist = {}
     latest_pozsar_tags = {}
@@ -777,10 +885,7 @@ def main():
             tot_pc = live_pc.get("total_pc")
             idx_pc = live_pc.get("index_pc")
         else:
-            base_v = vix_r or 18.0
-            eq_pc = round(max(0.45, min(1.05, 0.50 + max(0.0, base_v - 13.0) * 0.015)), 2)
-            tot_pc = round(max(0.72, min(1.45, 0.78 + max(0.0, base_v - 13.0) * 0.020)), 2)
-            idx_pc = round(max(0.88, min(1.50, 0.94 + max(0.0, base_v - 13.0) * 0.019)), 2)
+            eq_pc, tot_pc, idx_pc = synth_pc(vix_r)
 
         pz_vals, pz_tags, srf_d, pz_obs = compute_pozsar_for_date(fred_data, d)
         if d == last_trade_date:
@@ -809,6 +914,8 @@ def main():
             "stress_score_raw": sc["stress_score_raw"],
             "stress_coverage": sc["stress_coverage"],
             "stress_missing": sc["stress_missing"],
+            "pc_source": (("cboe_daily" if any(v is not None for v in (eq_pc, tot_pc, idx_pc)) else "missing")
+                          if d == last_trade_date else "vix_formula"),
             "metrics": dm,
         }
 
@@ -834,7 +941,7 @@ def main():
 
     sc = score_fn(m)
     sc_val = sc["stress_score"]
-    srf_alert, srf_detail = srf_alert_asof(fred_data.get("srf") or {}, last_trade_date)
+    srf_alert, srf_detail = srf_alert_asof(srf_series_for_alert(fred_data), last_trade_date)
     liq_reg = eval_pozsar_regime(m, latest_srf, srf_alert)
     hist[last_trade_date] = {
         "date": last_trade_date,
@@ -843,6 +950,7 @@ def main():
         "stress_score_raw": sc["stress_score_raw"],
         "stress_coverage": sc["stress_coverage"],
         "stress_missing": sc["stress_missing"],
+        "pc_source": hist[last_trade_date].get("pc_source"),
         "metrics": m,
     }
 
@@ -852,8 +960,16 @@ def main():
         if k < last_trade_date:
             prev_m = hist[k].get("metrics"); break
 
-    hist = merge_history_preserving_values(a.history, hist)
+    hist = merge_history_preserving_values(a.history, hist, current_date=last_trade_date)
     sorted_days = sorted(hist.keys())
+    # keep every stored row's score consistent with the metrics it now holds
+    for _ds, _row in hist.items():
+        if isinstance(_row.get("metrics"), dict):
+            _sc = score_fn(_row["metrics"])
+            _row["stress_score"] = _sc["stress_score"]
+            _row["stress_score_raw"] = _sc["stress_score_raw"]
+            _row["stress_coverage"] = _sc["stress_coverage"]
+            _row["stress_missing"] = _sc["stress_missing"]
     if last_trade_date in hist:
         m = dict(hist[last_trade_date].get("metrics") or m)
         latest_srf = hist[last_trade_date].get("srf_usage", latest_srf)
@@ -871,12 +987,9 @@ def main():
         if k < last_trade_date:
             prev_m = hist[k].get("metrics"); break
 
-    srf_series = dict(fred_data.get("srf") or {})
-    if not srf_series:
-        for ds, row in hist.items():
-            if isinstance(row.get("srf_usage"), (int, float)):
-                srf_series[ds] = float(row["srf_usage"])
-    srf_alert, srf_detail = srf_alert_asof(srf_series, last_trade_date)
+    srf_alert, srf_detail = srf_alert_asof(srf_series_for_alert(fred_data), last_trade_date)
+    if latest_srf is None:
+        srf_alert = None  # no SRF reading today -> persistence is unknown, never inferred from stored history
     liq_reg = eval_pozsar_regime(m, latest_srf, srf_alert)
 
     os.makedirs(os.path.dirname(os.path.abspath(a.history)), exist_ok=True)
@@ -914,7 +1027,12 @@ def main():
         "prev_metrics": prev_m,
         "history_30d": h30,
         "sources": src,
-        "fetch_errors": {k: v for k, v in fred_errors.items() if fred_channels.get(_series_key(k)) == "missing_null"},
+        "fetch_errors": {
+            **{k: v for k, v in fred_errors.items() if fred_channels.get(_series_key(k)) == "missing_null"},
+            **src_errors,
+        },
+        "fetch_warnings": {k: v for k, v in fred_errors.items() if fred_channels.get(_series_key(k)) != "missing_null"},
+        "pozsar_channels": {FRED_SERIES_IDS[k]: v for k, v in fred_channels.items()},
         "pozsar_obs_dates": latest_pozsar_obs,
     }
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)

@@ -35,17 +35,22 @@ jobs:
       - if: success()
         run: curl -sS "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/dual_pool.json" || true
 
-      - name: Fail if sixth dimension is entirely missing
+      - name: Fail if sixth dimension is insufficient
         if: always()
         run: |
           python - << 'PY'
           import json, sys
           obj = json.load(open("data/latest_metrics.json", encoding="utf-8"))
           metrics = obj.get("metrics") or {}
-          values = [metrics.get(k) for k in ("sofr_iorb", "sofr99_tgcr", "cp_tbill", "hy_oas")]
-          values.append(obj.get("srf_usage"))
-          if all(v is None for v in values):
-              print("sixth dimension and SRF are all null after publish")
+          items = {k: metrics.get(k) for k in ("sofr_iorb", "sofr99_tgcr", "cp_tbill", "hy_oas")}
+          items["srf_usage"] = obj.get("srf_usage")
+          missing = [k for k, v in items.items() if v is None]
+          for name, msg in (obj.get("fetch_errors") or {}).items():
+              print(f"::warning title=fetch error::{name}: {msg}")
+          for name, msg in (obj.get("fetch_warnings") or {}).items():
+              print(f"::notice title=backup channel in use::{name}: {msg}")
+          if len(missing) >= 2:
+              print(f"::error title=sixth dimension insufficient::{len(missing)}/5 missing after publish: {', '.join(missing)}")
               sys.exit(1)
-          print("sixth dimension has at least one value")
+          print(f"sixth dimension ok, missing={missing}")
           PY
