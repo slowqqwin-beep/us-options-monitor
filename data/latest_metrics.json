@@ -1,13 +1,13 @@
 {
   "schema_version": "2.1_pozsar",
   "date": "2026-12-09",
-  "as_of": "2026-12-09 交易日 (抓取于 12-09 07:37 EST)",
-  "updated_at_utc": "2026-12-09T12:37:54Z",
-  "stress_score": 32,
-  "stress_score_raw": 32,
+  "as_of": "2026-12-09 交易日 (抓取于 12-09 08:29 EST)",
+  "updated_at_utc": "2026-12-09T13:29:44Z",
+  "stress_score": 34,
+  "stress_score_raw": 34,
   "stress_coverage": 100.0,
   "stress_missing": [],
-  "liquidity_regime": "NEUTRAL",
+  "liquidity_regime": "LOOSE",
   "srf_usage": 0.11,
   "srf_stress_alert": false,
   "srf_detail": {
@@ -22,13 +22,13 @@
     "rule_version": "v1_2of3"
   },
   "metrics": {
-    "vixeq_vix": 2.06,
+    "vixeq_vix": 2.12,
     "dspx": 41.4,
     "nvda": 129.9,
-    "vix": 22.6,
+    "vix": 22.0,
     "vvix": 100.8,
-    "vix_vxv": 0.99,
-    "vix9d_vix": 1.03,
+    "vix_vxv": 0.96,
+    "vix9d_vix": 1.06,
     "skew": 145.3,
     "eq_pc": 0.61,
     "total_pc": 0.92,
@@ -36,7 +36,7 @@
     "gex": 36.5,
     "dealer_gamma": 2.7,
     "net_delta": 30,
-    "sofr_iorb": 3.0,
+    "sofr_iorb": 1.0,
     "sofr99_tgcr": 10.0,
     "cp_tbill": -2.0,
     "hy_oas": 363.0
@@ -56,7 +56,7 @@
     "gex": 36.5,
     "dealer_gamma": 2.7,
     "net_delta": 30,
-    "sofr_iorb": 3.0,
+    "sofr_iorb": 1.0,
     "sofr99_tgcr": 10.0,
     "cp_tbill": -2.0,
     "hy_oas": 363.0
@@ -267,9 +267,9 @@
     },
     {
       "date": "2026-12-09",
-      "stress_score": 32,
-      "vix": 22.6,
-      "vix_vxv": 0.99,
+      "stress_score": 34,
+      "vix": 22.0,
+      "vix_vxv": 0.96,
       "gex": 36.5
     }
   ],
@@ -307,13 +307,14 @@
     "RPONTTLD": "fred_api"
   },
   "pozsar_obs_dates": {
-    "sofr_iorb": "2026-12-07",
-    "sofr99_tgcr": "2026-12-07",
+    "sofr_iorb": "2026-12-08",
+    "sofr99_tgcr": "2026-12-08",
     "cp_tbill": {
       "cp": "2026-12-07",
       "tbill": "2026-12-07"
     },
     "hy_oas": "2026-12-07",
     "srf_usage": "2026-12-08"
-  }
+  },
+  "dealer_obs_date": "2026-12-08"
 }
