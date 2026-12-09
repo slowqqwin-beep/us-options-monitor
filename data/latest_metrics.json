@@ -1,19 +1,32 @@
 {
   "schema_version": "2.1_pozsar",
   "date": "2026-12-09",
-  "as_of": "2026-12-09 交易日 (抓取于 12-09 05:07 EST)",
-  "updated_at_utc": "2026-12-09T10:07:21Z",
+  "as_of": "2026-12-09 交易日 (抓取于 12-09 06:36 EST)",
+  "updated_at_utc": "2026-12-09T11:36:33Z",
   "stress_score": 32,
+  "stress_score_raw": 32,
+  "stress_coverage": 100.0,
+  "stress_missing": [],
   "liquidity_regime": "UNKNOWN",
-  "srf_usage": null,
+  "srf_usage": 0.11,
+  "srf_stress_alert": false,
+  "srf_detail": {
+    "threshold": 5.0,
+    "consecutive_days": 0,
+    "outside_window_days": 0,
+    "latest_in_month_end_window": false,
+    "max_5d": 2.604,
+    "max_5d_date": "2026-12-02",
+    "rule_version": "provisional_v0"
+  },
   "metrics": {
-    "vixeq_vix": 2.02,
+    "vixeq_vix": 2.06,
     "dspx": 41.4,
     "nvda": 129.9,
-    "vix": 23.1,
+    "vix": 22.6,
     "vvix": 100.8,
-    "vix_vxv": 1.01,
-    "vix9d_vix": 1.01,
+    "vix_vxv": 0.99,
+    "vix9d_vix": 1.03,
     "skew": 145.3,
     "eq_pc": 0.61,
     "total_pc": 0.92,
@@ -22,7 +35,7 @@
     "dealer_gamma": 2.7,
     "net_delta": 30,
     "sofr_iorb": null,
-    "sofr99_tgcr": null,
+    "sofr99_tgcr": 10.0,
     "cp_tbill": null,
     "hy_oas": null
   },
@@ -42,7 +55,7 @@
     "dealer_gamma": 2.7,
     "net_delta": 30,
     "sofr_iorb": null,
-    "sofr99_tgcr": null,
+    "sofr99_tgcr": 10.0,
     "cp_tbill": null,
     "hy_oas": null
   },
@@ -253,8 +266,8 @@
     {
       "date": "2026-12-09",
       "stress_score": 32,
-      "vix": 23.1,
-      "vix_vxv": 1.01,
+      "vix": 22.6,
+      "vix_vxv": 0.99,
       "gex": 36.5
     }
   ],
@@ -274,8 +287,22 @@
     "dealer_gamma": "auto_squeezemetrics",
     "net_delta": "estimated_gex_aligned",
     "sofr_iorb": "missing_null",
-    "sofr99_tgcr": "missing_null",
+    "sofr99_tgcr": "auto_fred",
     "cp_tbill": "missing_null",
     "hy_oas": "missing_null"
+  },
+  "fetch_errors": {
+    "IORB": "fred_api: FRED_API_KEY is not set; nyfed: no New York Fed endpoint for this series; fredgraph: TimeoutError: The read operation timed out",
+    "DCPF3M": "fred_api: FRED_API_KEY is not set; nyfed: no New York Fed endpoint for this series; fredgraph: TimeoutError: The read operation timed out",
+    "DCPN3M": "fred_api: FRED_API_KEY is not set; nyfed: no New York Fed endpoint for this series; fredgraph: skipped host fred.stlouisfed.org after 2 consecutive failures",
+    "DTB3": "fred_api: FRED_API_KEY is not set; nyfed: no New York Fed endpoint for this series; fredgraph: skipped host fred.stlouisfed.org after 2 consecutive failures",
+    "BAMLH0A0HYM2": "fred_api: FRED_API_KEY is not set; nyfed: no New York Fed endpoint for this series; fredgraph: skipped host fred.stlouisfed.org after 2 consecutive failures"
+  },
+  "pozsar_obs_dates": {
+    "sofr_iorb": null,
+    "sofr99_tgcr": "2026-12-07",
+    "cp_tbill": null,
+    "hy_oas": null,
+    "srf_usage": "2026-12-08"
   }
 }
