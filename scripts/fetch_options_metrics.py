@@ -876,6 +876,7 @@ def main():
     latest_pozsar_tags = {}
     latest_pozsar_obs = {"sofr_iorb": None, "sofr99_tgcr": None, "cp_tbill": None, "hy_oas": None, "srf_usage": None}
     latest_srf = None
+    latest_dealer_obs = None  # date of the SqueezeMetrics row actually used for the latest snapshot
     for d in recent_dates:
         vix_v = lookup_asof_with_date(series.get("vix"), d)[0]
         vvix_v = lookup_asof_with_date(series.get("vvix"), d)[0]
@@ -891,7 +892,7 @@ def main():
         vix_vxv = round(vix_v / vix3m_raw, 2) if (vix_v is not None and vix3m_raw) else None
         vix9d_vix = round(vix9d_raw / vix_v, 2) if (vix9d_raw is not None and vix_v) else None
 
-        dg_v = lookup_asof_with_date(sqz_dg_hist, d)[0]
+        dg_v, dg_d = lookup_asof_with_date(sqz_dg_hist, d)
         gex_v = round(max(-130.0, min(130.0, dg_v * 13.5)), 1) if dg_v is not None else None
         nd_v = calc_net_delta(dg_v, vix_r, vix_vxv, vix9d_vix) if dg_v is not None else None
 
@@ -907,6 +908,7 @@ def main():
             latest_pozsar_tags = pz_tags
             latest_pozsar_obs = pz_obs
             latest_srf = srf_d
+            latest_dealer_obs = dg_d
 
         dm = {
             "vixeq_vix": vixeq_vix,
@@ -1049,6 +1051,7 @@ def main():
         "fetch_warnings": {k: v for k, v in fred_errors.items() if fred_channels.get(_series_key(k)) != "missing_null"},
         "pozsar_channels": {FRED_SERIES_IDS[k]: v for k, v in fred_channels.items()},
         "pozsar_obs_dates": latest_pozsar_obs,
+        "dealer_obs_date": latest_dealer_obs if src.get("dealer_gamma") == "auto_squeezemetrics" else None,
     }
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(out_obj, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
