@@ -1,8 +1,8 @@
 {
   "schema_version": "2.1_pozsar",
   "date": "2026-12-09",
-  "as_of": "2026-12-09 交易日 (抓取于 12-09 07:10 EST)",
-  "updated_at_utc": "2026-12-09T12:10:47Z",
+  "as_of": "2026-12-09 交易日 (抓取于 12-09 07:37 EST)",
+  "updated_at_utc": "2026-12-09T12:37:54Z",
   "stress_score": 32,
   "stress_score_raw": 32,
   "stress_coverage": 100.0,
@@ -12,20 +12,22 @@
   "srf_stress_alert": false,
   "srf_detail": {
     "threshold": 5.0,
+    "days_over_in_lookback": 0,
+    "lookback_days": 3,
     "consecutive_days": 0,
     "outside_window_days": 0,
     "latest_in_month_end_window": false,
     "max_5d": 2.604,
     "max_5d_date": "2026-12-02",
-    "rule_version": "provisional_v0"
+    "rule_version": "v1_2of3"
   },
   "metrics": {
-    "vixeq_vix": 2.05,
+    "vixeq_vix": 2.06,
     "dspx": 41.4,
     "nvda": 129.9,
-    "vix": 22.8,
+    "vix": 22.6,
     "vvix": 100.8,
-    "vix_vxv": 1.0,
+    "vix_vxv": 0.99,
     "vix9d_vix": 1.03,
     "skew": 145.3,
     "eq_pc": 0.61,
@@ -266,8 +268,8 @@
     {
       "date": "2026-12-09",
       "stress_score": 32,
-      "vix": 22.8,
-      "vix_vxv": 1.0,
+      "vix": 22.6,
+      "vix_vxv": 0.99,
       "gex": 36.5
     }
   ],
