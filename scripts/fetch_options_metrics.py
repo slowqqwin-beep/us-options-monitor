@@ -316,6 +316,7 @@ def parse_fred_csv(csv_text, dot_as_zero=False):
             continue
     return out
 
+
 _SERIES_ID_TO_KEY = {v: k for k, v in FRED_SERIES_IDS.items()}
 
 def _series_key(series_id):
@@ -378,6 +379,20 @@ STRESS_INDICATOR_WEIGHTS = {
 }
 
 
+SRF_ALERT_THRESHOLD = 5.0
+SRF_MONTH_EDGE_BUSINESS_DAYS = 2
+SRF_ALERT_OUTSIDE_WINDOW_MIN = 2
+SRF_ALERT_CONSECUTIVE_MIN = 5
+SRF_ALERT_RULE_VERSION = "provisional_v0"
+
+# Federal Reserve Banks holidays (closed). Saturday holidays: Banks open the preceding Friday.
+FED_RESERVE_BANK_HOLIDAYS = {
+    "2025-01-01", "2025-01-20", "2025-02-17", "2025-05-26", "2025-06-19",
+    "2025-07-04", "2025-09-01", "2025-10-13", "2025-11-11", "2025-11-27", "2025-12-25",
+    "2026-01-01", "2026-01-19", "2026-02-16", "2026-05-25", "2026-06-19",
+    "2026-09-07", "2026-10-12", "2026-11-11", "2026-11-26", "2026-12-25",
+}
+
 def score_fn(raw_m):
     m = {k: (NEUTRAL_ZERO[k] if raw_m.get(k) is None else float(raw_m[k])) for k in NEUTRAL_ZERO}
     has_vix = raw_m.get("vix") is not None
@@ -429,7 +444,6 @@ def score_fn(raw_m):
         "stress_coverage": active_weight,
         "stress_missing": missing,
     }
-
 
 def lookup_asof_with_date(series_dict, d):
     if not series_dict: return None, None
@@ -494,7 +508,75 @@ def compute_pozsar_for_date(fred_data, d):
     return vals, tags, srf_out, obs_dates
 
 
-def eval_pozsar_regime(m, srf_usage):
+def is_fed_business_day(d):
+    day = dt.date.fromisoformat(d) if isinstance(d, str) else d
+    if day.weekday() >= 5:
+        return False
+    return day.isoformat() not in FED_RESERVE_BANK_HOLIDAYS
+
+
+def fed_business_days_in_month(year, month):
+    if month == 12:
+        nxt = dt.date(year + 1, 1, 1)
+    else:
+        nxt = dt.date(year, month + 1, 1)
+    cur = dt.date(year, month, 1)
+    out = []
+    while cur < nxt:
+        if is_fed_business_day(cur):
+            out.append(cur.isoformat())
+        cur += dt.timedelta(days=1)
+    return out
+
+
+def is_month_end_window(d):
+    day = dt.date.fromisoformat(d)
+    bdays = fed_business_days_in_month(day.year, day.month)
+    edge = SRF_MONTH_EDGE_BUSINESS_DAYS
+    window = set(bdays[:edge] + bdays[-edge:])
+    return d in window
+
+
+def srf_alert_asof(srf_series, asof):
+    detail = {
+        "threshold": SRF_ALERT_THRESHOLD,
+        "consecutive_days": 0,
+        "outside_window_days": 0,
+        "latest_in_month_end_window": None,
+        "max_5d": None,
+        "max_5d_date": None,
+        "rule_version": SRF_ALERT_RULE_VERSION,
+    }
+    if not srf_series:
+        return None, detail
+    dates = sorted(k for k in srf_series if k <= asof)
+    if not dates:
+        return None, detail
+    latest = dates[-1]
+    latest_val = srf_series[latest]
+    detail["latest_in_month_end_window"] = is_month_end_window(latest)
+    window5 = dates[-5:]
+    max_d = max(window5, key=lambda k: srf_series[k])
+    detail["max_5d"] = srf_series[max_d]
+    detail["max_5d_date"] = max_d
+    streak = []
+    for k in reversed(dates):
+        if srf_series[k] > SRF_ALERT_THRESHOLD:
+            streak.append(k)
+        else:
+            break
+    streak = list(reversed(streak))
+    detail["consecutive_days"] = len(streak)
+    detail["outside_window_days"] = sum(1 for k in streak if not is_month_end_window(k))
+    if latest_val is None or latest_val <= SRF_ALERT_THRESHOLD:
+        return False, detail
+    alert = (
+        detail["outside_window_days"] >= SRF_ALERT_OUTSIDE_WINDOW_MIN
+        or detail["consecutive_days"] >= SRF_ALERT_CONSECUTIVE_MIN
+    )
+    return alert, detail
+
+def eval_pozsar_regime(m, srf_usage, srf_stress_alert=None):
     reds = sum([
         m.get("sofr_iorb") is not None and m["sofr_iorb"] > 5.0,
         m.get("sofr99_tgcr") is not None and m["sofr99_tgcr"] > 25.0,
@@ -508,8 +590,9 @@ def eval_pozsar_regime(m, srf_usage):
         m.get("hy_oas") is not None and 330.0 <= m["hy_oas"] <= 420.0,
     ])
     missing = sum(m.get(k) is None for k in ("sofr_iorb", "sofr99_tgcr", "cp_tbill", "hy_oas")) + (1 if srf_usage is None else 0)
-    srf_trig = srf_usage is not None and srf_usage > 5.0
-    if reds >= 2 or srf_trig: return "TIGHT"
+    if srf_usage is not None and srf_usage > SRF_ALERT_THRESHOLD and srf_stress_alert is not True:
+        warns += 1
+    if reds >= 2 or srf_stress_alert is True: return "TIGHT"
     if missing >= 2: return "UNKNOWN"
     if reds == 1 or warns >= 2: return "NEUTRAL"
     return "LOOSE"
@@ -569,13 +652,35 @@ def run_self_test():
         "sources": {**{k: "auto_cboe_yf" for k in base_14}, **tags},
     }
 
+
+def run_srf_replay(start_date):
+    end = dt.datetime.now(NY_TZ).date().isoformat()
+    fred_data, channels, errors = load_pozsar_series(start_date, observation_end=end)
+    srf = fred_data.get("srf") or {}
+    sid = FRED_SERIES_IDS["srf"]
+    print(f"[SRF-REPLAY] channel={channels.get('srf')} rows={len(srf)} start={start_date} end={end}")
+    if errors.get(sid) and channels.get("srf") == "missing_null":
+        print(f"[SRF-REPLAY] error={errors[sid]}")
+    print("date\tvalue\tin_month_end_window\tconsecutive_days\talert")
+    for d in sorted(k for k in srf if k >= start_date):
+        if srf[d] <= SRF_ALERT_THRESHOLD:
+            continue
+        alert, detail = srf_alert_asof(srf, d)
+        print(f"{d}\t{srf[d]}\t{detail['latest_in_month_end_window']}\t{detail['consecutive_days']}\t{alert}")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", default="data/latest_metrics.json")
     p.add_argument("--history", default="data/history_log.jsonl")
     p.add_argument("--dealer-overrides", default="data/dealer_overrides.json")
     p.add_argument("--self-test", action="store_true")
+    p.add_argument("--srf-replay", metavar="START_DATE")
     a = p.parse_args()
+
+    if a.srf_replay:
+        run_srf_replay(a.srf_replay)
+        return
 
     if a.self_test:
         out_obj = run_self_test()
@@ -729,7 +834,8 @@ def main():
 
     sc = score_fn(m)
     sc_val = sc["stress_score"]
-    liq_reg = eval_pozsar_regime(m, latest_srf)
+    srf_alert, srf_detail = srf_alert_asof(fred_data.get("srf") or {}, last_trade_date)
+    liq_reg = eval_pozsar_regime(m, latest_srf, srf_alert)
     hist[last_trade_date] = {
         "date": last_trade_date,
         "srf_usage": latest_srf,
@@ -765,6 +871,14 @@ def main():
         if k < last_trade_date:
             prev_m = hist[k].get("metrics"); break
 
+    srf_series = dict(fred_data.get("srf") or {})
+    if not srf_series:
+        for ds, row in hist.items():
+            if isinstance(row.get("srf_usage"), (int, float)):
+                srf_series[ds] = float(row["srf_usage"])
+    srf_alert, srf_detail = srf_alert_asof(srf_series, last_trade_date)
+    liq_reg = eval_pozsar_regime(m, latest_srf, srf_alert)
+
     os.makedirs(os.path.dirname(os.path.abspath(a.history)), exist_ok=True)
     with open(a.history, "w", encoding="utf-8") as f:
         for k in sorted_days[-180:]:
@@ -794,6 +908,8 @@ def main():
         "stress_missing": sc["stress_missing"],
         "liquidity_regime": liq_reg,
         "srf_usage": latest_srf,
+        "srf_stress_alert": srf_alert,
+        "srf_detail": srf_detail,
         "metrics": m,
         "prev_metrics": prev_m,
         "history_30d": h30,
