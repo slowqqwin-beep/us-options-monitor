@@ -1,14 +1,14 @@
 {
-  "as_of": "2026-12-08",
-  "generated_at_utc": "2026-12-09T00:52:44Z",
+  "as_of": "2026-12-09",
+  "generated_at_utc": "2026-12-09T10:07:25Z",
   "source": "yfinance",
   "vix": {
-    "vix": 21.83,
-    "vix_prev": 23.26,
+    "vix": 23.1,
+    "vix_prev": 21.83,
     "vix3m": 22.82,
-    "ratio": 0.9566,
-    "vix_ma5": 20.72,
-    "light": "green",
+    "ratio": 1.0123,
+    "vix_ma5": 21.66,
+    "light": "red",
     "right_pool_defensive": false
   },
   "hurdle_half_year_pct": 2.12,
