@@ -1,8 +1,8 @@
 {
   "schema_version": "2.1_pozsar",
   "date": "2026-12-09",
-  "as_of": "2026-12-09 交易日 (抓取于 12-09 06:49 EST)",
-  "updated_at_utc": "2026-12-09T11:49:13Z",
+  "as_of": "2026-12-09 交易日 (抓取于 12-09 07:10 EST)",
+  "updated_at_utc": "2026-12-09T12:10:47Z",
   "stress_score": 32,
   "stress_score_raw": 32,
   "stress_coverage": 100.0,
@@ -20,12 +20,12 @@
     "rule_version": "provisional_v0"
   },
   "metrics": {
-    "vixeq_vix": 2.06,
+    "vixeq_vix": 2.05,
     "dspx": 41.4,
     "nvda": 129.9,
-    "vix": 22.6,
+    "vix": 22.8,
     "vvix": 100.8,
-    "vix_vxv": 0.99,
+    "vix_vxv": 1.0,
     "vix9d_vix": 1.03,
     "skew": 145.3,
     "eq_pc": 0.61,
@@ -266,8 +266,8 @@
     {
       "date": "2026-12-09",
       "stress_score": 32,
-      "vix": 22.6,
-      "vix_vxv": 0.99,
+      "vix": 22.8,
+      "vix_vxv": 1.0,
       "gex": 36.5
     }
   ],
@@ -292,6 +292,18 @@
     "hy_oas": "auto_fred"
   },
   "fetch_errors": {},
+  "fetch_warnings": {},
+  "pozsar_channels": {
+    "SOFR": "fred_api",
+    "IORB": "fred_api",
+    "SOFR99": "fred_api",
+    "TGCRRATE": "fred_api",
+    "DCPF3M": "fred_api",
+    "DCPN3M": "fred_api",
+    "DTB3": "fred_api",
+    "BAMLH0A0HYM2": "fred_api",
+    "RPONTTLD": "fred_api"
+  },
   "pozsar_obs_dates": {
     "sofr_iorb": "2026-12-07",
     "sofr99_tgcr": "2026-12-07",

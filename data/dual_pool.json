@@ -1,13 +1,13 @@
 {
   "as_of": "2026-12-09",
-  "generated_at_utc": "2026-12-09T11:49:16Z",
+  "generated_at_utc": "2026-12-09T12:10:52Z",
   "source": "yfinance",
   "vix": {
-    "vix": 22.63,
+    "vix": 22.78,
     "vix_prev": 21.83,
     "vix3m": 22.82,
-    "ratio": 0.9917,
-    "vix_ma5": 21.57,
+    "ratio": 0.9982,
+    "vix_ma5": 21.6,
     "light": "green",
     "right_pool_defensive": false
   },
