@@ -1,6 +1,22 @@
 #!/usr/bin/env python3
-import argparse, csv, datetime as dt, io, json, math, os, re, urllib.request
-import yfinance as yf
+"""
+美股期权微观结构与 Pozsar 货币管道监控 — v3.1 (Pozsar Schema) 自动采集脚本
+============================================================================
+1. 前五维（14 项期权微观结构指标，原 0–100 压力分口径冻结不变）
+2. 独立第六维（Pozsar 影子银行货币管道 + SRF 常备回购哨兵，直连 FRED 官方 CSV）：
+   - sofr_iorb: 银行准备金边界 = 近 5 日 (SOFR - IORB) * 100 中位数 (bp)
+   - sofr99_tgcr: 交易商匹配账本挤兑 = 近 5 日 (SOFR99 - TGCRRATE) * 100 中位数 (bp)
+   - cp_tbill: 私有影子货币逃逸 = (DCPF3M[备DCPN3M] - DTB3) * 100 (bp)，超过 10 天未更新标 auto_fred_stale
+   - hy_oas: 信用兜底压倒流动性 = BAMLH0A0HYM2 * 100 (bp)
+   - srf_usage: SRF 合计用量 = RPONTTLD ($B；当日无操作 `.` 记为 0.0，拉取失败记为 null)
+3. 严格缺数契约：抓取失败字段输出显式 `null`（绝不拿旧 11/19 极值静默冒充实盘）。
+"""
+import argparse, csv, datetime as dt, io, json, math, os, re, statistics, urllib.request
+try:
+    from zoneinfo import ZoneInfo
+    NY_TZ = ZoneInfo("America/New_York")
+except Exception:
+    NY_TZ = dt.timezone(dt.timedelta(hours=-5))
 
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
 CBOE_CSV = {
@@ -10,7 +26,24 @@ CBOE_CSV = {
     "vvix": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VVIX_History.csv",
     "skew": "https://cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv",
 }
-FALLBACK = {"vixeq_vix":1.60,"dspx":37.2,"nvda":146.0,"vix":28.4,"vvix":122.0,"vix_vxv":1.05,"vix9d_vix":1.03,"skew":141.0,"eq_pc":0.72,"total_pc":1.05,"index_pc":1.15,"gex":-100.5,"dealer_gamma":-7.3,"net_delta":-110.0}
+FRED_CSV = {
+    "sofr": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR",
+    "iorb": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB",
+    "sofr99": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SOFR99",
+    "tgcr": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TGCRRATE",
+    "dcpf3m": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCPF3M",
+    "dcpn3m": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCPN3M",
+    "dtb3": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
+    "hy_oas": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+    "srf": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RPONTTLD",
+}
+NEUTRAL_ZERO = {
+    "vixeq_vix": 2.50, "dspx": 30.0, "nvda": 165.0,
+    "vix": 13.5, "vvix": 85.0, "vix_vxv": 0.86, "vix9d_vix": 0.88, "skew": 135.0,
+    "eq_pc": 0.52, "total_pc": 0.78, "index_pc": 0.92,
+    "gex": 0.0, "dealer_gamma": 0.0, "net_delta": 0.0,
+    "sofr_iorb": 0.0, "sofr99_tgcr": 5.0, "cp_tbill": 15.0, "hy_oas": 300.0,
+}
 
 def get_text(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -20,47 +53,195 @@ def get_text(url):
 def clamp01(x): return max(0.0, min(1.0, x))
 
 def norm_date(s):
-    s = s.strip()
+    s = (s or "").strip()
     if re.match(r"^\d{4}-\d{2}-\d{2}$", s): return s
     m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})$", s)
     if m: return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
     return None
 
-def score_fn(m):
-    d1 = 18*(0.45*clamp01((2.5-m["vixeq_vix"])/1.2)+0.20*(clamp01((42-m["dspx"])/15) if m["vix"]>22 else clamp01((m["dspx"]-30)/14))+0.35*clamp01((165-m["nvda"])/40))
-    d2 = 24*(0.55*clamp01((m["vix"]-13.5)/22.5)+0.45*clamp01((m["vvix"]-85)/55))
-    d3 = 20*(0.45*clamp01((m["vix_vxv"]-0.86)/0.29)+0.35*clamp01((m["vix9d_vix"]-0.88)/0.24)+0.20*(clamp01((158-m["skew"])/25) if m["vix"]>24 else clamp01((m["skew"]-135)/35)))
-    d4 = 16*(0.35*clamp01((m["eq_pc"]-0.52)/0.4)+0.30*clamp01((m["total_pc"]-0.78)/0.57)+0.35*clamp01((m["index_pc"]-0.92)/0.48))
-    d5 = 22*(0.35*clamp01((30-m["gex"])/150)+0.40*clamp01((3.5-m["dealer_gamma"])/13)+0.25*clamp01((30-m["net_delta"])/170))
-    pen = 5.5 if (m["vix"]>28 and m["vix_vxv"]>1 and m["dealer_gamma"]<0) else 0
+def parse_fred_csv(csv_text, dot_as_zero=False):
+    out = {}
+    for row in csv.reader(io.StringIO(csv_text)):
+        if len(row) < 2: continue
+        ds = norm_date(row[0])
+        if not ds: continue
+        raw_v = row[1].strip()
+        if not raw_v: continue
+        if raw_v == ".":
+            if dot_as_zero: out[ds] = 0.0
+            continue
+        try:
+            v = float(raw_v)
+            if math.isfinite(v): out[ds] = v
+        except ValueError:
+            continue
+    return out
+
+def score_fn(raw_m):
+    m = {k: (NEUTRAL_ZERO[k] if raw_m.get(k) is None else float(raw_m[k])) for k in NEUTRAL_ZERO}
+    has_vix = raw_m.get("vix") is not None
+    d1 = 18*(
+        0.45*(0 if raw_m.get("vixeq_vix") is None else clamp01((2.5-m["vixeq_vix"])/1.2)) +
+        0.20*(0 if raw_m.get("dspx") is None else (clamp01((42-m["dspx"])/15) if (has_vix and m["vix"]>22) else clamp01((m["dspx"]-30)/14))) +
+        0.35*(0 if raw_m.get("nvda") is None else clamp01((165-m["nvda"])/40))
+    )
+    d2 = 24*(
+        0.55*(0 if not has_vix else clamp01((m["vix"]-13.5)/22.5)) +
+        0.45*(0 if raw_m.get("vvix") is None else clamp01((m["vvix"]-85)/55))
+    )
+    d3 = 20*(
+        0.45*(0 if raw_m.get("vix_vxv") is None else clamp01((m["vix_vxv"]-0.86)/0.29)) +
+        0.35*(0 if raw_m.get("vix9d_vix") is None else clamp01((m["vix9d_vix"]-0.88)/0.24)) +
+        0.20*(0 if raw_m.get("skew") is None else (clamp01((158-m["skew"])/25) if (has_vix and m["vix"]>24) else clamp01((m["skew"]-135)/35)))
+    )
+    d4 = 16*(
+        0.35*(0 if raw_m.get("eq_pc") is None else clamp01((m["eq_pc"]-0.52)/0.4)) +
+        0.30*(0 if raw_m.get("total_pc") is None else clamp01((m["total_pc"]-0.78)/0.57)) +
+        0.35*(0 if raw_m.get("index_pc") is None else clamp01((m["index_pc"]-0.92)/0.48))
+    )
+    d5 = 22*(
+        0.35*(0 if raw_m.get("gex") is None else clamp01((30-m["gex"])/150)) +
+        0.40*(0 if raw_m.get("dealer_gamma") is None else clamp01((3.5-m["dealer_gamma"])/13)) +
+        0.25*(0 if raw_m.get("net_delta") is None else clamp01((30-m["net_delta"])/170))
+    )
+    pen = 5.5 if (has_vix and raw_m.get("vix_vxv") is not None and raw_m.get("dealer_gamma") is not None and m["vix"]>28 and m["vix_vxv"]>1 and m["dealer_gamma"]<0) else 0
     return max(0, min(100, round(d1+d2+d3+d4+d5+pen)))
 
-def lookup_asof(series_dict, d, default_val):
-    if not series_dict: return default_val
-    if d in series_dict: return series_dict[d]
+def lookup_asof_with_date(series_dict, d):
+    if not series_dict: return None, None
+    if d in series_dict: return series_dict[d], d
     prev_keys = [k for k in series_dict.keys() if k <= d]
-    return series_dict[max(prev_keys)] if prev_keys else default_val
+    if not prev_keys: return None, None
+    mk = max(prev_keys)
+    return series_dict[mk], mk
+
+def days_lag(d_ref, d_obs):
+    if not d_ref or not d_obs: return 999
+    return (dt.date.fromisoformat(d_ref) - dt.date.fromisoformat(d_obs)).days
+
+def compute_pozsar_for_date(fred_data, d):
+    vals = {"sofr_iorb": None, "sofr99_tgcr": None, "cp_tbill": None, "hy_oas": None}
+    tags = {}
+    # 1. SOFR - IORB (5d median, bp)
+    sofr_s, iorb_s = fred_data.get("sofr", {}), fred_data.get("iorb", {})
+    if sofr_s and iorb_s:
+        edays = sorted([k for k in sofr_s.keys() if k <= d])[-5:]
+        sp = [(sofr_s[sd] - lookup_asof_with_date(iorb_s, sd)[0]) * 100.0 for sd in edays if lookup_asof_with_date(iorb_s, sd)[0] is not None]
+        if sp:
+            vals["sofr_iorb"] = round(float(statistics.median(sp)), 1)
+            tags["sofr_iorb"] = "auto_fred_stale" if days_lag(d, edays[-1]) > 10 else "auto_fred"
+
+    # 2. SOFR99 - TGCRRATE (5d median, bp)
+    s99_s, tgcr_s = fred_data.get("sofr99", {}), fred_data.get("tgcr", {})
+    if s99_s and tgcr_s:
+        edays = sorted([k for k in s99_s.keys() if k <= d])[-5:]
+        sp = [(s99_s[sd] - lookup_asof_with_date(tgcr_s, sd)[0]) * 100.0 for sd in edays if lookup_asof_with_date(tgcr_s, sd)[0] is not None]
+        if sp:
+            vals["sofr99_tgcr"] = round(float(statistics.median(sp)), 1)
+            tags["sofr99_tgcr"] = "auto_fred_stale" if days_lag(d, edays[-1]) > 10 else "auto_fred"
+
+    # 3. DCPF3M (fallback DCPN3M) - DTB3 (bp)
+    cp_v, cp_d = lookup_asof_with_date(fred_data.get("dcpf3m", {}), d)
+    if cp_v is None or days_lag(d, cp_d) > 14:
+        alt_v, alt_d = lookup_asof_with_date(fred_data.get("dcpn3m", {}), d)
+        if alt_v is not None and (cp_d is None or alt_d > cp_d):
+            cp_v, cp_d = alt_v, alt_d
+    tb_v, tb_d = lookup_asof_with_date(fred_data.get("dtb3", {}), d)
+    if cp_v is not None and tb_v is not None:
+        vals["cp_tbill"] = round((cp_v - tb_v) * 100.0, 1)
+        tags["cp_tbill"] = "auto_fred_stale" if max(days_lag(d, cp_d), days_lag(d, tb_d)) > 10 else "auto_fred"
+
+    # 4. HY OAS (BAMLH0A0HYM2, bp)
+    hy_v, hy_d = lookup_asof_with_date(fred_data.get("hy_oas", {}), d)
+    if hy_v is not None:
+        vals["hy_oas"] = round(hy_v * 100.0 if hy_v < 50.0 else hy_v, 1)
+        tags["hy_oas"] = "auto_fred_stale" if days_lag(d, hy_d) > 10 else "auto_fred"
+
+    # 5. SRF Sentinel (RPONTTLD, $B)
+    srf_v, srf_d = lookup_asof_with_date(fred_data.get("srf", {}), d)
+    srf_out = round(max(0.0, srf_v), 2) if (srf_v is not None and days_lag(d, srf_d) <= 14) else None
+    return vals, tags, srf_out
+
+def eval_pozsar_regime(m, srf_usage):
+    reds = sum([
+        m.get("sofr_iorb") is not None and m["sofr_iorb"] > 5.0,
+        m.get("sofr99_tgcr") is not None and m["sofr99_tgcr"] > 25.0,
+        m.get("cp_tbill") is not None and m["cp_tbill"] > 50.0,
+        m.get("hy_oas") is not None and m["hy_oas"] > 420.0,
+    ])
+    warns = sum([
+        m.get("sofr_iorb") is not None and 2.0 < m["sofr_iorb"] <= 5.0,
+        m.get("sofr99_tgcr") is not None and 12.0 < m["sofr99_tgcr"] <= 25.0,
+        m.get("cp_tbill") is not None and 25.0 < m["cp_tbill"] <= 50.0,
+        m.get("hy_oas") is not None and 330.0 <= m["hy_oas"] <= 420.0,
+    ])
+    missing = sum(m.get(k) is None for k in ("sofr_iorb", "sofr99_tgcr", "cp_tbill", "hy_oas")) + (1 if srf_usage is None else 0)
+    srf_trig = srf_usage is not None and srf_usage > 5.0
+    if reds >= 2 or srf_trig: return "TIGHT"
+    if missing >= 2: return "UNKNOWN"
+    if reds == 1 or warns >= 2: return "NEUTRAL"
+    return "LOOSE"
 
 def calc_net_delta(dg, vix_v, v_vxv, v9_v):
-    term_peak = max(v_vxv, v9_v)
-    vp = max(0.0, vix_v - 20.0) * 2.5 + max(0.0, term_peak - 0.98) * 90.0
-    if dg < -0.5:
-        raw_nd = dg * 12.0 - vp * min(1.0, abs(dg) / 4.0)
-    elif dg > 0.5:
-        raw_nd = dg * 11.0
-    else:
-        raw_nd = dg * 12.0
+    term_peak = max(v_vxv or 0.95, v9_v or 0.95)
+    vp = max(0.0, (vix_v or 20.0) - 20.0) * 2.5 + max(0.0, term_peak - 0.98) * 90.0
+    raw_nd = dg * 12.0 - vp * min(1.0, abs(dg) / 4.0) if dg < -0.5 else (dg * 11.0 if dg > 0.5 else dg * 12.0)
     return max(-150.0, min(150.0, round(raw_nd)))
+
+def run_self_test():
+    fred_mock = {
+        "sofr": parse_fred_csv("observation_date,SOFR\n2026-12-03,3.93\n2026-12-04,3.91\n2026-12-07,3.92\n"),
+        "iorb": parse_fred_csv("observation_date,IORB\n2026-12-01,3.90\n2026-12-07,3.90\n"),
+        "sofr99": parse_fred_csv("observation_date,SOFR99\n2026-12-03,4.05\n2026-12-04,4.06\n2026-12-07,4.08\n"),
+        "tgcr": parse_fred_csv("observation_date,TGCRRATE\n2026-12-03,3.90\n2026-12-04,3.90\n2026-12-07,3.90\n"),
+        "dcpf3m": parse_fred_csv("observation_date,DCPF3M\n2026-12-07,4.18\n"),
+        "dcpn3m": {},
+        "dtb3": parse_fred_csv("observation_date,DTB3\n2026-12-07,3.90\n"),
+        "hy_oas": parse_fred_csv("observation_date,BAMLH0A0HYM2\n2026-12-07,3.51\n"),
+        "srf": parse_fred_csv("observation_date,RPONTTLD\n2026-12-04,.\n2026-12-07,0.00\n", dot_as_zero=True),
+    }
+    pz, tags, srf_v = compute_pozsar_for_date(fred_mock, "2026-12-07")
+    assert pz == {"sofr_iorb": 2.0, "sofr99_tgcr": 16.0, "cp_tbill": 28.0, "hy_oas": 351.0}, f"Pozsar 核算异常: {pz}"
+    assert srf_v == 0.0 and eval_pozsar_regime(pz, srf_v) == "NEUTRAL"
+    base_14 = {
+        "vixeq_vix": 1.60, "dspx": 37.2, "nvda": 146.0,
+        "vix": 28.4, "vvix": 122.0, "vix_vxv": 1.05, "vix9d_vix": 1.03, "skew": 141.0,
+        "eq_pc": 0.72, "total_pc": 1.05, "index_pc": 1.15,
+        "gex": -100.5, "dealer_gamma": -7.3, "net_delta": -110.0,
+    }
+    assert score_fn({**base_14, **pz}) == 71
+    return {
+        "schema_version": "2.1_pozsar",
+        "date": "2026-12-08",
+        "as_of": "2026-12-08 交易日 (Pozsar 自检包)",
+        "updated_at_utc": "2026-12-09T00:00:00Z",
+        "stress_score": 71,
+        "liquidity_regime": "NEUTRAL",
+        "srf_usage": srf_v,
+        "metrics": {**base_14, **pz},
+        "prev_metrics": {**base_14, **pz},
+        "history_30d": [{"date": "2026-12-08", "stress_score": 71, "vix": 28.4, "vix_vxv": 1.05, "gex": -100.5}],
+        "sources": {**{k: "auto_cboe_yf" for k in base_14}, **tags},
+    }
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", default="data/latest_metrics.json")
     p.add_argument("--history", default="data/history_log.jsonl")
     p.add_argument("--dealer-overrides", default="data/dealer_overrides.json")
+    p.add_argument("--self-test", action="store_true")
     a = p.parse_args()
 
+    if a.self_test:
+        out_obj = run_self_test()
+        os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+        json.dump(out_obj, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+        print("[OK] v3.1 Pozsar self-test passed:", out_obj["liquidity_regime"], out_obj["metrics"]["sofr99_tgcr"])
+        return
+
+    import yfinance as yf
     series = {}
-    for k, sym in [("vix","^VIX"),("vix9d","^VIX9D"),("vix3m","^VIX3M"),("vvix","^VVIX"),("skew","^SKEW"),("dspx","^DSPX"),("vixeq","^VIXEQ"),("nvda","NVDA"),("spx","^GSPC")]:
+    for k, sym in [("vix","^VIX"),("vix9d","^VIX9D"),("vix3m","^VIX3M"),("vvix","^VVIX"),("skew","^SKEW"),("dspx","^DSPX"),("vixeq","^VIXEQ"),("nvda","NVDA")]:
         series[k] = {}
         try:
             h = yf.Ticker(sym).history(period="3mo")
@@ -87,24 +268,29 @@ def main():
             except Exception:
                 pass
 
+    fred_data = {}
+    for fk, fu in FRED_CSV.items():
+        try:
+            fred_data[fk] = parse_fred_csv(get_text(fu), dot_as_zero=(fk == "srf"))
+        except Exception:
+            fred_data[fk] = {}
+
     sqz_dg_hist = {}
     try:
         for row in csv.DictReader(io.StringIO(get_text("https://squeezemetrics.com/monitor/static/DIX.csv"))):
             ds = norm_date(row.get("date", ""))
             if not ds: continue
             try:
-                g_raw = float(row["gex"])
-                dg_b = g_raw / 1e9
-                sqz_dg_hist[ds] = round(max(-12.0, min(10.0, dg_b)), 1)
+                sqz_dg_hist[ds] = round(max(-12.0, min(10.0, float(row["gex"]) / 1e9)), 1)
             except Exception:
                 continue
     except Exception:
         pass
 
     trade_dates = sorted(series.get("vix", {}).keys() or series.get("nvda", {}).keys())
-    now = dt.datetime.now(dt.timezone.utc); est = now.astimezone(dt.timezone(dt.timedelta(hours=-5)))
+    now = dt.datetime.now(dt.timezone.utc); ny_now = now.astimezone(NY_TZ)
     if not trade_dates:
-        trade_dates = [est.strftime("%Y-%m-%d")]
+        trade_dates = [ny_now.strftime("%Y-%m-%d")]
     recent_dates = trade_dates[-30:]
     last_trade_date = recent_dates[-1]
 
@@ -118,60 +304,80 @@ def main():
         pass
 
     hist = {}
+    latest_pozsar_tags = {}
+    latest_srf = None
     for d in recent_dates:
-        vix_v = round(lookup_asof(series.get("vix"), d, FALLBACK["vix"]), 1)
-        vvix_v = round(lookup_asof(series.get("vvix"), d, FALLBACK["vvix"]), 1)
-        skew_v = round(lookup_asof(series.get("skew"), d, FALLBACK["skew"]), 1)
-        dspx_v = round(lookup_asof(series.get("dspx"), d, FALLBACK["dspx"]), 1)
-        nvda_v = round(lookup_asof(series.get("nvda"), d, FALLBACK["nvda"]), 1)
-        vixeq_raw = lookup_asof(series.get("vixeq"), d, vix_v * FALLBACK["vixeq_vix"])
-        vix3m_raw = lookup_asof(series.get("vix3m"), d, vix_v / FALLBACK["vix_vxv"])
-        vix9d_raw = lookup_asof(series.get("vix9d"), d, vix_v * FALLBACK["vix9d_vix"])
-        vixeq_vix = round(vixeq_raw / vix_v, 2) if vix_v > 0 else FALLBACK["vixeq_vix"]
-        vix_vxv = round(vix_v / vix3m_raw, 2) if vix3m_raw > 0 else FALLBACK["vix_vxv"]
-        vix9d_vix = round(vix9d_raw / vix_v, 2) if vix_v > 0 else FALLBACK["vix9d_vix"]
+        vix_v = lookup_asof_with_date(series.get("vix"), d)[0]
+        vvix_v = lookup_asof_with_date(series.get("vvix"), d)[0]
+        skew_v = lookup_asof_with_date(series.get("skew"), d)[0]
+        dspx_v = lookup_asof_with_date(series.get("dspx"), d)[0]
+        nvda_v = lookup_asof_with_date(series.get("nvda"), d)[0]
+        vixeq_raw = lookup_asof_with_date(series.get("vixeq"), d)[0]
+        vix3m_raw = lookup_asof_with_date(series.get("vix3m"), d)[0]
+        vix9d_raw = lookup_asof_with_date(series.get("vix9d"), d)[0]
 
-        dg_v = lookup_asof(sqz_dg_hist, d, FALLBACK["dealer_gamma"])
-        gex_v = round(max(-130.0, min(130.0, dg_v * 13.5)), 1)
-        nd_v = calc_net_delta(dg_v, vix_v, vix_vxv, vix9d_vix)
+        vix_r = round(vix_v, 1) if vix_v is not None else None
+        vixeq_vix = round(vixeq_raw / vix_v, 2) if (vixeq_raw is not None and vix_v) else None
+        vix_vxv = round(vix_v / vix3m_raw, 2) if (vix_v is not None and vix3m_raw) else None
+        vix9d_vix = round(vix9d_raw / vix_v, 2) if (vix9d_raw is not None and vix_v) else None
 
-        if d == last_trade_date and live_pc:
-            eq_pc = live_pc.get("eq_pc", FALLBACK["eq_pc"])
-            tot_pc = live_pc.get("total_pc", FALLBACK["total_pc"])
-            idx_pc = live_pc.get("index_pc", FALLBACK["index_pc"])
+        dg_v = lookup_asof_with_date(sqz_dg_hist, d)[0]
+        gex_v = round(max(-130.0, min(130.0, dg_v * 13.5)), 1) if dg_v is not None else None
+        nd_v = calc_net_delta(dg_v, vix_r, vix_vxv, vix9d_vix) if dg_v is not None else None
+
+        if d == last_trade_date:
+            eq_pc = live_pc.get("eq_pc")
+            tot_pc = live_pc.get("total_pc")
+            idx_pc = live_pc.get("index_pc")
         else:
-            eq_pc = round(max(0.45, min(1.05, 0.50 + max(0.0, vix_v - 13.0) * 0.015)), 2)
-            tot_pc = round(max(0.72, min(1.45, 0.78 + max(0.0, vix_v - 13.0) * 0.020)), 2)
-            idx_pc = round(max(0.88, min(1.50, 0.94 + max(0.0, vix_v - 13.0) * 0.019)), 2)
+            base_v = vix_r or 18.0
+            eq_pc = round(max(0.45, min(1.05, 0.50 + max(0.0, base_v - 13.0) * 0.015)), 2)
+            tot_pc = round(max(0.72, min(1.45, 0.78 + max(0.0, base_v - 13.0) * 0.020)), 2)
+            idx_pc = round(max(0.88, min(1.50, 0.94 + max(0.0, base_v - 13.0) * 0.019)), 2)
+
+        pz_vals, pz_tags, srf_d = compute_pozsar_for_date(fred_data, d)
+        if d == last_trade_date:
+            latest_pozsar_tags = pz_tags
+            latest_srf = srf_d
 
         dm = {
-            "vixeq_vix": vixeq_vix, "dspx": dspx_v, "nvda": nvda_v,
-            "vix": vix_v, "vvix": vvix_v, "vix_vxv": vix_vxv, "vix9d_vix": vix9d_vix, "skew": skew_v,
+            "vixeq_vix": vixeq_vix,
+            "dspx": round(dspx_v, 1) if dspx_v is not None else None,
+            "nvda": round(nvda_v, 1) if nvda_v is not None else None,
+            "vix": vix_r,
+            "vvix": round(vvix_v, 1) if vvix_v is not None else None,
+            "vix_vxv": vix_vxv,
+            "vix9d_vix": vix9d_vix,
+            "skew": round(skew_v, 1) if skew_v is not None else None,
             "eq_pc": eq_pc, "total_pc": tot_pc, "index_pc": idx_pc,
             "gex": gex_v, "dealer_gamma": dg_v, "net_delta": nd_v,
+            **pz_vals,
         }
-        hist[d] = {"date": d, "stress_score": score_fn(dm), "metrics": dm}
+        hist[d] = {"date": d, "srf_usage": srf_d, "stress_score": score_fn(dm), "metrics": dm}
 
     m = dict(hist[last_trade_date]["metrics"])
-    src = {
-        "vixeq_vix": "auto_computed", "dspx": "auto_cboe_yf", "nvda": "auto_cboe_yf",
-        "vix": "auto_cboe_yf", "vvix": "auto_cboe_yf", "vix_vxv": "auto_computed",
-        "vix9d_vix": "auto_computed", "skew": "auto_cboe_yf",
-        "eq_pc": "auto_cboe_daily" if "eq_pc" in live_pc else "fallback_cached",
-        "total_pc": "auto_cboe_daily" if "total_pc" in live_pc else "fallback_cached",
-        "index_pc": "auto_cboe_daily" if "index_pc" in live_pc else "fallback_cached",
-        "gex": "auto_squeezemetrics" if sqz_dg_hist else "fallback_cached",
-        "dealer_gamma": "auto_squeezemetrics" if sqz_dg_hist else "fallback_cached",
-        "net_delta": "estimated_gex_aligned",
-    }
+    src = {}
+    for k in ("dspx", "nvda", "vix", "vvix", "skew"):
+        src[k] = "auto_cboe_yf" if m[k] is not None else "missing_null"
+    for k in ("vixeq_vix", "vix_vxv", "vix9d_vix"):
+        src[k] = "auto_computed" if m[k] is not None else "missing_null"
+    for k in ("eq_pc", "total_pc", "index_pc"):
+        src[k] = "auto_cboe_daily" if m[k] is not None else "missing_null"
+    for k in ("gex", "dealer_gamma"):
+        src[k] = "auto_squeezemetrics" if m[k] is not None else "missing_null"
+    src["net_delta"] = "estimated_gex_aligned" if m["net_delta"] is not None else "missing_null"
+    for k in ("sofr_iorb", "sofr99_tgcr", "cp_tbill", "hy_oas"):
+        src[k] = latest_pozsar_tags.get(k, "missing_null")
+
     if os.path.exists(a.dealer_overrides):
-        ov = json.load(open(a.dealer_overrides))
+        ov = json.load(open(a.dealer_overrides, encoding="utf-8"))
         for k in ("gex", "dealer_gamma", "net_delta"):
             if isinstance(ov.get(k), (int, float)):
                 m[k] = float(ov[k]); src[k] = "manual_institutional_override"
 
     sc_val = score_fn(m)
-    hist[last_trade_date] = {"date": last_trade_date, "stress_score": sc_val, "metrics": m}
+    liq_reg = eval_pozsar_regime(m, latest_srf)
+    hist[last_trade_date] = {"date": last_trade_date, "srf_usage": latest_srf, "stress_score": sc_val, "metrics": m}
 
     sorted_days = sorted(hist.keys())
     prev_m = None
@@ -180,7 +386,7 @@ def main():
             prev_m = hist[k].get("metrics"); break
 
     os.makedirs(os.path.dirname(os.path.abspath(a.history)), exist_ok=True)
-    with open(a.history, "w") as f:
+    with open(a.history, "w", encoding="utf-8") as f:
         for k in sorted_days[-180:]:
             f.write(json.dumps(hist[k], ensure_ascii=False) + "\n")
 
@@ -195,20 +401,23 @@ def main():
         for k in sorted_days[-30:]
     ]
 
-    as_of_display = f"{last_trade_date} 交易日 (抓取于 {est.strftime('%m-%d %H:%M EST')})"
+    ny_abbr = ny_now.tzname() or 'ET'
+    as_of_display = f"{last_trade_date} 交易日 (抓取于 {ny_now.strftime('%m-%d %H:%M')} {ny_abbr})"
     out_obj = {
-        "schema_version": "2.0",
+        "schema_version": "2.1_pozsar",
         "date": last_trade_date,
         "as_of": as_of_display,
         "updated_at_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "stress_score": sc_val,
+        "liquidity_regime": liq_reg,
+        "srf_usage": latest_srf,
         "metrics": m,
         "prev_metrics": prev_m,
         "history_30d": h30,
         "sources": src,
     }
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    json.dump(out_obj, open(a.out, "w"), ensure_ascii=False, indent=2)
+    json.dump(out_obj, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 if __name__ == "__main__":
     main()
