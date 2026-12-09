@@ -11,7 +11,7 @@
    - srf_usage: SRF 合计用量 = RPONTTLD ($B；当日无操作 `.` 记为 0.0，拉取失败记为 null)
 3. 严格缺数契约：抓取失败字段输出显式 `null`（绝不拿旧 11/19 极值静默冒充实盘）。
 """
-import argparse, csv, datetime as dt, io, json, math, os, re, statistics, urllib.request
+import argparse, csv, datetime as dt, io, json, math, os, re, statistics, urllib.error, urllib.parse, urllib.request
 try:
     from zoneinfo import ZoneInfo
     NY_TZ = ZoneInfo("America/New_York")
@@ -47,8 +47,247 @@ NEUTRAL_ZERO = {
 
 def get_text(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=20) as r:
+    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as r:
         return r.read().decode("utf-8", errors="replace")
+
+
+FRED_API_BASE = "https://api.stlouisfed.org/fred/series/observations"
+FRED_SERIES_IDS = {
+    "sofr": "SOFR",
+    "iorb": "IORB",
+    "sofr99": "SOFR99",
+    "tgcr": "TGCRRATE",
+    "dcpf3m": "DCPF3M",
+    "dcpn3m": "DCPN3M",
+    "dtb3": "DTB3",
+    "hy_oas": "BAMLH0A0HYM2",
+    "srf": "RPONTTLD",
+}
+NYFED_RATE_SEARCH = "https://markets.newyorkfed.org/api/rates/secured/{ratetype}/search.json"
+NYFED_REPO_SEARCH = "https://markets.newyorkfed.org/api/rp/results/search.json"
+REQUEST_TIMEOUT = 10
+HOST_FAIL_SKIP = 2
+
+
+class HostGuard:
+    def __init__(self):
+        self.consecutive = {}
+        self.skipped = set()
+
+    def blocked(self, host):
+        return host in self.skipped
+
+    def ok(self, host):
+        self.consecutive[host] = 0
+
+    def fail(self, host):
+        self.consecutive[host] = self.consecutive.get(host, 0) + 1
+        if self.consecutive[host] >= HOST_FAIL_SKIP:
+            self.skipped.add(host)
+
+
+def _host_of(url):
+    return urllib.parse.urlparse(url).hostname or ""
+
+
+def _redact(text, secret):
+    text = "" if text is None else str(text)
+    if secret:
+        text = text.replace(secret, "***")
+    return text
+
+
+def fetch_url(url, guard, secret=""):
+    host = _host_of(url)
+    if guard.blocked(host):
+        raise RuntimeError(f"skipped host {host} after {HOST_FAIL_SKIP} consecutive failures")
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as r:
+            body = r.read().decode("utf-8", errors="replace")
+            status = getattr(r, "status", 200)
+        guard.ok(host)
+        return status, body
+    except Exception as e:
+        guard.fail(host)
+        msg = _redact(f"{type(e).__name__}: {e}", secret)
+        raise RuntimeError(msg) from None
+
+
+def parse_fred_api_json(text, dot_as_zero=False):
+    data = json.loads(text)
+    out = {}
+    for row in data.get("observations") or []:
+        ds = norm_date(str(row.get("date") or ""))
+        if not ds:
+            continue
+        raw_v = str(row.get("value") or "").strip()
+        if not raw_v:
+            continue
+        if raw_v == ".":
+            if dot_as_zero:
+                out[ds] = 0.0
+            continue
+        try:
+            v = float(raw_v)
+            if math.isfinite(v):
+                out[ds] = v
+        except ValueError:
+            continue
+    return out
+
+
+def parse_nyfed_rates(text, field):
+    data = json.loads(text)
+    out = {}
+    for row in data.get("refRates") or []:
+        ds = norm_date(str(row.get("effectiveDate") or ""))
+        if not ds or field not in row or row.get(field) is None:
+            continue
+        try:
+            v = float(row.get(field))
+            if math.isfinite(v):
+                out[ds] = v
+        except (TypeError, ValueError):
+            continue
+    return out
+
+
+def parse_nyfed_repo_srf(text):
+    data = json.loads(text)
+    ops = ((data.get("repo") or {}).get("operations")) or []
+    out = {}
+    for op in ops:
+        if op.get("operationType") not in (None, "Repo"):
+            continue
+        if op.get("term") != "Overnight":
+            continue
+        ds = norm_date(str(op.get("operationDate") or ""))
+        if not ds:
+            continue
+        try:
+            accepted = float(op.get("totalAmtAccepted") or 0.0)
+        except (TypeError, ValueError):
+            continue
+        out[ds] = out.get(ds, 0.0) + accepted / 1e9
+    return {k: round(v, 3) for k, v in out.items()}
+
+
+def _latest_date(series):
+    return max(series) if series else None
+
+
+def _log_series(name, channel, series=None, error=None):
+    if error:
+        print(f"[FRED] {name} channel={channel} error={error}")
+    else:
+        print(f"[FRED] {name} channel={channel} rows={len(series or {})} latest={_latest_date(series or {})}")
+
+
+def load_pozsar_series(observation_start, observation_end=None):
+    """Primary: FRED API. Backup: NY Fed. Last resort: fredgraph.csv once per series."""
+    guard = HostGuard()
+    api_key = os.environ.get("FRED_API_KEY", "").strip()
+    fred_data = {}
+    channels = {}
+    errors = {}
+    end = observation_end or dt.datetime.now(NY_TZ).date().isoformat()
+
+    def try_fred_api(fk):
+        if not api_key:
+            return None, "FRED_API_KEY is not set"
+        params = {
+            "series_id": FRED_SERIES_IDS[fk],
+            "api_key": api_key,
+            "file_type": "json",
+            "observation_start": observation_start,
+        }
+        url = FRED_API_BASE + "?" + urllib.parse.urlencode(params)
+        try:
+            status, body = fetch_url(url, guard, secret=api_key)
+            series = parse_fred_api_json(body, dot_as_zero=(fk == "srf"))
+            if not series:
+                return None, f"fred_api http={status} parsed 0 rows"
+            return series, None
+        except Exception as e:
+            return None, _redact(str(e), api_key)
+
+    def try_nyfed(fk):
+        if fk in ("sofr", "sofr99"):
+            field = "percentRate" if fk == "sofr" else "percentPercentile99"
+            url = NYFED_RATE_SEARCH.format(ratetype="sofr") + "?" + urllib.parse.urlencode({
+                "startDate": observation_start, "endDate": end,
+            })
+        elif fk == "tgcr":
+            field = "percentRate"
+            url = NYFED_RATE_SEARCH.format(ratetype="tgcr") + "?" + urllib.parse.urlencode({
+                "startDate": observation_start, "endDate": end,
+            })
+        elif fk == "srf":
+            url = NYFED_REPO_SEARCH + "?" + urllib.parse.urlencode({
+                "startDate": observation_start, "endDate": end, "operationTypes": "Repo",
+            })
+            field = None
+        else:
+            return None, "no New York Fed endpoint for this series"
+        try:
+            status, body = fetch_url(url, guard)
+            if fk == "srf":
+                series = parse_nyfed_repo_srf(body)
+            else:
+                series = parse_nyfed_rates(body, field)
+            if not series:
+                return None, f"nyfed http={status} parsed 0 rows"
+            return series, None
+        except Exception as e:
+            return None, str(e)
+
+    def try_fredgraph(fk):
+        url = FRED_CSV[fk]
+        try:
+            status, body = fetch_url(url, guard)
+            series = parse_fred_csv(body, dot_as_zero=(fk == "srf"))
+            if not series:
+                return None, f"fredgraph http={status} parsed 0 rows"
+            return series, None
+        except Exception as e:
+            return None, str(e)
+
+    for fk in FRED_SERIES_IDS:
+        notes = []
+        series, err = try_fred_api(fk)
+        if series:
+            fred_data[fk] = series
+            channels[fk] = "fred_api"
+            _log_series(FRED_SERIES_IDS[fk], "fred_api", series)
+            continue
+        notes.append(f"fred_api: {err}")
+
+        series, err = try_nyfed(fk)
+        if series:
+            fred_data[fk] = series
+            channels[fk] = "nyfed"
+            _log_series(FRED_SERIES_IDS[fk], "nyfed", series)
+            if notes:
+                errors[FRED_SERIES_IDS[fk]] = "; ".join(notes)
+            continue
+        notes.append(f"nyfed: {err}")
+
+        series, err = try_fredgraph(fk)
+        if series:
+            fred_data[fk] = series
+            channels[fk] = "fredgraph"
+            _log_series(FRED_SERIES_IDS[fk], "fredgraph", series)
+            errors[FRED_SERIES_IDS[fk]] = "; ".join(notes)
+            continue
+        notes.append(f"fredgraph: {err}")
+        fred_data[fk] = {}
+        channels[fk] = "missing_null"
+        msg = "; ".join(notes)
+        errors[FRED_SERIES_IDS[fk]] = msg
+        _log_series(FRED_SERIES_IDS[fk], "missing_null", error=msg)
+
+    return fred_data, channels, errors
 
 def clamp01(x): return max(0.0, min(1.0, x))
 
@@ -268,12 +507,8 @@ def main():
             except Exception:
                 pass
 
-    fred_data = {}
-    for fk, fu in FRED_CSV.items():
-        try:
-            fred_data[fk] = parse_fred_csv(get_text(fu), dot_as_zero=(fk == "srf"))
-        except Exception:
-            fred_data[fk] = {}
+    observation_start = (dt.datetime.now(NY_TZ).date() - dt.timedelta(days=90)).isoformat()
+    fred_data, fred_channels, fred_errors = load_pozsar_series(observation_start)
 
     sqz_dg_hist = {}
     try:

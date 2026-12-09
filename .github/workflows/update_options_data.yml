@@ -16,6 +16,8 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       - run: python scripts/fetch_options_metrics.py --out data/latest_metrics.json --history data/history_log.jsonl --dealer-overrides data/dealer_overrides.json
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
       - run: python scripts/fetch_dual_pool.py --out data/dual_pool.json --history data/dual_pool_history.jsonl
         continue-on-error: true
       - run: |
