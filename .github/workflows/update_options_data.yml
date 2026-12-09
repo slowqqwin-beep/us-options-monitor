@@ -34,3 +34,18 @@ jobs:
         run: curl -sS "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/latest_metrics.json" || true
       - if: success()
         run: curl -sS "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/data/dual_pool.json" || true
+
+      - name: Fail if sixth dimension is entirely missing
+        if: always()
+        run: |
+          python - << 'PY'
+          import json, sys
+          obj = json.load(open("data/latest_metrics.json", encoding="utf-8"))
+          metrics = obj.get("metrics") or {}
+          values = [metrics.get(k) for k in ("sofr_iorb", "sofr99_tgcr", "cp_tbill", "hy_oas")]
+          values.append(obj.get("srf_usage"))
+          if all(v is None for v in values):
+              print("sixth dimension and SRF are all null after publish")
+              sys.exit(1)
+          print("sixth dimension has at least one value")
+          PY

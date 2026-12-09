@@ -316,6 +316,50 @@ def parse_fred_csv(csv_text, dot_as_zero=False):
             continue
     return out
 
+_SERIES_ID_TO_KEY = {v: k for k, v in FRED_SERIES_IDS.items()}
+
+def _series_key(series_id):
+    return _SERIES_ID_TO_KEY.get(series_id, series_id)
+
+
+def _keep_old_if_new_null(new, old):
+    if isinstance(new, dict) and isinstance(old, dict):
+        merged = dict(new)
+        for k, ov in old.items():
+            if k not in merged:
+                merged[k] = ov
+            else:
+                merged[k] = _keep_old_if_new_null(merged[k], ov)
+        return merged
+    if new is None and old is not None:
+        return old
+    return new
+
+
+def merge_history_preserving_values(path, new_hist):
+    old_hist = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                ds = row.get("date")
+                if ds:
+                    old_hist[ds] = row
+    merged = dict(old_hist)
+    for ds, row in new_hist.items():
+        if ds in old_hist:
+            merged[ds] = _keep_old_if_new_null(row, old_hist[ds])
+        else:
+            merged[ds] = row
+    return merged
+
+
 def score_fn(raw_m):
     m = {k: (NEUTRAL_ZERO[k] if raw_m.get(k) is None else float(raw_m[k])) for k in NEUTRAL_ZERO}
     has_vix = raw_m.get("vix") is not None
@@ -361,6 +405,7 @@ def days_lag(d_ref, d_obs):
 def compute_pozsar_for_date(fred_data, d):
     vals = {"sofr_iorb": None, "sofr99_tgcr": None, "cp_tbill": None, "hy_oas": None}
     tags = {}
+    obs_dates = {"sofr_iorb": None, "sofr99_tgcr": None, "cp_tbill": None, "hy_oas": None, "srf_usage": None}
     # 1. SOFR - IORB (5d median, bp)
     sofr_s, iorb_s = fred_data.get("sofr", {}), fred_data.get("iorb", {})
     if sofr_s and iorb_s:
@@ -369,6 +414,7 @@ def compute_pozsar_for_date(fred_data, d):
         if sp:
             vals["sofr_iorb"] = round(float(statistics.median(sp)), 1)
             tags["sofr_iorb"] = "auto_fred_stale" if days_lag(d, edays[-1]) > 10 else "auto_fred"
+            obs_dates["sofr_iorb"] = edays[-1]
 
     # 2. SOFR99 - TGCRRATE (5d median, bp)
     s99_s, tgcr_s = fred_data.get("sofr99", {}), fred_data.get("tgcr", {})
@@ -378,6 +424,7 @@ def compute_pozsar_for_date(fred_data, d):
         if sp:
             vals["sofr99_tgcr"] = round(float(statistics.median(sp)), 1)
             tags["sofr99_tgcr"] = "auto_fred_stale" if days_lag(d, edays[-1]) > 10 else "auto_fred"
+            obs_dates["sofr99_tgcr"] = edays[-1]
 
     # 3. DCPF3M (fallback DCPN3M) - DTB3 (bp)
     cp_v, cp_d = lookup_asof_with_date(fred_data.get("dcpf3m", {}), d)
@@ -389,17 +436,22 @@ def compute_pozsar_for_date(fred_data, d):
     if cp_v is not None and tb_v is not None:
         vals["cp_tbill"] = round((cp_v - tb_v) * 100.0, 1)
         tags["cp_tbill"] = "auto_fred_stale" if max(days_lag(d, cp_d), days_lag(d, tb_d)) > 10 else "auto_fred"
+        obs_dates["cp_tbill"] = {"cp": cp_d, "tbill": tb_d}
 
     # 4. HY OAS (BAMLH0A0HYM2, bp)
     hy_v, hy_d = lookup_asof_with_date(fred_data.get("hy_oas", {}), d)
     if hy_v is not None:
         vals["hy_oas"] = round(hy_v * 100.0 if hy_v < 50.0 else hy_v, 1)
         tags["hy_oas"] = "auto_fred_stale" if days_lag(d, hy_d) > 10 else "auto_fred"
+        obs_dates["hy_oas"] = hy_d
 
     # 5. SRF Sentinel (RPONTTLD, $B)
     srf_v, srf_d = lookup_asof_with_date(fred_data.get("srf", {}), d)
     srf_out = round(max(0.0, srf_v), 2) if (srf_v is not None and days_lag(d, srf_d) <= 14) else None
-    return vals, tags, srf_out
+    if srf_out is not None:
+        obs_dates["srf_usage"] = srf_d
+    return vals, tags, srf_out, obs_dates
+
 
 def eval_pozsar_regime(m, srf_usage):
     reds = sum([
@@ -439,7 +491,7 @@ def run_self_test():
         "hy_oas": parse_fred_csv("observation_date,BAMLH0A0HYM2\n2026-12-07,3.51\n"),
         "srf": parse_fred_csv("observation_date,RPONTTLD\n2026-12-04,.\n2026-12-07,0.00\n", dot_as_zero=True),
     }
-    pz, tags, srf_v = compute_pozsar_for_date(fred_mock, "2026-12-07")
+    pz, tags, srf_v, _obs = compute_pozsar_for_date(fred_mock, "2026-12-07")
     assert pz == {"sofr_iorb": 2.0, "sofr99_tgcr": 16.0, "cp_tbill": 28.0, "hy_oas": 351.0}, f"Pozsar 核算异常: {pz}"
     assert srf_v == 0.0 and eval_pozsar_regime(pz, srf_v) == "NEUTRAL"
     base_14 = {
@@ -540,6 +592,7 @@ def main():
 
     hist = {}
     latest_pozsar_tags = {}
+    latest_pozsar_obs = {"sofr_iorb": None, "sofr99_tgcr": None, "cp_tbill": None, "hy_oas": None, "srf_usage": None}
     latest_srf = None
     for d in recent_dates:
         vix_v = lookup_asof_with_date(series.get("vix"), d)[0]
@@ -570,9 +623,10 @@ def main():
             tot_pc = round(max(0.72, min(1.45, 0.78 + max(0.0, base_v - 13.0) * 0.020)), 2)
             idx_pc = round(max(0.88, min(1.50, 0.94 + max(0.0, base_v - 13.0) * 0.019)), 2)
 
-        pz_vals, pz_tags, srf_d = compute_pozsar_for_date(fred_data, d)
+        pz_vals, pz_tags, srf_d, pz_obs = compute_pozsar_for_date(fred_data, d)
         if d == last_trade_date:
             latest_pozsar_tags = pz_tags
+            latest_pozsar_obs = pz_obs
             latest_srf = srf_d
 
         dm = {
@@ -620,6 +674,17 @@ def main():
         if k < last_trade_date:
             prev_m = hist[k].get("metrics"); break
 
+    hist = merge_history_preserving_values(a.history, hist)
+    sorted_days = sorted(hist.keys())
+    if last_trade_date in hist:
+        m = dict(hist[last_trade_date].get("metrics") or m)
+        latest_srf = hist[last_trade_date].get("srf_usage", latest_srf)
+        sc_val = hist[last_trade_date].get("stress_score", sc_val)
+    prev_m = None
+    for k in reversed(sorted_days):
+        if k < last_trade_date:
+            prev_m = hist[k].get("metrics"); break
+
     os.makedirs(os.path.dirname(os.path.abspath(a.history)), exist_ok=True)
     with open(a.history, "w", encoding="utf-8") as f:
         for k in sorted_days[-180:]:
@@ -650,6 +715,8 @@ def main():
         "prev_metrics": prev_m,
         "history_30d": h30,
         "sources": src,
+        "fetch_errors": {k: v for k, v in fred_errors.items() if fred_channels.get(_series_key(k)) == "missing_null"},
+        "pozsar_obs_dates": latest_pozsar_obs,
     }
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(out_obj, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
