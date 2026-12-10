@@ -1,10 +1,10 @@
 {
   "schema_version": "2.2_pozsar",
-  "date": "2026-12-09",
-  "as_of": "2026-12-09 交易日 (抓取于 12-10 00:08 EST)",
-  "updated_at_utc": "2026-12-10T05:08:13Z",
-  "stress_score": 33,
-  "stress_score_raw": 33,
+  "date": "2026-12-10",
+  "as_of": "2026-12-10 交易日 (抓取于 12-10 09:42 EST)",
+  "updated_at_utc": "2026-12-10T14:42:06Z",
+  "stress_score": 34,
+  "stress_score_raw": 34,
   "stress_coverage": 100.0,
   "stress_missing": [],
   "liquidity_regime": "LOOSE",
@@ -22,6 +22,26 @@
     "rule_version": "v1_2of3"
   },
   "metrics": {
+    "vixeq_vix": 2.07,
+    "dspx": 40.7,
+    "nvda": 131.8,
+    "vix": 22.0,
+    "vvix": 99.3,
+    "vix_vxv": 1.0,
+    "vix9d_vix": 0.98,
+    "skew": 137.0,
+    "eq_pc": 0.62,
+    "total_pc": 0.99,
+    "index_pc": 1.11,
+    "gex": 16.2,
+    "dealer_gamma": 1.2,
+    "net_delta": 13,
+    "sofr_iorb": 1.0,
+    "sofr99_tgcr": 10.0,
+    "cp_tbill": 6.0,
+    "hy_oas": 360.0
+  },
+  "prev_metrics": {
     "vixeq_vix": 2.21,
     "dspx": 40.7,
     "nvda": 132.8,
@@ -41,34 +61,7 @@
     "cp_tbill": 6.0,
     "hy_oas": 360.0
   },
-  "prev_metrics": {
-    "vixeq_vix": 2.14,
-    "dspx": 41.4,
-    "nvda": 129.9,
-    "vix": 21.8,
-    "vvix": 100.8,
-    "vix_vxv": 0.96,
-    "vix9d_vix": 1.07,
-    "skew": 145.3,
-    "eq_pc": 0.63,
-    "total_pc": 0.96,
-    "index_pc": 1.11,
-    "gex": 36.5,
-    "dealer_gamma": 2.7,
-    "net_delta": 30,
-    "sofr_iorb": 1.0,
-    "sofr99_tgcr": 10.0,
-    "cp_tbill": 6.0,
-    "hy_oas": 360.0
-  },
   "history_30d": [
-    {
-      "date": "2026-10-29",
-      "stress_score": 14,
-      "vix": 17.2,
-      "vix_vxv": 0.89,
-      "gex": 75.6
-    },
     {
       "date": "2026-10-30",
       "stress_score": 26,
@@ -271,6 +264,13 @@
       "vix": 20.7,
       "vix_vxv": 0.94,
       "gex": 16.2
+    },
+    {
+      "date": "2026-12-10",
+      "stress_score": 34,
+      "vix": 22.0,
+      "vix_vxv": 1.0,
+      "gex": 16.2
     }
   ],
   "sources": {
@@ -307,8 +307,8 @@
     "RPONTTLD": "fred_api"
   },
   "pozsar_obs_dates": {
-    "sofr_iorb": "2026-12-08",
-    "sofr99_tgcr": "2026-12-08",
+    "sofr_iorb": "2026-12-09",
+    "sofr99_tgcr": "2026-12-09",
     "cp_tbill": {
       "cp": "2026-12-08",
       "tbill": "2026-12-08"
@@ -322,9 +322,9 @@
     "active": false,
     "entry": false,
     "held": false,
-    "exit_ok": true,
+    "exit_ok": false,
     "unconfirmed_inversion": false,
     "prev_active": false,
-    "prev_date": "2026-12-08"
+    "prev_date": "2026-12-09"
   }
 }
