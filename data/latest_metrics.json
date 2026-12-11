@@ -1,10 +1,10 @@
 {
   "schema_version": "2.2_pozsar",
-  "date": "2026-12-10",
-  "as_of": "2026-12-10 交易日 (抓取于 12-11 02:12 EST)",
-  "updated_at_utc": "2026-12-11T07:12:55Z",
-  "stress_score": 47,
-  "stress_score_raw": 47,
+  "date": "2026-12-11",
+  "as_of": "2026-12-11 交易日 (抓取于 12-11 10:32 EST)",
+  "updated_at_utc": "2026-12-11T15:32:01Z",
+  "stress_score": 44,
+  "stress_score_raw": 44,
   "stress_coverage": 100.0,
   "stress_missing": [],
   "liquidity_regime": "LOOSE",
@@ -22,6 +22,26 @@
     "rule_version": "v1_2of3"
   },
   "metrics": {
+    "vixeq_vix": 1.8,
+    "dspx": 38.2,
+    "nvda": 125.6,
+    "vix": 25.6,
+    "vvix": 114.6,
+    "vix_vxv": 1.0,
+    "vix9d_vix": 1.04,
+    "skew": 140.1,
+    "eq_pc": 0.63,
+    "total_pc": 0.83,
+    "index_pc": 0.95,
+    "gex": -4.0,
+    "dealer_gamma": -0.3,
+    "net_delta": -4,
+    "sofr_iorb": 1.0,
+    "sofr99_tgcr": 10.0,
+    "cp_tbill": -10.0,
+    "hy_oas": 376.0
+  },
+  "prev_metrics": {
     "vixeq_vix": 1.77,
     "dspx": 38.3,
     "nvda": 125.6,
@@ -39,36 +59,9 @@
     "sofr_iorb": 1.0,
     "sofr99_tgcr": 10.0,
     "cp_tbill": -10.0,
-    "hy_oas": 365.0
-  },
-  "prev_metrics": {
-    "vixeq_vix": 2.21,
-    "dspx": 40.7,
-    "nvda": 132.8,
-    "vix": 20.7,
-    "vvix": 99.3,
-    "vix_vxv": 0.94,
-    "vix9d_vix": 1.05,
-    "skew": 137.0,
-    "eq_pc": 0.62,
-    "total_pc": 0.99,
-    "index_pc": 1.11,
-    "gex": 16.2,
-    "dealer_gamma": 1.2,
-    "net_delta": 13,
-    "sofr_iorb": 1.0,
-    "sofr99_tgcr": 10.0,
-    "cp_tbill": -10.0,
-    "hy_oas": 365.0
+    "hy_oas": 376.0
   },
   "history_30d": [
-    {
-      "date": "2026-10-30",
-      "stress_score": 26,
-      "vix": 19.4,
-      "vix_vxv": 0.93,
-      "gex": 14.9
-    },
     {
       "date": "2026-11-02",
       "stress_score": 31,
@@ -271,6 +264,13 @@
       "vix": 26.2,
       "vix_vxv": 1.02,
       "gex": -4.0
+    },
+    {
+      "date": "2026-12-11",
+      "stress_score": 44,
+      "vix": 25.6,
+      "vix_vxv": 1.0,
+      "gex": -4.0
     }
   ],
   "sources": {
@@ -307,24 +307,24 @@
     "RPONTTLD": "fred_api"
   },
   "pozsar_obs_dates": {
-    "sofr_iorb": "2026-12-09",
-    "sofr99_tgcr": "2026-12-09",
+    "sofr_iorb": "2026-12-10",
+    "sofr99_tgcr": "2026-12-10",
     "cp_tbill": {
       "cp": "2026-12-09",
       "tbill": "2026-12-09"
     },
-    "hy_oas": "2026-12-09",
+    "hy_oas": "2026-12-10",
     "srf_usage": "2026-12-10"
   },
   "dealer_obs_date": "2026-12-10",
   "stage3_state": {
     "rule_version": "v1_hysteresis",
     "active": true,
-    "entry": true,
-    "held": false,
+    "entry": false,
+    "held": true,
     "exit_ok": false,
     "unconfirmed_inversion": false,
-    "prev_active": false,
-    "prev_date": "2026-12-09"
+    "prev_active": true,
+    "prev_date": "2026-12-10"
   }
 }
