@@ -1,0 +1,261 @@
+{
+  "schema_version": "us_srf_replay_receipt_v1",
+  "replay_window": {
+    "start": "2025-09-01",
+    "end": "2026-12-10"
+  },
+  "srf_scope": "NYFED_FULL_TOTAL_ACCEPTED",
+  "fred_channel": "fredgraph_csv",
+  "sample_business_days": 318,
+  "missing_days_count": 0,
+  "baseline_b0_15days_match": true,
+  "selected_rule": "C4",
+  "non_month_end_false_alarm_count": 1,
+  "total_red_days": 1,
+  "red_episode_count": 1,
+  "post_peak_tail_drag_days": 0,
+  "gates_passed": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true
+  },
+  "recommended_thresholds": {
+    "rule_version": "v2_c4_consec_non_me",
+    "srf_min_usd_bn": 10.0,
+    "consecutive_non_me_days": 2,
+    "month_end_window_rule": "LAST_2_PLUS_FIRST_1_FED_BDAYS",
+    "live_lag_error_count": 0
+  },
+  "q4_hard_trim_approved": true,
+  "stats_by_rule": {
+    "B0": {
+      "total_red_days": 15,
+      "red_days_per_year": 11.81,
+      "red_episode_count": 5,
+      "non_month_end_false_alarm_count": 5,
+      "post_peak_tail_drag_days": 0,
+      "month_end_windows_hit": 4,
+      "max_consecutive_non_me_red": 2,
+      "red_dates": [
+        "2025-10-16",
+        "2025-10-28",
+        "2025-10-29",
+        "2025-10-30",
+        "2025-10-31",
+        "2025-11-03",
+        "2025-11-26",
+        "2025-11-28",
+        "2025-12-01",
+        "2025-12-02",
+        "2025-12-29",
+        "2025-12-31",
+        "2026-01-02",
+        "2026-11-30",
+        "2026-12-01"
+      ]
+    },
+    "C1": {
+      "total_red_days": 18,
+      "red_days_per_year": 14.17,
+      "red_episode_count": 7,
+      "non_month_end_false_alarm_count": 8,
+      "post_peak_tail_drag_days": 0,
+      "month_end_windows_hit": 4,
+      "max_consecutive_non_me_red": 2,
+      "red_dates": [
+        "2025-10-29",
+        "2025-10-31",
+        "2025-11-03",
+        "2025-11-25",
+        "2025-11-26",
+        "2025-11-28",
+        "2025-12-01",
+        "2025-12-02",
+        "2025-12-15",
+        "2025-12-26",
+        "2025-12-29",
+        "2025-12-31",
+        "2026-01-02",
+        "2026-02-17",
+        "2026-04-15",
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01"
+      ]
+    },
+    "C2": {
+      "total_red_days": 8,
+      "red_days_per_year": 6.3,
+      "red_episode_count": 7,
+      "non_month_end_false_alarm_count": 8,
+      "post_peak_tail_drag_days": 0,
+      "month_end_windows_hit": 0,
+      "max_consecutive_non_me_red": 2,
+      "red_dates": [
+        "2025-10-29",
+        "2025-11-25",
+        "2025-12-02",
+        "2025-12-15",
+        "2025-12-26",
+        "2025-12-29",
+        "2026-02-17",
+        "2026-04-15"
+      ]
+    },
+    "C3": {
+      "total_red_days": 13,
+      "red_days_per_year": 10.23,
+      "red_episode_count": 4,
+      "non_month_end_false_alarm_count": 5,
+      "post_peak_tail_drag_days": 0,
+      "month_end_windows_hit": 4,
+      "max_consecutive_non_me_red": 2,
+      "red_dates": [
+        "2025-10-29",
+        "2025-10-31",
+        "2025-11-03",
+        "2025-11-25",
+        "2025-11-26",
+        "2025-11-28",
+        "2025-12-01",
+        "2025-12-02",
+        "2025-12-26",
+        "2025-12-29",
+        "2025-12-31",
+        "2026-11-30",
+        "2026-12-01"
+      ]
+    },
+    "C4": {
+      "total_red_days": 1,
+      "red_days_per_year": 0.79,
+      "red_episode_count": 1,
+      "non_month_end_false_alarm_count": 1,
+      "post_peak_tail_drag_days": 0,
+      "month_end_windows_hit": 0,
+      "max_consecutive_non_me_red": 1,
+      "red_dates": [
+        "2025-12-29"
+      ]
+    }
+  },
+  "gates_by_rule": {
+    "C1": {
+      "A_zero_tail_drag": true,
+      "B_total_red_controlled": false,
+      "C_non_month_end_strict": false,
+      "D_month_end_isolation": false,
+      "E_synthetic_crisis": true
+    },
+    "C2": {
+      "A_zero_tail_drag": true,
+      "B_total_red_controlled": false,
+      "C_non_month_end_strict": false,
+      "D_month_end_isolation": true,
+      "E_synthetic_crisis": true
+    },
+    "C3": {
+      "A_zero_tail_drag": true,
+      "B_total_red_controlled": false,
+      "C_non_month_end_strict": false,
+      "D_month_end_isolation": false,
+      "E_synthetic_crisis": true
+    },
+    "C4": {
+      "A_zero_tail_drag": true,
+      "B_total_red_controlled": true,
+      "C_non_month_end_strict": true,
+      "D_month_end_isolation": true,
+      "E_synthetic_crisis": true
+    }
+  },
+  "live_lag_diff": [
+    {
+      "date": "2025-11-25",
+      "rule": "C3",
+      "same_day": "RED",
+      "live_lag": "GREEN"
+    },
+    {
+      "date": "2025-12-15",
+      "rule": "C1",
+      "same_day": "RED",
+      "live_lag": "GREEN"
+    },
+    {
+      "date": "2025-12-15",
+      "rule": "C2",
+      "same_day": "RED",
+      "live_lag": "GREEN"
+    },
+    {
+      "date": "2025-12-26",
+      "rule": "C1",
+      "same_day": "RED",
+      "live_lag": "GREEN"
+    },
+    {
+      "date": "2025-12-26",
+      "rule": "C2",
+      "same_day": "RED",
+      "live_lag": "GREEN"
+    },
+    {
+      "date": "2025-12-26",
+      "rule": "C3",
+      "same_day": "RED",
+      "live_lag": "GREEN"
+    },
+    {
+      "date": "2025-12-31",
+      "rule": "C3",
+      "same_day": "RED",
+      "live_lag": "GREEN"
+    },
+    {
+      "date": "2026-01-02",
+      "rule": "C3",
+      "same_day": "GREEN",
+      "live_lag": "RED"
+    },
+    {
+      "date": "2026-02-17",
+      "rule": "C1",
+      "same_day": "RED",
+      "live_lag": "GREEN"
+    },
+    {
+      "date": "2026-02-17",
+      "rule": "C2",
+      "same_day": "RED",
+      "live_lag": "GREEN"
+    },
+    {
+      "date": "2026-04-15",
+      "rule": "C1",
+      "same_day": "RED",
+      "live_lag": "GREEN"
+    },
+    {
+      "date": "2026-04-15",
+      "rule": "C2",
+      "same_day": "RED",
+      "live_lag": "GREEN"
+    },
+    {
+      "date": "2026-11-30",
+      "rule": "C3",
+      "same_day": "RED",
+      "live_lag": "GREEN"
+    }
+  ],
+  "month_end_spillover": [],
+  "scope_diff_gt_0p5bn": [],
+  "approval_meta": {
+    "approved_by": "human_signoff",
+    "approved_at": "2026-12-12",
+    "basis": "318d_replay_PPPPP_and_18d_detail_verified"
+  }
+}
