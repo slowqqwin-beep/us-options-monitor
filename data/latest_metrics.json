@@ -1,10 +1,10 @@
 {
   "schema_version": "2.2_pozsar",
   "date": "2026-12-11",
-  "as_of": "2026-12-11 交易日 (抓取于 12-11 10:32 EST)",
-  "updated_at_utc": "2026-12-11T15:32:01Z",
-  "stress_score": 44,
-  "stress_score_raw": 44,
+  "as_of": "2026-12-11 交易日 (抓取于 12-12 02:09 EST)",
+  "updated_at_utc": "2026-12-12T07:09:10Z",
+  "stress_score": 35,
+  "stress_score_raw": 35,
   "stress_coverage": 100.0,
   "stress_missing": [],
   "liquidity_regime": "LOOSE",
@@ -22,23 +22,23 @@
     "rule_version": "v1_2of3"
   },
   "metrics": {
-    "vixeq_vix": 1.8,
-    "dspx": 38.2,
-    "nvda": 125.6,
-    "vix": 25.6,
-    "vvix": 114.6,
-    "vix_vxv": 1.0,
-    "vix9d_vix": 1.04,
-    "skew": 140.1,
-    "eq_pc": 0.63,
-    "total_pc": 0.83,
-    "index_pc": 0.95,
-    "gex": -4.0,
-    "dealer_gamma": -0.3,
-    "net_delta": -4,
+    "vixeq_vix": 1.92,
+    "dspx": 37.8,
+    "nvda": 127.5,
+    "vix": 23.2,
+    "vvix": 106.2,
+    "vix_vxv": 0.96,
+    "vix9d_vix": 1.0,
+    "skew": 140.9,
+    "eq_pc": 0.58,
+    "total_pc": 0.91,
+    "index_pc": 1.11,
+    "gex": 14.9,
+    "dealer_gamma": 1.1,
+    "net_delta": 12,
     "sofr_iorb": 1.0,
     "sofr99_tgcr": 10.0,
-    "cp_tbill": -10.0,
+    "cp_tbill": 11.0,
     "hy_oas": 376.0
   },
   "prev_metrics": {
@@ -58,7 +58,7 @@
     "net_delta": -4,
     "sofr_iorb": 1.0,
     "sofr99_tgcr": 10.0,
-    "cp_tbill": -10.0,
+    "cp_tbill": 11.0,
     "hy_oas": 376.0
   },
   "history_30d": [
@@ -267,10 +267,10 @@
     },
     {
       "date": "2026-12-11",
-      "stress_score": 44,
-      "vix": 25.6,
-      "vix_vxv": 1.0,
-      "gex": -4.0
+      "stress_score": 35,
+      "vix": 23.2,
+      "vix_vxv": 0.96,
+      "gex": 14.9
     }
   ],
   "sources": {
@@ -310,19 +310,19 @@
     "sofr_iorb": "2026-12-10",
     "sofr99_tgcr": "2026-12-10",
     "cp_tbill": {
-      "cp": "2026-12-09",
-      "tbill": "2026-12-09"
+      "cp": "2026-12-10",
+      "tbill": "2026-12-10"
     },
     "hy_oas": "2026-12-10",
-    "srf_usage": "2026-12-10"
+    "srf_usage": "2026-12-11"
   },
-  "dealer_obs_date": "2026-12-10",
+  "dealer_obs_date": "2026-12-11",
   "stage3_state": {
     "rule_version": "v1_hysteresis",
-    "active": true,
+    "active": false,
     "entry": false,
-    "held": true,
-    "exit_ok": false,
+    "held": false,
+    "exit_ok": true,
     "unconfirmed_inversion": false,
     "prev_active": true,
     "prev_date": "2026-12-10"
