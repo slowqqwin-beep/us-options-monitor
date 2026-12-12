@@ -1,8 +1,8 @@
 {
   "schema_version": "2.2_pozsar",
   "date": "2026-12-11",
-  "as_of": "2026-12-11 交易日 (抓取于 12-12 02:09 EST)",
-  "updated_at_utc": "2026-12-12T07:09:10Z",
+  "as_of": "2026-12-11 交易日 (抓取于 12-12 06:51 EST)",
+  "updated_at_utc": "2026-12-12T11:51:23Z",
   "stress_score": 35,
   "stress_score_raw": 35,
   "stress_coverage": 100.0,
@@ -11,15 +11,19 @@
   "srf_usage": 0.0,
   "srf_stress_alert": false,
   "srf_detail": {
-    "threshold": 5.0,
+    "threshold": 10.0,
     "days_over_in_lookback": 0,
-    "lookback_days": 3,
+    "lookback_days": 2,
     "consecutive_days": 0,
     "outside_window_days": 0,
     "latest_in_month_end_window": false,
+    "prev_in_month_end_window": false,
+    "consec_non_me_days": 0,
     "max_5d": 0.106,
     "max_5d_date": "2026-12-08",
-    "rule_version": "v1_2of3"
+    "rule_version": "v2_c4_consec_non_me",
+    "srf_scope": "NYFED_FULL_TOTAL_ACCEPTED",
+    "baseline_review_note": "annual_review_for_10b_drift"
   },
   "metrics": {
     "vixeq_vix": 1.92,
@@ -304,7 +308,7 @@
     "DCPN3M": "fred_api",
     "DTB3": "fred_api",
     "BAMLH0A0HYM2": "fred_api",
-    "RPONTTLD": "fred_api"
+    "RPONTTLD": "nyfed"
   },
   "pozsar_obs_dates": {
     "sofr_iorb": "2026-12-10",
