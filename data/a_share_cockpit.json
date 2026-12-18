@@ -1,17 +1,17 @@
 {
  "meta": {
-  "generated_at": "2026-12-17T10:23:17.222077+00:00",
+  "generated_at": "2026-12-18T10:28:06.791269+00:00",
   "mode": "live-update",
-  "snapshot_date": "2026-12-17",
-  "data_asof": "2026-12-17",
-  "a_share_asof": "2026-12-17",
-  "hk_asof": "2026-12-17",
-  "us_asof": "2026-12-16",
+  "snapshot_date": "2026-12-18",
+  "data_asof": "2026-12-18",
+  "a_share_asof": "2026-12-18",
+  "hk_asof": "2026-12-18",
+  "us_asof": "2026-12-17",
   "config_lock": "incl_init_dir=UP, bi_rule=DROP_NEWER, zs_upgrade_point=REACH_9 (UP_NEWER_REACH_9)",
   "live_data_available": true,
   "data_note": "live-update: data/ frozen to 2026-11-27 overlaid with data_live/ (Tushare daily/index/ETF + adj_factor, BaoStock 28-code A 60m) + data_live_global/ (yfinance 14-code HK/US, 5y daily + 720d 60m); A snapshot is the latest live trading day with full 60m coverage; HK/US rows carry their own per-code asof",
   "live_completeness": {
-   "snapshot_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
    "snapshot_daily_rows": 5218,
    "frozen_last_day": "2026-11-27",
    "frozen_last_day_codes": 5223,
@@ -29,6 +29,7 @@
     "2026-12-02": 5218,
     "2026-12-03": 5218,
     "2026-12-17": 5218,
+    "2026-12-18": 5218,
     "2026-12-16": 5217,
     "2026-12-01": 5216
    },
@@ -65,49 +66,49 @@
   },
   "global_completeness": {
    "hk.06160": {
-    "asof": "2026-12-17",
+    "asof": "2026-12-18",
     "bars_on_asof": 7,
     "min_bars": 3,
     "ok": true
    },
    "hk.01801": {
-    "asof": "2026-12-17",
+    "asof": "2026-12-18",
     "bars_on_asof": 7,
     "min_bars": 3,
     "ok": true
    },
    "hk.03692": {
-    "asof": "2026-12-17",
+    "asof": "2026-12-18",
     "bars_on_asof": 7,
     "min_bars": 3,
     "ok": true
    },
    "hk.09926": {
-    "asof": "2026-12-17",
+    "asof": "2026-12-18",
     "bars_on_asof": 7,
     "min_bars": 3,
     "ok": true
    },
    "hk.06990": {
-    "asof": "2026-12-17",
+    "asof": "2026-12-18",
     "bars_on_asof": 7,
     "min_bars": 3,
     "ok": true
    },
    "us.NVDA": {
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "bars_on_asof": 7,
     "min_bars": 4,
     "ok": true
    },
    "us.AVGO": {
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "bars_on_asof": 7,
     "min_bars": 4,
     "ok": true
    },
    "us.AMD": {
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "bars_on_asof": 7,
     "min_bars": 4,
     "ok": true
@@ -119,31 +120,31 @@
     "ok": true
    },
    "us.VRT": {
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "bars_on_asof": 7,
     "min_bars": 4,
     "ok": true
    },
    "us.COHR": {
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "bars_on_asof": 7,
     "min_bars": 4,
     "ok": true
    },
    "us.ANET": {
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "bars_on_asof": 7,
     "min_bars": 4,
     "ok": true
    },
    "us.LITE": {
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "bars_on_asof": 7,
     "min_bars": 4,
     "ok": true
    },
    "us.MU": {
-    "asof": "2026-12-16",
+    "asof": "2026-12-17",
     "bars_on_asof": 7,
     "min_bars": 4,
     "ok": true
@@ -152,7 +153,7 @@
   "live_fetch": {
    "tushare_calls": {
     "trade_cal": 1,
-    "adj_factor": 15,
+    "adj_factor": 16,
     "daily": 2,
     "stock_basic": 1,
     "daily_basic": 1,
@@ -160,9 +161,9 @@
     "fund_div": 1,
     "fund_daily": 1
    },
-   "tushare_rows": 106207,
+   "tushare_rows": 111794,
    "baostock_calls": 28,
-   "baostock_rows": 5488,
+   "baostock_rows": 5600,
    "baostock_sleep_s_total": 22.40000000000001,
    "t0": "2026-11-27",
    "frozen_last_day_codes": 5223,
@@ -242,7 +243,7 @@
    ],
    "frozen_60m_max": "2026-10-09",
    "m60_start": "2026-10-10",
-   "end_date": "2026-12-17",
+   "end_date": "2026-12-18",
    "trading_days": [
     "2026-10-12",
     "2026-10-13",
@@ -292,10 +293,11 @@
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
    ],
    "daily_days_missing": [
-    "2026-12-17"
+    "2026-12-18"
    ],
    "daily_rows_present": {
     "2026-11-30": 5221,
@@ -311,139 +313,140 @@
     "2026-12-14": 5219,
     "2026-12-15": 5219,
     "2026-12-16": 5217,
-    "2026-12-17": 0
+    "2026-12-17": 5218,
+    "2026-12-18": 0
    },
    "index_days_missing": [
-    "2026-12-17"
+    "2026-12-18"
    ],
    "etf_days_missing": [
-    "2026-12-17"
+    "2026-12-18"
    ],
    "m60_days_missing": {
     "sz.300054": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.688019": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sz.300666": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.688120": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.688347": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.688981": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.688012": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.688072": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.688268": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.603650": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sz.002916": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sz.000977": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sz.300442": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.688795": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sz.301236": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sz.000034": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.600498": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.600183": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sz.002463": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.601138": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sz.002156": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sz.300394": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sz.002837": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.688235": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.600276": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sz.002436": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.601598": [
-     "2026-12-17"
+     "2026-12-18"
     ],
     "sh.601088": [
-     "2026-12-17"
+     "2026-12-18"
     ]
    },
    "fetch_action": "fetch_missing",
    "adj_t0_codes": 5586,
-   "stock_basic_rows": 5582,
+   "stock_basic_rows": 5583,
    "daily_rows_fetched": 5218,
    "etf_factor_t0": 1.3537599999999999,
    "daily_rows_new": 5218,
    "daily_rows_by_date": {
-    "2026-12-17": 5218
+    "2026-12-18": 5218
    },
-   "is_exr_true_rows": 102,
+   "is_exr_true_rows": 112,
    "m60_rows_new": {
-    "sz.300054": 196,
-    "sh.688019": 196,
-    "sz.300666": 196,
-    "sh.688120": 196,
-    "sh.688347": 196,
-    "sh.688981": 196,
-    "sh.688012": 196,
-    "sh.688072": 196,
-    "sh.688268": 196,
-    "sh.603650": 196,
-    "sz.002916": 196,
-    "sz.000977": 196,
-    "sz.300442": 196,
-    "sh.688795": 196,
-    "sz.301236": 196,
-    "sz.000034": 196,
-    "sh.600498": 196,
-    "sh.600183": 196,
-    "sz.002463": 196,
-    "sh.601138": 196,
-    "sz.002156": 196,
-    "sz.300394": 196,
-    "sz.002837": 196,
-    "sh.688235": 196,
-    "sh.600276": 196,
-    "sz.002436": 196,
-    "sh.601598": 196,
-    "sh.601088": 196
+    "sz.300054": 200,
+    "sh.688019": 200,
+    "sz.300666": 200,
+    "sh.688120": 200,
+    "sh.688347": 200,
+    "sh.688981": 200,
+    "sh.688012": 200,
+    "sh.688072": 200,
+    "sh.688268": 200,
+    "sh.603650": 200,
+    "sz.002916": 200,
+    "sz.000977": 200,
+    "sz.300442": 200,
+    "sh.688795": 200,
+    "sz.301236": 200,
+    "sz.000034": 200,
+    "sh.600498": 200,
+    "sh.600183": 200,
+    "sz.002463": 200,
+    "sh.601138": 200,
+    "sz.002156": 200,
+    "sz.300394": 200,
+    "sz.002837": 200,
+    "sh.688235": 200,
+    "sh.600276": 200,
+    "sz.002436": 200,
+    "sh.601598": 200,
+    "sh.601088": 200
    },
    "overlap_assertions_t0": [
     {
@@ -699,7 +702,7 @@
      "pass": true
     }
    ],
-   "daily_rows_total_live": 73072,
+   "daily_rows_total_live": 78290,
    "index_rows_new": 2,
    "etf_rows_new": 1,
    "global": {
@@ -709,202 +712,202 @@
       "yf_symbol": "6160.HK",
       "stale": false,
       "daily_rows_new": 1,
-      "daily_asof": "2026-12-17",
-      "daily_rows_total": 1238,
+      "daily_asof": "2026-12-18",
+      "daily_rows_total": 1239,
       "m60_rows_new": 7,
-      "m60_rows_total": 5033,
-      "m60_asof": "2026-12-17",
+      "m60_rows_total": 5040,
+      "m60_asof": "2026-12-18",
       "status": "ok",
-      "asof": "2026-12-17"
+      "asof": "2026-12-18"
      },
      "hk.01801": {
       "market": "HK",
       "yf_symbol": "1801.HK",
       "stale": false,
       "daily_rows_new": 1,
-      "daily_asof": "2026-12-17",
-      "daily_rows_total": 1238,
+      "daily_asof": "2026-12-18",
+      "daily_rows_total": 1239,
       "m60_rows_new": 7,
-      "m60_rows_total": 5035,
-      "m60_asof": "2026-12-14",
+      "m60_rows_total": 5042,
+      "m60_asof": "2026-12-16",
       "status": "ok",
-      "asof": "2026-12-17"
+      "asof": "2026-12-18"
      },
      "hk.03692": {
       "market": "HK",
       "yf_symbol": "3692.HK",
       "stale": false,
       "daily_rows_new": 1,
-      "daily_asof": "2026-12-17",
-      "daily_rows_total": 1238,
+      "daily_asof": "2026-12-18",
+      "daily_rows_total": 1239,
       "m60_rows_new": 7,
-      "m60_rows_total": 5035,
-      "m60_asof": "2026-12-17",
+      "m60_rows_total": 5042,
+      "m60_asof": "2026-12-18",
       "status": "ok",
-      "asof": "2026-12-17"
+      "asof": "2026-12-18"
      },
      "hk.09926": {
       "market": "HK",
       "yf_symbol": "9926.HK",
       "stale": false,
       "daily_rows_new": 1,
-      "daily_asof": "2026-12-17",
-      "daily_rows_total": 1238,
+      "daily_asof": "2026-12-18",
+      "daily_rows_total": 1239,
       "m60_rows_new": 7,
-      "m60_rows_total": 5034,
-      "m60_asof": "2026-12-17",
+      "m60_rows_total": 5041,
+      "m60_asof": "2026-12-18",
       "status": "ok",
-      "asof": "2026-12-17"
+      "asof": "2026-12-18"
      },
      "hk.06990": {
       "market": "HK",
       "yf_symbol": "6990.HK",
       "stale": false,
       "daily_rows_new": 1,
-      "daily_asof": "2026-12-17",
-      "daily_rows_total": 847,
+      "daily_asof": "2026-12-18",
+      "daily_rows_total": 848,
       "m60_rows_new": 7,
-      "m60_rows_total": 5025,
-      "m60_asof": "2026-12-17",
+      "m60_rows_total": 5032,
+      "m60_asof": "2026-12-18",
       "status": "ok",
-      "asof": "2026-12-17"
+      "asof": "2026-12-18"
      },
      "us.NVDA": {
       "market": "US",
       "yf_symbol": "NVDA",
       "stale": false,
-      "daily_rows_new": 2,
-      "daily_asof": "2026-12-16",
-      "daily_rows_total": 1263,
-      "m60_rows_new": 14,
-      "m60_rows_total": 5040,
-      "m60_asof": "2026-12-16",
+      "daily_rows_new": 1,
+      "daily_asof": "2026-12-17",
+      "daily_rows_total": 1264,
+      "m60_rows_new": 7,
+      "m60_rows_total": 5047,
+      "m60_asof": "2026-12-17",
       "status": "ok",
-      "asof": "2026-12-16"
+      "asof": "2026-12-17"
      },
      "us.AVGO": {
       "market": "US",
       "yf_symbol": "AVGO",
       "stale": false,
-      "daily_rows_new": 2,
-      "daily_asof": "2026-12-16",
-      "daily_rows_total": 1263,
-      "m60_rows_new": 14,
-      "m60_rows_total": 5040,
-      "m60_asof": "2026-12-16",
+      "daily_rows_new": 1,
+      "daily_asof": "2026-12-17",
+      "daily_rows_total": 1264,
+      "m60_rows_new": 7,
+      "m60_rows_total": 5047,
+      "m60_asof": "2026-12-17",
       "status": "ok",
-      "asof": "2026-12-16"
+      "asof": "2026-12-17"
      },
      "us.AMD": {
       "market": "US",
       "yf_symbol": "AMD",
       "stale": false,
-      "daily_rows_new": 2,
-      "daily_asof": "2026-12-16",
-      "daily_rows_total": 1263,
-      "m60_rows_new": 14,
-      "m60_rows_total": 5040,
+      "daily_rows_new": 1,
+      "daily_asof": "2026-12-17",
+      "daily_rows_total": 1264,
+      "m60_rows_new": 7,
+      "m60_rows_total": 5047,
       "m60_asof": "2026-12-09",
       "status": "ok",
-      "asof": "2026-12-16"
+      "asof": "2026-12-17"
      },
      "us.TSM": {
       "market": "US",
       "yf_symbol": "TSM",
       "stale": true,
       "status": "failed",
-      "error": "is_exr fuse tripped: 1/5 new daily rows flagged ex-rights (>5%)",
+      "error": "is_exr fuse tripped: 1/6 new daily rows flagged ex-rights (>5%)",
       "daily_asof": "2026-12-09"
      },
      "us.VRT": {
       "market": "US",
       "yf_symbol": "VRT",
       "stale": false,
-      "daily_rows_new": 2,
-      "daily_asof": "2026-12-16",
-      "daily_rows_total": 1263,
-      "m60_rows_new": 14,
-      "m60_rows_total": 5039,
-      "m60_asof": "2026-12-16",
+      "daily_rows_new": 1,
+      "daily_asof": "2026-12-17",
+      "daily_rows_total": 1264,
+      "m60_rows_new": 7,
+      "m60_rows_total": 5046,
+      "m60_asof": "2026-12-17",
       "status": "ok",
-      "asof": "2026-12-16"
+      "asof": "2026-12-17"
      },
      "us.COHR": {
       "market": "US",
       "yf_symbol": "COHR",
       "stale": false,
-      "daily_rows_new": 2,
-      "daily_asof": "2026-12-16",
-      "daily_rows_total": 1263,
-      "m60_rows_new": 14,
-      "m60_rows_total": 5037,
-      "m60_asof": "2026-12-16",
+      "daily_rows_new": 1,
+      "daily_asof": "2026-12-17",
+      "daily_rows_total": 1264,
+      "m60_rows_new": 7,
+      "m60_rows_total": 5044,
+      "m60_asof": "2026-12-17",
       "status": "ok",
-      "asof": "2026-12-16"
+      "asof": "2026-12-17"
      },
      "us.ANET": {
       "market": "US",
       "yf_symbol": "ANET",
       "stale": false,
-      "daily_rows_new": 2,
-      "daily_asof": "2026-12-16",
-      "daily_rows_total": 1263,
-      "m60_rows_new": 14,
-      "m60_rows_total": 5039,
-      "m60_asof": "2026-12-16",
+      "daily_rows_new": 1,
+      "daily_asof": "2026-12-17",
+      "daily_rows_total": 1264,
+      "m60_rows_new": 7,
+      "m60_rows_total": 5046,
+      "m60_asof": "2026-12-17",
       "status": "ok",
-      "asof": "2026-12-16"
+      "asof": "2026-12-17"
      },
      "us.LITE": {
       "market": "US",
       "yf_symbol": "LITE",
       "stale": false,
-      "daily_rows_new": 2,
-      "daily_asof": "2026-12-16",
-      "daily_rows_total": 1263,
-      "m60_rows_new": 14,
-      "m60_rows_total": 5045,
-      "m60_asof": "2026-12-16",
+      "daily_rows_new": 1,
+      "daily_asof": "2026-12-17",
+      "daily_rows_total": 1264,
+      "m60_rows_new": 7,
+      "m60_rows_total": 5052,
+      "m60_asof": "2026-12-17",
       "status": "ok",
-      "asof": "2026-12-16"
+      "asof": "2026-12-17"
      },
      "us.MU": {
       "market": "US",
       "yf_symbol": "MU",
       "stale": false,
-      "daily_rows_new": 2,
-      "daily_asof": "2026-12-16",
-      "daily_rows_total": 1263,
-      "m60_rows_new": 14,
-      "m60_rows_total": 5043,
-      "m60_asof": "2026-12-16",
+      "daily_rows_new": 1,
+      "daily_asof": "2026-12-17",
+      "daily_rows_total": 1264,
+      "m60_rows_new": 7,
+      "m60_rows_total": 5050,
+      "m60_asof": "2026-12-17",
       "status": "ok",
-      "asof": "2026-12-16"
+      "asof": "2026-12-17"
      }
     },
     "yfinance_calls": 27,
-    "daily_rows_new": 21,
-    "m60_rows_new": 147,
-    "daily_rows_total": 17161,
+    "daily_rows_new": 13,
+    "m60_rows_new": 91,
+    "daily_rows_total": 17174,
     "asof_by_code": {
-     "hk.06160": "2026-12-17",
-     "hk.01801": "2026-12-17",
-     "hk.03692": "2026-12-17",
-     "hk.09926": "2026-12-17",
-     "hk.06990": "2026-12-17",
-     "us.NVDA": "2026-12-16",
-     "us.AVGO": "2026-12-16",
-     "us.AMD": "2026-12-16",
+     "hk.06160": "2026-12-18",
+     "hk.01801": "2026-12-18",
+     "hk.03692": "2026-12-18",
+     "hk.09926": "2026-12-18",
+     "hk.06990": "2026-12-18",
+     "us.NVDA": "2026-12-17",
+     "us.AVGO": "2026-12-17",
+     "us.AMD": "2026-12-17",
      "us.TSM": "2026-12-09",
-     "us.VRT": "2026-12-16",
-     "us.COHR": "2026-12-16",
-     "us.ANET": "2026-12-16",
-     "us.LITE": "2026-12-16",
-     "us.MU": "2026-12-16"
+     "us.VRT": "2026-12-17",
+     "us.COHR": "2026-12-17",
+     "us.ANET": "2026-12-17",
+     "us.LITE": "2026-12-17",
+     "us.MU": "2026-12-17"
     },
     "market_asof": {
-     "HK": "2026-12-17",
-     "US": "2026-12-16"
+     "HK": "2026-12-18",
+     "US": "2026-12-17"
     },
     "status": "ok"
    }
@@ -916,209 +919,209 @@
      "yf_symbol": "6160.HK",
      "stale": false,
      "daily_rows_new": 1,
-     "daily_asof": "2026-12-17",
-     "daily_rows_total": 1238,
+     "daily_asof": "2026-12-18",
+     "daily_rows_total": 1239,
      "m60_rows_new": 7,
-     "m60_rows_total": 5033,
-     "m60_asof": "2026-12-17",
+     "m60_rows_total": 5040,
+     "m60_asof": "2026-12-18",
      "status": "ok",
-     "asof": "2026-12-17"
+     "asof": "2026-12-18"
     },
     "hk.01801": {
      "market": "HK",
      "yf_symbol": "1801.HK",
      "stale": false,
      "daily_rows_new": 1,
-     "daily_asof": "2026-12-17",
-     "daily_rows_total": 1238,
+     "daily_asof": "2026-12-18",
+     "daily_rows_total": 1239,
      "m60_rows_new": 7,
-     "m60_rows_total": 5035,
-     "m60_asof": "2026-12-14",
+     "m60_rows_total": 5042,
+     "m60_asof": "2026-12-16",
      "status": "ok",
-     "asof": "2026-12-17"
+     "asof": "2026-12-18"
     },
     "hk.03692": {
      "market": "HK",
      "yf_symbol": "3692.HK",
      "stale": false,
      "daily_rows_new": 1,
-     "daily_asof": "2026-12-17",
-     "daily_rows_total": 1238,
+     "daily_asof": "2026-12-18",
+     "daily_rows_total": 1239,
      "m60_rows_new": 7,
-     "m60_rows_total": 5035,
-     "m60_asof": "2026-12-17",
+     "m60_rows_total": 5042,
+     "m60_asof": "2026-12-18",
      "status": "ok",
-     "asof": "2026-12-17"
+     "asof": "2026-12-18"
     },
     "hk.09926": {
      "market": "HK",
      "yf_symbol": "9926.HK",
      "stale": false,
      "daily_rows_new": 1,
-     "daily_asof": "2026-12-17",
-     "daily_rows_total": 1238,
+     "daily_asof": "2026-12-18",
+     "daily_rows_total": 1239,
      "m60_rows_new": 7,
-     "m60_rows_total": 5034,
-     "m60_asof": "2026-12-17",
+     "m60_rows_total": 5041,
+     "m60_asof": "2026-12-18",
      "status": "ok",
-     "asof": "2026-12-17"
+     "asof": "2026-12-18"
     },
     "hk.06990": {
      "market": "HK",
      "yf_symbol": "6990.HK",
      "stale": false,
      "daily_rows_new": 1,
-     "daily_asof": "2026-12-17",
-     "daily_rows_total": 847,
+     "daily_asof": "2026-12-18",
+     "daily_rows_total": 848,
      "m60_rows_new": 7,
-     "m60_rows_total": 5025,
-     "m60_asof": "2026-12-17",
+     "m60_rows_total": 5032,
+     "m60_asof": "2026-12-18",
      "status": "ok",
-     "asof": "2026-12-17"
+     "asof": "2026-12-18"
     },
     "us.NVDA": {
      "market": "US",
      "yf_symbol": "NVDA",
      "stale": false,
-     "daily_rows_new": 2,
-     "daily_asof": "2026-12-16",
-     "daily_rows_total": 1263,
-     "m60_rows_new": 14,
-     "m60_rows_total": 5040,
-     "m60_asof": "2026-12-16",
+     "daily_rows_new": 1,
+     "daily_asof": "2026-12-17",
+     "daily_rows_total": 1264,
+     "m60_rows_new": 7,
+     "m60_rows_total": 5047,
+     "m60_asof": "2026-12-17",
      "status": "ok",
-     "asof": "2026-12-16"
+     "asof": "2026-12-17"
     },
     "us.AVGO": {
      "market": "US",
      "yf_symbol": "AVGO",
      "stale": false,
-     "daily_rows_new": 2,
-     "daily_asof": "2026-12-16",
-     "daily_rows_total": 1263,
-     "m60_rows_new": 14,
-     "m60_rows_total": 5040,
-     "m60_asof": "2026-12-16",
+     "daily_rows_new": 1,
+     "daily_asof": "2026-12-17",
+     "daily_rows_total": 1264,
+     "m60_rows_new": 7,
+     "m60_rows_total": 5047,
+     "m60_asof": "2026-12-17",
      "status": "ok",
-     "asof": "2026-12-16"
+     "asof": "2026-12-17"
     },
     "us.AMD": {
      "market": "US",
      "yf_symbol": "AMD",
      "stale": false,
-     "daily_rows_new": 2,
-     "daily_asof": "2026-12-16",
-     "daily_rows_total": 1263,
-     "m60_rows_new": 14,
-     "m60_rows_total": 5040,
+     "daily_rows_new": 1,
+     "daily_asof": "2026-12-17",
+     "daily_rows_total": 1264,
+     "m60_rows_new": 7,
+     "m60_rows_total": 5047,
      "m60_asof": "2026-12-09",
      "status": "ok",
-     "asof": "2026-12-16"
+     "asof": "2026-12-17"
     },
     "us.TSM": {
      "market": "US",
      "yf_symbol": "TSM",
      "stale": true,
      "status": "failed",
-     "error": "is_exr fuse tripped: 1/5 new daily rows flagged ex-rights (>5%)",
+     "error": "is_exr fuse tripped: 1/6 new daily rows flagged ex-rights (>5%)",
      "daily_asof": "2026-12-09"
     },
     "us.VRT": {
      "market": "US",
      "yf_symbol": "VRT",
      "stale": false,
-     "daily_rows_new": 2,
-     "daily_asof": "2026-12-16",
-     "daily_rows_total": 1263,
-     "m60_rows_new": 14,
-     "m60_rows_total": 5039,
-     "m60_asof": "2026-12-16",
+     "daily_rows_new": 1,
+     "daily_asof": "2026-12-17",
+     "daily_rows_total": 1264,
+     "m60_rows_new": 7,
+     "m60_rows_total": 5046,
+     "m60_asof": "2026-12-17",
      "status": "ok",
-     "asof": "2026-12-16"
+     "asof": "2026-12-17"
     },
     "us.COHR": {
      "market": "US",
      "yf_symbol": "COHR",
      "stale": false,
-     "daily_rows_new": 2,
-     "daily_asof": "2026-12-16",
-     "daily_rows_total": 1263,
-     "m60_rows_new": 14,
-     "m60_rows_total": 5037,
-     "m60_asof": "2026-12-16",
+     "daily_rows_new": 1,
+     "daily_asof": "2026-12-17",
+     "daily_rows_total": 1264,
+     "m60_rows_new": 7,
+     "m60_rows_total": 5044,
+     "m60_asof": "2026-12-17",
      "status": "ok",
-     "asof": "2026-12-16"
+     "asof": "2026-12-17"
     },
     "us.ANET": {
      "market": "US",
      "yf_symbol": "ANET",
      "stale": false,
-     "daily_rows_new": 2,
-     "daily_asof": "2026-12-16",
-     "daily_rows_total": 1263,
-     "m60_rows_new": 14,
-     "m60_rows_total": 5039,
-     "m60_asof": "2026-12-16",
+     "daily_rows_new": 1,
+     "daily_asof": "2026-12-17",
+     "daily_rows_total": 1264,
+     "m60_rows_new": 7,
+     "m60_rows_total": 5046,
+     "m60_asof": "2026-12-17",
      "status": "ok",
-     "asof": "2026-12-16"
+     "asof": "2026-12-17"
     },
     "us.LITE": {
      "market": "US",
      "yf_symbol": "LITE",
      "stale": false,
-     "daily_rows_new": 2,
-     "daily_asof": "2026-12-16",
-     "daily_rows_total": 1263,
-     "m60_rows_new": 14,
-     "m60_rows_total": 5045,
-     "m60_asof": "2026-12-16",
+     "daily_rows_new": 1,
+     "daily_asof": "2026-12-17",
+     "daily_rows_total": 1264,
+     "m60_rows_new": 7,
+     "m60_rows_total": 5052,
+     "m60_asof": "2026-12-17",
      "status": "ok",
-     "asof": "2026-12-16"
+     "asof": "2026-12-17"
     },
     "us.MU": {
      "market": "US",
      "yf_symbol": "MU",
      "stale": false,
-     "daily_rows_new": 2,
-     "daily_asof": "2026-12-16",
-     "daily_rows_total": 1263,
-     "m60_rows_new": 14,
-     "m60_rows_total": 5043,
-     "m60_asof": "2026-12-16",
+     "daily_rows_new": 1,
+     "daily_asof": "2026-12-17",
+     "daily_rows_total": 1264,
+     "m60_rows_new": 7,
+     "m60_rows_total": 5050,
+     "m60_asof": "2026-12-17",
      "status": "ok",
-     "asof": "2026-12-16"
+     "asof": "2026-12-17"
     }
    },
    "yfinance_calls": 27,
-   "daily_rows_new": 21,
-   "m60_rows_new": 147,
-   "daily_rows_total": 17161,
+   "daily_rows_new": 13,
+   "m60_rows_new": 91,
+   "daily_rows_total": 17174,
    "asof_by_code": {
-    "hk.06160": "2026-12-17",
-    "hk.01801": "2026-12-17",
-    "hk.03692": "2026-12-17",
-    "hk.09926": "2026-12-17",
-    "hk.06990": "2026-12-17",
-    "us.NVDA": "2026-12-16",
-    "us.AVGO": "2026-12-16",
-    "us.AMD": "2026-12-16",
+    "hk.06160": "2026-12-18",
+    "hk.01801": "2026-12-18",
+    "hk.03692": "2026-12-18",
+    "hk.09926": "2026-12-18",
+    "hk.06990": "2026-12-18",
+    "us.NVDA": "2026-12-17",
+    "us.AVGO": "2026-12-17",
+    "us.AMD": "2026-12-17",
     "us.TSM": "2026-12-09",
-    "us.VRT": "2026-12-16",
-    "us.COHR": "2026-12-16",
-    "us.ANET": "2026-12-16",
-    "us.LITE": "2026-12-16",
-    "us.MU": "2026-12-16"
+    "us.VRT": "2026-12-17",
+    "us.COHR": "2026-12-17",
+    "us.ANET": "2026-12-17",
+    "us.LITE": "2026-12-17",
+    "us.MU": "2026-12-17"
    },
    "market_asof": {
-    "HK": "2026-12-17",
-    "US": "2026-12-16"
+    "HK": "2026-12-18",
+    "US": "2026-12-17"
    },
    "status": "ok"
   },
   "schema": "cockpit v1.2 (aligned to Step 1 regime output: date/state/indicators + watchlist radar + position sentinel; rows carry market/currency/stage/tv_symbol; meta carries a_share_asof/hk_asof/us_asof)"
  },
  "regime": {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "state": "S1_WEAK_RECOVER",
   "prev_state": "S1_WEAK_RECOVER",
   "transition": null,
@@ -1131,23 +1134,23 @@
    "S3_CRISIS": 0.0
   },
   "indicators": {
-   "r_ew": 0.0002,
-   "DVR": 0.2078,
-   "UVR": 0.1567,
-   "ILLIQ_DAY": 0.0092,
-   "ILLIQ_R": 0.6459,
-   "SVR": 2.3324,
-   "AMT_R": 0.8614,
-   "BREADTH60": 0.2354,
-   "DVR_p": 0.076,
-   "UVR_p": 0.096,
-   "ILLIQ_R_p": 0.008,
-   "SVR_p": 0.956,
-   "AMT_R_p": 0.18,
-   "valid_members": 4992,
+   "r_ew": -0.0062,
+   "DVR": 0.2493,
+   "UVR": 0.1451,
+   "ILLIQ_DAY": 0.0107,
+   "ILLIQ_R": 0.65,
+   "SVR": 2.122,
+   "AMT_R": 0.8341,
+   "BREADTH60": 0.2307,
+   "DVR_p": 0.1,
+   "UVR_p": 0.08,
+   "ILLIQ_R_p": 0.012,
+   "SVR_p": 0.932,
+   "AMT_R_p": 0.096,
+   "valid_members": 4993,
    "insufficient_members": false
   },
-  "pressure": 45.3,
+  "pressure": 47.0,
   "pressure_inputs_missing": [],
   "pressure_note": "驾驶舱自定义合成（0-100，权重 DVR_p .30 / ILLIQ_R_p .20 / SVR_p .20 / (1-AMT_R_p) .15 / (1-BREADTH60) .15）；非 spec 口径",
   "confirm_progress": [
@@ -1158,41 +1161,23 @@
      "S1_WEAK_RECOVER"
     ],
     "to": "S2_SQUEEZE",
-    "count": 1,
+    "count": 2,
     "confirm_days": 3,
-    "progress": "1/3"
+    "progress": "2/3"
    }
   ],
   "dvr_at_s3_enter": null,
-  "dvr_now": 0.2078,
+  "dvr_now": 0.2493,
   "dvr_improved_vs_s3_enter": null,
   "dividend_switch": {
    "signal_index": "sh.000922",
-   "close": 5533.97,
-   "ma20": 5502.51,
+   "close": 5565.11,
+   "ma20": 5504.28,
    "above_ma20": true,
    "allocate_to_515180": false,
    "portion": null
   },
   "history": [
-   {
-    "date": "2026-09-17",
-    "state": "S1_WEAK_RECOVER",
-    "DVR": 0.771,
-    "UVR": 0.2995,
-    "ILLIQ_R": 0.9988,
-    "SVR": 1.4244,
-    "AMT_R": 0.8117,
-    "DVR_p": 0.576,
-    "UVR_p": 0.232,
-    "ILLIQ_R_p": 0.436,
-    "SVR_p": 0.86,
-    "AMT_R_p": 0.088,
-    "BREADTH60": 0.4647,
-    "pressure": 64.9,
-    "pressure_inputs_missing": [],
-    "valid_members": 4960
-   },
    {
     "date": "2026-09-18",
     "state": "S1_WEAK_RECOVER",
@@ -2254,6 +2239,24 @@
     "pressure": 45.3,
     "pressure_inputs_missing": [],
     "valid_members": 4992
+   },
+   {
+    "date": "2026-12-18",
+    "state": "S1_WEAK_RECOVER",
+    "DVR": 0.2493,
+    "UVR": 0.1451,
+    "ILLIQ_R": 0.65,
+    "SVR": 2.122,
+    "AMT_R": 0.8341,
+    "DVR_p": 0.1,
+    "UVR_p": 0.08,
+    "ILLIQ_R_p": 0.012,
+    "SVR_p": 0.932,
+    "AMT_R_p": 0.096,
+    "BREADTH60": 0.2307,
+    "pressure": 47.0,
+    "pressure_inputs_missing": [],
+    "valid_members": 4993
    }
   ],
   "landmarks": [
@@ -2342,7 +2345,7 @@
    "mismatch_sample": []
   },
   "live_overlay": {
-   "live_daily_rows": 73038,
+   "live_daily_rows": 78253,
    "live_unknown_codes_dropped": 3
   }
  },
@@ -2356,26 +2359,26 @@
    "currency": "CNY",
    "stage": "S2",
    "tv_symbol": "SZSE:300054",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 62.03,
-   "close_hfq": 804.3308,
-   "pct_chg_1d": -2.24,
+   "close_raw": 61.04,
+   "close_hfq": 791.4937,
+   "pct_chg_1d": -1.6,
    "hfq_factor": 12.966803,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    816.338,
-    835.0322,
-    804.8989,
-    791.3144,
-    789.2091,
-    846.0154,
-    916.3694,
-    814.2747
+    809.1026,
+    831.1521,
+    805.8374,
+    793.1031,
+    787.0708,
+    843.5823,
+    915.302,
+    815.5816
    ],
    "weekly_bi_state": [
     -1,
@@ -2383,16 +2386,16 @@
    ],
    "daily_bi_state": [
     -1,
-    0
+    1
    ],
    "boll_1w": {
-    "mid_hfq": 851.8476,
-    "upper_hfq": 1021.8944,
-    "lower_hfq": 681.8009,
-    "mid_raw": 65.6945,
-    "upper_raw": 78.8085,
-    "lower_raw": 52.5805,
-    "bandwidth": 0.3992,
+    "mid_hfq": 846.8943,
+    "upper_hfq": 1017.9106,
+    "lower_hfq": 675.8781,
+    "mid_raw": 65.3125,
+    "upper_raw": 78.5013,
+    "lower_raw": 52.1237,
+    "bandwidth": 0.4039,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -2403,9 +2406,9 @@
     "squeeze": "VALID"
    },
    "macd_60m": {
-    "dif": -4.7223,
-    "dea": -3.6073,
-    "hist": -2.2299,
+    "dif": -7.5652,
+    "dea": -5.1537,
+    "hist": -4.8228,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -2438,11 +2441,11 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8288,
+   "bars_60m_fed": 8292,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 27.2644,
-   "ma5w_recovered": true
+   "atr20_hfq": 27.6671,
+   "ma5w_recovered": false
   },
   {
    "code": "sh.688019",
@@ -2453,26 +2456,26 @@
    "currency": "CNY",
    "stage": "S2",
    "tv_symbol": "SSE:688019",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 238.91,
-   "close_hfq": 965.8042,
-   "pct_chg_1d": -1.57,
+   "close_raw": 237.98,
+   "close_hfq": 962.0446,
+   "pct_chg_1d": -0.39,
    "hfq_factor": 4.042544,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    971.7386,
-    968.9822,
-    929.2461,
-    895.6922,
-    848.5138,
-    889.3138,
-    942.2033,
-    891.4097
+    967.6233,
+    969.1284,
+    932.8132,
+    902.0319,
+    849.4193,
+    888.6915,
+    942.3141,
+    892.6355
    ],
    "weekly_bi_state": [
     -1,
@@ -2483,13 +2486,13 @@
     0
    ],
    "boll_1w": {
-    "mid_hfq": 888.1813,
-    "upper_hfq": 1079.4791,
-    "lower_hfq": 696.8834,
-    "mid_raw": 219.7085,
-    "upper_raw": 267.0297,
-    "lower_raw": 172.3873,
-    "bandwidth": 0.4308,
+    "mid_hfq": 888.3026,
+    "upper_hfq": 1079.7844,
+    "lower_hfq": 696.8207,
+    "mid_raw": 219.7385,
+    "upper_raw": 267.1052,
+    "lower_raw": 172.3718,
+    "bandwidth": 0.4311,
     "position": "中轨之上"
    },
    "boll_evidence": {
@@ -2500,11 +2503,11 @@
     "squeeze": "VALID"
    },
    "macd_60m": {
-    "dif": 1.6112,
-    "dea": 3.8123,
-    "hist": -4.4021,
-    "guard_state": "ABOVE_ZERO",
-    "guard_label": "0轴之上"
+    "dif": -1.5599,
+    "dea": 1.2255,
+    "hist": -5.5708,
+    "guard_state": "MIXED",
+    "guard_label": "0轴缠绕"
    },
    "latest_segment_60m": {
     "direction": 1,
@@ -2535,10 +2538,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 7192,
+   "bars_60m_fed": 7196,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 33.8914,
+   "atr20_hfq": 33.7999,
    "ma5w_recovered": true
   },
   {
@@ -2550,26 +2553,26 @@
    "currency": "CNY",
    "stage": "S2",
    "tv_symbol": "SZSE:300666",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 221.55,
-   "close_hfq": 226.337,
-   "pct_chg_1d": -3.08,
+   "close_raw": 221.45,
+   "close_hfq": 226.2349,
+   "pct_chg_1d": -0.05,
    "hfq_factor": 1.021607,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    239.0846,
-    235.6855,
-    222.5542,
-    213.6634,
-    205.2327,
-    222.833,
-    239.5561,
-    204.5389
+    234.6815,
+    235.4506,
+    223.658,
+    215.3298,
+    204.8209,
+    222.4762,
+    239.7746,
+    205.1073
    ],
    "weekly_bi_state": [
     -1,
@@ -2580,13 +2583,13 @@
     1
    ],
    "boll_1w": {
-    "mid_hfq": 222.4411,
-    "upper_hfq": 282.3458,
-    "lower_hfq": 162.5365,
-    "mid_raw": 217.7365,
-    "upper_raw": 276.3742,
-    "lower_raw": 159.0988,
-    "bandwidth": 0.5386,
+    "mid_hfq": 223.3621,
+    "upper_hfq": 282.9043,
+    "lower_hfq": 163.8199,
+    "mid_raw": 218.638,
+    "upper_raw": 276.9209,
+    "lower_raw": 160.3551,
+    "bandwidth": 0.5331,
     "position": "中轨之上"
    },
    "boll_evidence": {
@@ -2597,11 +2600,11 @@
     "squeeze": "VALID"
    },
    "macd_60m": {
-    "dif": -1.8893,
-    "dea": 1.1158,
-    "hist": -6.0101,
-    "guard_state": "MIXED",
-    "guard_label": "0轴缠绕"
+    "dif": -3.0613,
+    "dea": -1.0794,
+    "hist": -3.9638,
+    "guard_state": "BELOW_ZERO",
+    "guard_label": "0轴之下"
    },
    "latest_segment_60m": {
     "direction": 1,
@@ -2632,10 +2635,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8240,
+   "bars_60m_fed": 8244,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 10.344,
+   "atr20_hfq": 10.1338,
    "ma5w_recovered": true
   },
   {
@@ -2647,26 +2650,26 @@
    "currency": "CNY",
    "stage": "S2",
    "tv_symbol": "SSE:688120",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 217.29,
-   "close_hfq": 1013.8367,
-   "pct_chg_1d": -0.33,
+   "close_raw": 223.0,
+   "close_hfq": 1040.4785,
+   "pct_chg_1d": 2.63,
    "hfq_factor": 4.665823,
    "ma9_tier": 2,
    "ma9_values_hfq": [
-    1004.5424,
-    1050.2409,
-    1021.5886,
-    980.4719,
-    991.9014,
-    1075.3537,
-    1094.9616,
-    916.4788
+    1005.8675,
+    1049.7563,
+    1023.0772,
+    987.2113,
+    989.851,
+    1073.4507,
+    1095.7121,
+    918.7994
    ],
    "weekly_bi_state": [
     -1,
@@ -2677,13 +2680,13 @@
     1
    ],
    "boll_1w": {
-    "mid_hfq": 1085.814,
-    "upper_hfq": 1338.0975,
-    "lower_hfq": 833.5305,
-    "mid_raw": 232.7165,
-    "upper_raw": 286.787,
-    "lower_raw": 178.646,
-    "bandwidth": 0.4647,
+    "mid_hfq": 1077.8868,
+    "upper_hfq": 1325.3608,
+    "lower_hfq": 830.4127,
+    "mid_raw": 231.0175,
+    "upper_raw": 284.0572,
+    "lower_raw": 177.9778,
+    "bandwidth": 0.4592,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -2694,9 +2697,9 @@
     "squeeze": "VALID"
    },
    "macd_60m": {
-    "dif": -10.799,
-    "dea": -14.086,
-    "hist": 6.574,
+    "dif": -2.7841,
+    "dea": -8.6224,
+    "hist": 11.6767,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -2729,10 +2732,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 4404,
+   "bars_60m_fed": 4408,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 43.3357,
+   "atr20_hfq": 42.8765,
    "ma5w_recovered": true
   },
   {
@@ -2744,26 +2747,26 @@
    "currency": "CNY",
    "stage": "S2(早期)",
    "tv_symbol": "SSE:688347",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 181.51,
-   "close_hfq": 182.2615,
-   "pct_chg_1d": -1.86,
+   "close_raw": 190.3,
+   "close_hfq": 191.0878,
+   "pct_chg_1d": 4.84,
    "hfq_factor": 1.00414,
-   "ma9_tier": 1,
+   "ma9_tier": 2,
    "ma9_values_hfq": [
-    191.0778,
-    205.5189,
-    203.0275,
-    188.0488,
-    184.3073,
-    206.05,
-    234.5904,
-    195.1597
+    188.9229,
+    203.92,
+    202.5704,
+    189.4954,
+    183.6903,
+    205.1701,
+    234.7389,
+    195.5149
    ],
    "weekly_bi_state": [
     -1,
@@ -2774,13 +2777,13 @@
     1
    ],
    "boll_1w": {
-    "mid_hfq": 208.9209,
-    "upper_hfq": 276.5199,
-    "lower_hfq": 141.3218,
-    "mid_raw": 208.0595,
-    "upper_raw": 275.3798,
-    "lower_raw": 140.7392,
-    "bandwidth": 0.6471,
+    "mid_hfq": 206.531,
+    "upper_hfq": 273.0954,
+    "lower_hfq": 139.9666,
+    "mid_raw": 205.6795,
+    "upper_raw": 271.9695,
+    "lower_raw": 139.3895,
+    "bandwidth": 0.6446,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -2791,9 +2794,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -6.785,
-    "dea": -5.9631,
-    "hist": -1.6437,
+    "dif": -4.3854,
+    "dea": -5.3615,
+    "hist": 1.9523,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -2826,11 +2829,11 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 3224,
+   "bars_60m_fed": 3228,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 9.8596,
-   "ma5w_recovered": true
+   "atr20_hfq": 10.313,
+   "ma5w_recovered": false
   },
   {
    "code": "sh.688981",
@@ -2841,43 +2844,43 @@
    "currency": "CNY",
    "stage": "S2",
    "tv_symbol": "SSE:688981",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 119.25,
-   "close_hfq": 119.25,
-   "pct_chg_1d": -0.39,
+   "close_raw": 120.15,
+   "close_hfq": 120.15,
+   "pct_chg_1d": 0.75,
    "hfq_factor": 1.0,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    120.044,
-    125.8646,
-    125.7457,
-    119.3809,
-    114.0271,
-    117.8683,
-    126.7533,
-    121.6237
+    120.206,
+    125.03,
+    125.6457,
+    119.9735,
+    114.0302,
+    117.7745,
+    126.7042,
+    121.6122
    ],
    "weekly_bi_state": [
-    -1,
-    1
+    1,
+    0
    ],
    "daily_bi_state": [
-    -1,
-    1
+    1,
+    0
    ],
    "boll_1w": {
-    "mid_hfq": 118.52,
-    "upper_hfq": 138.8516,
-    "lower_hfq": 98.1884,
-    "mid_raw": 118.52,
-    "upper_raw": 138.8516,
-    "lower_raw": 98.1884,
-    "bandwidth": 0.3431,
+    "mid_hfq": 118.328,
+    "upper_hfq": 138.5214,
+    "lower_hfq": 98.1346,
+    "mid_raw": 118.328,
+    "upper_raw": 138.5214,
+    "lower_raw": 98.1346,
+    "bandwidth": 0.3413,
     "position": "中轨之上"
    },
    "boll_evidence": {
@@ -2888,9 +2891,9 @@
     "squeeze": "VALID"
    },
    "macd_60m": {
-    "dif": -1.8312,
-    "dea": -1.8745,
-    "hist": 0.0866,
+    "dif": -1.3297,
+    "dea": -1.6232,
+    "hist": 0.587,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -2923,10 +2926,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 6212,
+   "bars_60m_fed": 6216,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 3.5079,
+   "atr20_hfq": 3.3521,
    "ma5w_recovered": false
   },
   {
@@ -2938,26 +2941,26 @@
    "currency": "CNY",
    "stage": "S2(贴线)",
    "tv_symbol": "SSE:688012",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 271.0,
-   "close_hfq": 406.265,
-   "pct_chg_1d": -0.87,
+   "close_raw": 275.0,
+   "close_hfq": 412.2616,
+   "pct_chg_1d": 1.48,
    "hfq_factor": 1.499133,
-   "ma9_tier": 2,
+   "ma9_tier": 6,
    "ma9_values_hfq": [
-    402.2744,
-    408.5841,
-    399.6225,
-    384.7626,
-    400.5591,
-    451.964,
-    484.4712,
-    431.4994
+    406.268,
+    408.4768,
+    400.9431,
+    387.338,
+    398.8064,
+    450.4034,
+    484.0123,
+    432.0921
    ],
    "weekly_bi_state": [
     -1,
@@ -2968,13 +2971,13 @@
     1
    ],
    "boll_1w": {
-    "mid_hfq": 461.5508,
-    "upper_hfq": 603.0867,
-    "lower_hfq": 320.0149,
-    "mid_raw": 307.8785,
-    "upper_raw": 402.2904,
-    "lower_raw": 213.4666,
-    "bandwidth": 0.6133,
+    "mid_hfq": 456.3788,
+    "upper_hfq": 597.1795,
+    "lower_hfq": 315.5781,
+    "mid_raw": 304.4285,
+    "upper_raw": 398.3499,
+    "lower_raw": 210.5071,
+    "bandwidth": 0.617,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -2985,9 +2988,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": 1.1745,
-    "dea": 0.7128,
-    "hist": 0.9234,
+    "dif": 1.6968,
+    "dea": 1.1953,
+    "hist": 1.0031,
     "guard_state": "ABOVE_ZERO",
     "guard_label": "0轴之上"
    },
@@ -3020,11 +3023,11 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 7156,
+   "bars_60m_fed": 7160,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 14.0698,
-   "ma5w_recovered": false
+   "atr20_hfq": 14.136,
+   "ma5w_recovered": true
   },
   {
    "code": "sh.688072",
@@ -3035,26 +3038,26 @@
    "currency": "CNY",
    "stage": "S2(贴线)",
    "tv_symbol": "SSE:688072",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 600.83,
-   "close_hfq": 1322.3619,
-   "pct_chg_1d": -5.8,
+   "close_raw": 602.6,
+   "close_hfq": 1326.2575,
+   "pct_chg_1d": 0.29,
    "hfq_factor": 2.200892,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    1394.7757,
-    1360.4458,
-    1279.9811,
-    1199.9224,
-    1223.3296,
-    1324.5714,
-    1422.6069,
-    1202.2563
+    1370.83,
+    1363.0192,
+    1285.7559,
+    1211.4182,
+    1219.4119,
+    1322.4037,
+    1422.5622,
+    1204.8347
    ],
    "weekly_bi_state": [
     -1,
@@ -3065,13 +3068,13 @@
     1
    ],
    "boll_1w": {
-    "mid_hfq": 1342.2019,
-    "upper_hfq": 1706.5164,
-    "lower_hfq": 977.8874,
-    "mid_raw": 609.8445,
-    "upper_raw": 775.3749,
-    "lower_raw": 444.3141,
-    "bandwidth": 0.5429,
+    "mid_hfq": 1335.38,
+    "upper_hfq": 1695.4994,
+    "lower_hfq": 975.2606,
+    "mid_raw": 606.7449,
+    "upper_raw": 770.3692,
+    "lower_raw": 443.1206,
+    "bandwidth": 0.5394,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -3082,11 +3085,11 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -3.8227,
-    "dea": 11.4292,
-    "hist": -30.5037,
-    "guard_state": "MIXED",
-    "guard_label": "0轴缠绕"
+    "dif": -14.4841,
+    "dea": -2.3311,
+    "hist": -24.3059,
+    "guard_state": "BELOW_ZERO",
+    "guard_label": "0轴之下"
    },
    "latest_segment_60m": {
     "direction": 1,
@@ -3117,10 +3120,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 4488,
+   "bars_60m_fed": 4492,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 54.245,
+   "atr20_hfq": 52.1681,
    "ma5w_recovered": true
   },
   {
@@ -3132,26 +3135,26 @@
    "currency": "CNY",
    "stage": "S1",
    "tv_symbol": "SSE:688268",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 92.89,
-   "close_hfq": 96.9455,
-   "pct_chg_1d": -0.92,
+   "close_raw": 91.21,
+   "close_hfq": 95.1921,
+   "pct_chg_1d": -1.81,
    "hfq_factor": 1.043659,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    97.4944,
-    100.8223,
-    98.0607,
-    100.4028,
-    105.8513,
-    121.9681,
-    148.9919,
-    130.6437
+    96.887,
+    100.1094,
+    97.8743,
+    100.1606,
+    105.0767,
+    121.213,
+    148.5052,
+    130.7958
    ],
    "weekly_bi_state": [
     -1,
@@ -3162,13 +3165,13 @@
     0
    ],
    "boll_1w": {
-    "mid_hfq": 123.564,
-    "upper_hfq": 168.2078,
-    "lower_hfq": 78.9202,
-    "mid_raw": 118.395,
-    "upper_raw": 161.1712,
-    "lower_raw": 75.6188,
-    "bandwidth": 0.7226,
+    "mid_hfq": 121.7042,
+    "upper_hfq": 167.7982,
+    "lower_hfq": 75.6103,
+    "mid_raw": 116.613,
+    "upper_raw": 160.7787,
+    "lower_raw": 72.4473,
+    "bandwidth": 0.7575,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -3179,9 +3182,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -0.3336,
-    "dea": -0.4605,
-    "hist": 0.2538,
+    "dif": -0.6432,
+    "dea": -0.482,
+    "hist": -0.3223,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -3214,10 +3217,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 6764,
+   "bars_60m_fed": 6768,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 5.3584,
+   "atr20_hfq": 5.3611,
    "ma5w_recovered": false
   },
   {
@@ -3229,26 +3232,26 @@
    "currency": "CNY",
    "stage": "S1",
    "tv_symbol": "SSE:603650",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 47.98,
-   "close_hfq": 52.8815,
-   "pct_chg_1d": -0.89,
+   "close_raw": 47.34,
+   "close_hfq": 52.1761,
+   "pct_chg_1d": -1.33,
    "hfq_factor": 1.102157,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    53.2033,
-    55.2257,
-    54.2314,
-    53.192,
-    55.2469,
-    61.5047,
-    66.3693,
-    64.0833
+    52.9608,
+    54.7263,
+    54.1359,
+    53.2993,
+    54.8193,
+    61.2919,
+    66.2952,
+    64.1004
    ],
    "weekly_bi_state": [
     -1,
@@ -3259,13 +3262,13 @@
     0
    ],
    "boll_1w": {
-    "mid_hfq": 61.9313,
-    "upper_hfq": 80.756,
-    "lower_hfq": 43.1066,
-    "mid_raw": 56.191,
-    "upper_raw": 73.2708,
-    "lower_raw": 39.1112,
-    "bandwidth": 0.6079,
+    "mid_hfq": 61.5538,
+    "upper_hfq": 80.8374,
+    "lower_hfq": 42.2702,
+    "mid_raw": 55.8485,
+    "upper_raw": 73.3448,
+    "lower_raw": 38.3522,
+    "bandwidth": 0.6266,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -3276,9 +3279,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -0.4176,
-    "dea": -0.4725,
-    "hist": 0.1098,
+    "dif": -0.4749,
+    "dea": -0.4462,
+    "hist": -0.0573,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -3311,10 +3314,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8232,
+   "bars_60m_fed": 8236,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 1.7733,
+   "atr20_hfq": 1.7281,
    "ma5w_recovered": false
   },
   {
@@ -3326,26 +3329,26 @@
    "currency": "CNY",
    "stage": "S2(ABF S1)",
    "tv_symbol": "SZSE:002916",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 218.6,
-   "close_hfq": 518.6882,
-   "pct_chg_1d": 2.02,
+   "close_raw": 217.34,
+   "close_hfq": 515.6985,
+   "pct_chg_1d": -0.58,
    "hfq_factor": 2.372773,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    521.3314,
-    548.5066,
-    532.831,
-    519.3714,
-    607.1175,
-    713.0743,
-    791.5217,
-    725.7068
+    519.2956,
+    542.9014,
+    533.5203,
+    518.6358,
+    599.4746,
+    708.6676,
+    789.4708,
+    725.5688
    ],
    "weekly_bi_state": [
     -1,
@@ -3356,13 +3359,13 @@
     0
    ],
    "boll_1w": {
-    "mid_hfq": 729.3999,
-    "upper_hfq": 1064.8046,
-    "lower_hfq": 393.9952,
-    "mid_raw": 307.404,
-    "upper_raw": 448.7596,
-    "lower_raw": 166.0484,
-    "bandwidth": 0.9197,
+    "mid_hfq": 718.6441,
+    "upper_hfq": 1066.7344,
+    "lower_hfq": 370.5538,
+    "mid_raw": 302.871,
+    "upper_raw": 449.5729,
+    "lower_raw": 156.1691,
+    "bandwidth": 0.9687,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -3373,9 +3376,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -5.8516,
-    "dea": -7.2012,
-    "hist": 2.6992,
+    "dif": -4.4785,
+    "dea": -5.5979,
+    "hist": 2.2388,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -3408,11 +3411,11 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8300,
+   "bars_60m_fed": 8304,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 20.4383,
-   "ma5w_recovered": true
+   "atr20_hfq": 20.3584,
+   "ma5w_recovered": false
   },
   {
    "code": "sz.000977",
@@ -3423,26 +3426,26 @@
    "currency": "CNY",
    "stage": "S2(贴线)",
    "tv_symbol": "SZSE:000977",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 47.23,
-   "close_hfq": 237.2143,
-   "pct_chg_1d": 0.32,
+   "close_raw": 46.75,
+   "close_hfq": 234.8035,
+   "pct_chg_1d": -1.02,
    "hfq_factor": 5.022534,
-   "ma9_tier": 2,
+   "ma9_tier": 1,
    "ma9_values_hfq": [
-    236.5212,
-    242.6386,
-    236.2241,
-    249.8652,
-    269.7393,
-    311.8102,
-    329.451,
-    328.6773
+    235.9486,
+    241.9123,
+    236.1548,
+    248.7558,
+    267.6253,
+    310.0472,
+    328.7688,
+    328.2502
    ],
    "weekly_bi_state": [
     -1,
@@ -3453,13 +3456,13 @@
     0
    ],
    "boll_1w": {
-    "mid_hfq": 318.3081,
-    "upper_hfq": 435.7148,
-    "lower_hfq": 200.9014,
-    "mid_raw": 63.376,
-    "upper_raw": 86.752,
-    "lower_raw": 40.0,
-    "bandwidth": 0.7377,
+    "mid_hfq": 312.0149,
+    "upper_hfq": 433.1002,
+    "lower_hfq": 190.9296,
+    "mid_raw": 62.123,
+    "upper_raw": 86.2314,
+    "lower_raw": 38.0146,
+    "bandwidth": 0.7762,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -3470,9 +3473,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -1.0851,
-    "dea": -1.5666,
-    "hist": 0.963,
+    "dif": -1.0889,
+    "dea": -1.2108,
+    "hist": 0.2439,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -3505,11 +3508,11 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8276,
+   "bars_60m_fed": 8280,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 5.3292,
-   "ma5w_recovered": false
+   "atr20_hfq": 5.2155,
+   "ma5w_recovered": true
   },
   {
    "code": "sz.300442",
@@ -3520,26 +3523,26 @@
    "currency": "CNY",
    "stage": "S2",
    "tv_symbol": "SZSE:300442",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 47.7,
-   "close_hfq": 93.0959,
-   "pct_chg_1d": 0.48,
+   "close_raw": 46.78,
+   "close_hfq": 91.3003,
+   "pct_chg_1d": -1.93,
    "hfq_factor": 1.951696,
-   "ma9_tier": 2,
+   "ma9_tier": 1,
    "ma9_values_hfq": [
-    92.9671,
-    96.3132,
-    95.2167,
-    100.0531,
-    105.3625,
-    113.1819,
-    126.8348,
-    141.6601
+    92.444,
+    95.6496,
+    94.8227,
+    99.7104,
+    104.6091,
+    112.6891,
+    126.2401,
+    141.6141
    ],
    "weekly_bi_state": [
     -1,
@@ -3550,26 +3553,26 @@
     0
    ],
    "boll_1w": {
-    "mid_hfq": 115.123,
-    "upper_hfq": 141.8263,
-    "lower_hfq": 88.4198,
-    "mid_raw": 58.9861,
-    "upper_raw": 72.6682,
-    "lower_raw": 45.3041,
-    "bandwidth": 0.4639,
+    "mid_hfq": 113.5595,
+    "upper_hfq": 141.9444,
+    "lower_hfq": 85.1747,
+    "mid_raw": 58.1851,
+    "upper_raw": 72.7287,
+    "lower_raw": 43.6414,
+    "bandwidth": 0.4999,
     "position": "中轨之下"
    },
    "boll_evidence": {
-    "E_BOLL_1": "MISSING",
+    "E_BOLL_1": "VALID",
     "E_BOLL_2": "MISSING",
     "E_BOLL_3": "MISSING",
     "overrun": "NORMAL",
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -0.685,
-    "dea": -0.9895,
-    "hist": 0.609,
+    "dif": -0.8019,
+    "dea": -0.8397,
+    "hist": 0.0755,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -3602,10 +3605,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8236,
+   "bars_60m_fed": 8240,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 2.5557,
+   "atr20_hfq": 2.5999,
    "ma5w_recovered": false
   },
   {
@@ -3617,26 +3620,26 @@
    "currency": "CNY",
    "stage": "S1",
    "tv_symbol": "SSE:688795",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 318.87,
-   "close_hfq": 318.87,
-   "pct_chg_1d": -1.77,
+   "close_raw": 334.43,
+   "close_hfq": 334.43,
+   "pct_chg_1d": 4.88,
    "hfq_factor": 1.0,
-   "ma9_tier": 1,
+   "ma9_tier": 6,
    "ma9_values_hfq": [
-    328.044,
-    315.3615,
-    304.0324,
-    317.1571,
-    335.2049,
-    394.5169,
-    490.072,
-    536.2071
+    325.71,
+    317.8738,
+    305.4833,
+    317.4476,
+    333.4067,
+    391.5566,
+    487.5865,
+    535.1192
    ],
    "weekly_bi_state": [
     -1,
@@ -3647,13 +3650,13 @@
     0
    ],
    "boll_1w": {
-    "mid_hfq": 412.53,
-    "upper_hfq": 619.3089,
-    "lower_hfq": 205.7511,
-    "mid_raw": 412.53,
-    "upper_raw": 619.3089,
-    "lower_raw": 205.7511,
-    "bandwidth": 1.0025,
+    "mid_hfq": 400.7275,
+    "upper_hfq": 596.7647,
+    "lower_hfq": 204.6903,
+    "mid_raw": 400.7275,
+    "upper_raw": 596.7647,
+    "lower_raw": 204.6903,
+    "bandwidth": 0.9784,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -3664,9 +3667,9 @@
     "squeeze": "PENDING"
    },
    "macd_60m": {
-    "dif": 0.7223,
-    "dea": 2.5856,
-    "hist": -3.7266,
+    "dif": 2.5657,
+    "dea": 2.2309,
+    "hist": 0.6695,
     "guard_state": "ABOVE_ZERO",
     "guard_label": "0轴之上"
    },
@@ -3699,10 +3702,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 1004,
+   "bars_60m_fed": 1008,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 15.5826,
+   "atr20_hfq": 15.9216,
    "ma5w_recovered": true
   },
   {
@@ -3714,26 +3717,26 @@
    "currency": "CNY",
    "stage": "S1(待核Q3)",
    "tv_symbol": "SZSE:301236",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 35.57,
-   "close_hfq": 81.6963,
-   "pct_chg_1d": -0.06,
+   "close_raw": 34.73,
+   "close_hfq": 79.767,
+   "pct_chg_1d": -2.36,
    "hfq_factor": 2.296776,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    82.2062,
-    86.2174,
-    82.2158,
-    80.0737,
-    79.9687,
-    82.5792,
-    85.6149,
-    91.8849
+    81.7101,
+    85.6662,
+    82.4072,
+    80.219,
+    79.9178,
+    82.399,
+    85.5615,
+    91.7603
    ],
    "weekly_bi_state": [
     -1,
@@ -3741,16 +3744,16 @@
    ],
    "daily_bi_state": [
     -1,
-    0
+    1
    ],
    "boll_1w": {
-    "mid_hfq": 82.816,
-    "upper_hfq": 94.2481,
-    "lower_hfq": 71.3839,
-    "mid_raw": 36.0575,
-    "upper_raw": 41.035,
-    "lower_raw": 31.08,
-    "bandwidth": 0.2761,
+    "mid_hfq": 82.4026,
+    "upper_hfq": 93.6463,
+    "lower_hfq": 71.1589,
+    "mid_raw": 35.8775,
+    "upper_raw": 40.7729,
+    "lower_raw": 30.9821,
+    "bandwidth": 0.2729,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -3761,9 +3764,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -1.091,
-    "dea": -1.2213,
-    "hist": 0.2606,
+    "dif": -1.2634,
+    "dea": -1.2,
+    "hist": -0.1267,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -3796,11 +3799,11 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 4624,
+   "bars_60m_fed": 4628,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 3.3835,
-   "ma5w_recovered": true
+   "atr20_hfq": 3.45,
+   "ma5w_recovered": false
   },
   {
    "code": "sz.000034",
@@ -3811,43 +3814,43 @@
    "currency": "CNY",
    "stage": "S1(待核Q3)",
    "tv_symbol": "SZSE:000034",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 24.36,
-   "close_hfq": 69.3937,
-   "pct_chg_1d": -0.33,
+   "close_raw": 23.29,
+   "close_hfq": 66.3456,
+   "pct_chg_1d": -4.39,
    "hfq_factor": 2.848674,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    69.7412,
-    73.7303,
-    67.4403,
-    64.8191,
-    63.3281,
-    65.0301,
-    68.6277,
-    71.9166
+    69.4507,
+    73.6207,
+    67.77,
+    65.0503,
+    63.2836,
+    64.9712,
+    68.5343,
+    71.8621
    ],
    "weekly_bi_state": [
     1,
-    1
+    0
    ],
    "daily_bi_state": [
     1,
     0
    ],
    "boll_1w": {
-    "mid_hfq": 65.2375,
-    "upper_hfq": 77.679,
-    "lower_hfq": 52.7959,
-    "mid_raw": 22.901,
-    "upper_raw": 27.2685,
-    "lower_raw": 18.5335,
-    "bandwidth": 0.3814,
+    "mid_hfq": 65.1221,
+    "upper_hfq": 77.4773,
+    "lower_hfq": 52.7669,
+    "mid_raw": 22.8605,
+    "upper_raw": 27.1977,
+    "lower_raw": 18.5233,
+    "bandwidth": 0.3794,
     "position": "中轨之上"
    },
    "boll_evidence": {
@@ -3858,9 +3861,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -0.7702,
-    "dea": -0.7972,
-    "hist": 0.0539,
+    "dif": -1.3281,
+    "dea": -1.0156,
+    "hist": -0.625,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -3893,10 +3896,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8280,
+   "bars_60m_fed": 8284,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 2.8907,
+   "atr20_hfq": 3.0346,
    "ma5w_recovered": true
   },
   {
@@ -3908,26 +3911,26 @@
    "currency": "CNY",
    "stage": "S1(待核Q3)",
    "tv_symbol": "SSE:600498",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 29.32,
-   "close_hfq": 75.0926,
-   "pct_chg_1d": -0.81,
+   "close_raw": 28.38,
+   "close_hfq": 72.6852,
+   "pct_chg_1d": -3.21,
    "hfq_factor": 2.56114,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    76.2503,
-    76.6845,
-    72.6278,
-    71.9778,
-    75.4135,
-    86.3153,
-    106.3283,
-    112.1677
+    75.359,
+    76.4658,
+    72.9059,
+    72.0916,
+    74.8221,
+    86.0037,
+    105.8736,
+    112.1277
    ],
    "weekly_bi_state": [
     -1,
@@ -3935,16 +3938,16 @@
    ],
    "daily_bi_state": [
     -1,
-    0
+    1
    ],
    "boll_1w": {
-    "mid_hfq": 87.1582,
-    "upper_hfq": 118.2149,
-    "lower_hfq": 56.1014,
-    "mid_raw": 34.031,
-    "upper_raw": 46.1571,
-    "lower_raw": 21.9049,
-    "bandwidth": 0.7127,
+    "mid_hfq": 86.555,
+    "upper_hfq": 118.2378,
+    "lower_hfq": 54.8722,
+    "mid_raw": 33.7955,
+    "upper_raw": 46.1661,
+    "lower_raw": 21.4249,
+    "bandwidth": 0.7321,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -3955,9 +3958,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -0.1831,
-    "dea": -0.0474,
-    "hist": -0.2715,
+    "dif": -0.6963,
+    "dea": -0.3262,
+    "hist": -0.7402,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -3990,10 +3993,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8300,
+   "bars_60m_fed": 8304,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 2.5018,
+   "atr20_hfq": 2.5247,
    "ma5w_recovered": true
   },
   {
@@ -4005,26 +4008,26 @@
    "currency": "CNY",
    "stage": "S2",
    "tv_symbol": "SSE:600183",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 66.68,
-   "close_hfq": 693.4538,
-   "pct_chg_1d": 3.25,
+   "close_raw": 65.43,
+   "close_hfq": 680.4541,
+   "pct_chg_1d": -1.87,
    "hfq_factor": 10.399727,
    "ma9_tier": 2,
    "ma9_values_hfq": [
-    672.3839,
-    707.7734,
-    687.8231,
-    708.775,
-    898.7652,
-    1118.3866,
-    1256.3206,
-    1049.3577
+    675.0047,
+    700.7736,
+    690.3685,
+    703.6822,
+    885.1699,
+    1109.6754,
+    1253.9941,
+    1049.1085
    ],
    "weekly_bi_state": [
     -1,
@@ -4032,16 +4035,16 @@
    ],
    "daily_bi_state": [
     1,
-    0
+    1
    ],
    "boll_1w": {
-    "mid_hfq": 1144.2872,
-    "upper_hfq": 1810.169,
-    "lower_hfq": 478.4053,
-    "mid_raw": 110.0305,
-    "upper_raw": 174.0593,
-    "lower_raw": 46.0017,
-    "bandwidth": 1.1638,
+    "mid_hfq": 1123.3785,
+    "upper_hfq": 1819.2673,
+    "lower_hfq": 427.4898,
+    "mid_raw": 108.02,
+    "upper_raw": 174.9341,
+    "lower_raw": 41.1059,
+    "bandwidth": 1.2389,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -4052,11 +4055,11 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -0.0153,
-    "dea": -5.8516,
-    "hist": 11.6728,
-    "guard_state": "BELOW_ZERO",
-    "guard_label": "0轴之下"
+    "dif": 0.5068,
+    "dea": -1.9142,
+    "hist": 4.8419,
+    "guard_state": "MIXED",
+    "guard_label": "0轴缠绕"
    },
    "latest_segment_60m": {
     "direction": 1,
@@ -4087,11 +4090,11 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8300,
+   "bars_60m_fed": 8304,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 26.2566,
-   "ma5w_recovered": false
+   "atr20_hfq": 25.6381,
+   "ma5w_recovered": true
   },
   {
    "code": "sz.002463",
@@ -4102,43 +4105,43 @@
    "currency": "CNY",
    "stage": "S2(贴线)",
    "tv_symbol": "SZSE:002463",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 82.63,
-   "close_hfq": 268.9557,
-   "pct_chg_1d": 3.9,
+   "close_raw": 81.65,
+   "close_hfq": 265.7659,
+   "pct_chg_1d": -1.19,
    "hfq_factor": 3.25494,
-   "ma9_tier": 3,
+   "ma9_tier": 2,
    "ma9_values_hfq": [
-    257.8824,
-    268.7128,
-    270.8033,
-    268.0472,
-    302.4313,
-    338.8056,
-    368.9829,
-    331.407
+    260.2585,
+    266.5621,
+    270.8885,
+    267.626,
+    299.922,
+    337.1884,
+    368.4845,
+    331.5316
    ],
    "weekly_bi_state": [
     -1,
     1
    ],
    "daily_bi_state": [
-    1,
-    1
+    -1,
+    0
    ],
    "boll_1w": {
-    "mid_hfq": 342.6134,
-    "upper_hfq": 460.879,
-    "lower_hfq": 224.3477,
-    "mid_raw": 105.2595,
-    "upper_raw": 141.5937,
-    "lower_raw": 68.9253,
-    "bandwidth": 0.6904,
+    "mid_hfq": 339.0166,
+    "upper_hfq": 461.9447,
+    "lower_hfq": 216.0886,
+    "mid_raw": 104.1545,
+    "upper_raw": 141.9211,
+    "lower_raw": 66.3879,
+    "bandwidth": 0.7252,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -4149,11 +4152,11 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": 1.2871,
-    "dea": -1.5034,
-    "hist": 5.581,
-    "guard_state": "MIXED",
-    "guard_label": "0轴缠绕"
+    "dif": 1.9918,
+    "dea": 0.5925,
+    "hist": 2.7986,
+    "guard_state": "ABOVE_ZERO",
+    "guard_label": "0轴之上"
    },
    "latest_segment_60m": {
     "direction": -1,
@@ -4184,10 +4187,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8300,
+   "bars_60m_fed": 8304,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 10.4826,
+   "atr20_hfq": 10.2428,
    "ma5w_recovered": false
   },
   {
@@ -4199,26 +4202,26 @@
    "currency": "CNY",
    "stage": "S2(贴线)",
    "tv_symbol": "SSE:601138",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 38.68,
-   "close_hfq": 46.6029,
-   "pct_chg_1d": 2.41,
+   "close_raw": 38.38,
+   "close_hfq": 46.2415,
+   "pct_chg_1d": -0.78,
    "hfq_factor": 1.204832,
    "ma9_tier": 2,
    "ma9_values_hfq": [
-    45.1812,
-    47.5075,
-    48.0711,
-    48.8765,
-    53.6665,
-    62.5438,
-    69.5355,
-    69.4983
+    45.5186,
+    46.9977,
+    48.1095,
+    48.6635,
+    53.171,
+    62.1404,
+    69.3149,
+    69.3813
    ],
    "weekly_bi_state": [
     -1,
@@ -4226,16 +4229,16 @@
    ],
    "daily_bi_state": [
     1,
-    1
+    0
    ],
    "boll_1w": {
-    "mid_hfq": 64.1971,
-    "upper_hfq": 89.475,
-    "lower_hfq": 38.9192,
-    "mid_raw": 53.283,
-    "upper_raw": 74.2634,
-    "lower_raw": 32.3026,
-    "bandwidth": 0.7875,
+    "mid_hfq": 63.1326,
+    "upper_hfq": 89.5276,
+    "lower_hfq": 36.7376,
+    "mid_raw": 52.3995,
+    "upper_raw": 74.3071,
+    "lower_raw": 30.4919,
+    "bandwidth": 0.8362,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -4246,11 +4249,11 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -0.0112,
-    "dea": -0.4323,
-    "hist": 0.8423,
-    "guard_state": "BELOW_ZERO",
-    "guard_label": "0轴之下"
+    "dif": 0.1184,
+    "dea": -0.1152,
+    "hist": 0.4671,
+    "guard_state": "MIXED",
+    "guard_label": "0轴缠绕"
    },
    "latest_segment_60m": {
     "direction": -1,
@@ -4281,10 +4284,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8280,
+   "bars_60m_fed": 8284,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 1.5466,
+   "atr20_hfq": 1.4946,
    "ma5w_recovered": false
   },
   {
@@ -4296,26 +4299,26 @@
    "currency": "CNY",
    "stage": "S2(贴线)",
    "tv_symbol": "SZSE:002156",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 42.63,
-   "close_hfq": 120.2373,
-   "pct_chg_1d": -0.37,
+   "close_raw": 42.3,
+   "close_hfq": 119.3066,
+   "pct_chg_1d": -0.77,
    "hfq_factor": 2.820486,
-   "ma9_tier": 2,
+   "ma9_tier": 1,
    "ma9_values_hfq": [
-    120.1189,
-    122.318,
-    118.7008,
-    120.682,
-    129.0095,
-    146.0894,
-    162.9851,
-    152.7501
+    119.9101,
+    121.9838,
+    118.4618,
+    120.7798,
+    128.0496,
+    145.3789,
+    162.6053,
+    152.8063
    ],
    "weekly_bi_state": [
     -1,
@@ -4326,13 +4329,13 @@
     1
    ],
    "boll_1w": {
-    "mid_hfq": 148.8145,
-    "upper_hfq": 198.4449,
-    "lower_hfq": 99.184,
-    "mid_raw": 52.762,
-    "upper_raw": 70.3584,
-    "lower_raw": 35.1656,
-    "bandwidth": 0.667,
+    "mid_hfq": 146.7795,
+    "upper_hfq": 197.7276,
+    "lower_hfq": 95.8314,
+    "mid_raw": 52.0405,
+    "upper_raw": 70.1041,
+    "lower_raw": 33.9769,
+    "bandwidth": 0.6942,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -4343,9 +4346,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -0.3043,
-    "dea": -0.3725,
-    "hist": 0.1365,
+    "dif": -0.3755,
+    "dea": -0.3265,
+    "hist": -0.098,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -4378,10 +4381,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8300,
+   "bars_60m_fed": 8304,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 3.6726,
+   "atr20_hfq": 3.6488,
    "ma5w_recovered": true
   },
   {
@@ -4393,26 +4396,26 @@
    "currency": "CNY",
    "stage": "S1",
    "tv_symbol": "SZSE:300394",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 154.2,
-   "close_hfq": 2149.335,
-   "pct_chg_1d": 0.88,
+   "close_raw": 151.0,
+   "close_hfq": 2104.7315,
+   "pct_chg_1d": -2.08,
    "hfq_factor": 13.938619,
    "ma9_tier": 5,
    "ma9_values_hfq": [
-    2025.7274,
-    2017.7009,
-    1938.2712,
-    1867.7421,
-    2309.7939,
-    2817.4639,
-    3171.8625,
-    3089.5314
+    2071.2509,
+    2015.5458,
+    1965.6971,
+    1871.5343,
+    2280.1604,
+    2805.052,
+    3163.2468,
+    3089.9199
    ],
    "weekly_bi_state": [
     -1,
@@ -4420,16 +4423,16 @@
    ],
    "daily_bi_state": [
     1,
-    0
+    1
    ],
    "boll_1w": {
-    "mid_hfq": 2863.0612,
-    "upper_hfq": 4527.7,
-    "lower_hfq": 1198.4224,
-    "mid_raw": 205.4049,
-    "upper_raw": 324.8313,
-    "lower_raw": 85.9786,
-    "bandwidth": 1.1628,
+    "mid_hfq": 2849.3372,
+    "upper_hfq": 4534.1101,
+    "lower_hfq": 1164.5643,
+    "mid_raw": 204.4203,
+    "upper_raw": 325.2912,
+    "lower_raw": 83.5495,
+    "bandwidth": 1.1826,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -4440,9 +4443,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": 57.0206,
-    "dea": 36.9878,
-    "hist": 40.0655,
+    "dif": 46.9815,
+    "dea": 45.657,
+    "hist": 2.649,
     "guard_state": "ABOVE_ZERO",
     "guard_label": "0轴之上"
    },
@@ -4475,10 +4478,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8280,
+   "bars_60m_fed": 8284,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 101.7666,
+   "atr20_hfq": 93.7556,
    "ma5w_recovered": true
   },
   {
@@ -4490,26 +4493,26 @@
    "currency": "CNY",
    "stage": "S1",
    "tv_symbol": "SZSE:002837",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 35.43,
-   "close_hfq": 514.8232,
-   "pct_chg_1d": 1.4,
+   "close_raw": 34.21,
+   "close_hfq": 497.0958,
+   "pct_chg_1d": -3.44,
    "hfq_factor": 14.530715,
-   "ma9_tier": 2,
+   "ma9_tier": 1,
    "ma9_values_hfq": [
-    507.2673,
-    525.956,
-    508.1806,
-    524.8281,
-    585.2761,
-    697.0286,
-    808.6009,
-    930.5908
+    505.6108,
+    522.2339,
+    507.8969,
+    523.0416,
+    579.1969,
+    693.4874,
+    804.2642,
+    927.606
    ],
    "weekly_bi_state": [
     -1,
@@ -4517,16 +4520,16 @@
    ],
    "daily_bi_state": [
     1,
-    0
+    1
    ],
    "boll_1w": {
-    "mid_hfq": 703.6644,
-    "upper_hfq": 1016.8654,
-    "lower_hfq": 390.4634,
-    "mid_raw": 48.426,
-    "upper_raw": 69.9804,
-    "lower_raw": 26.8716,
-    "bandwidth": 0.8902,
+    "mid_hfq": 694.0451,
+    "upper_hfq": 1019.9571,
+    "lower_hfq": 368.1331,
+    "mid_raw": 47.764,
+    "upper_raw": 70.1932,
+    "lower_raw": 25.3348,
+    "bandwidth": 0.9392,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -4537,9 +4540,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -1.7788,
-    "dea": -3.9771,
-    "hist": 4.3967,
+    "dif": -3.3463,
+    "dea": -3.1861,
+    "hist": -0.3203,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -4572,10 +4575,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8300,
+   "bars_60m_fed": 8304,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 14.8749,
+   "atr20_hfq": 15.2573,
    "ma5w_recovered": false
   },
   {
@@ -4587,43 +4590,43 @@
    "currency": "CNY",
    "stage": "S2",
    "tv_symbol": "SSE:688235",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 287.7,
-   "close_hfq": 287.7,
-   "pct_chg_1d": -0.5,
+   "close_raw": 289.68,
+   "close_hfq": 289.68,
+   "pct_chg_1d": 0.69,
    "hfq_factor": 1.0,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    290.21,
-    295.3046,
-    288.3457,
-    282.7229,
-    272.7876,
-    273.2846,
-    263.3434,
-    261.6494
+    289.746,
+    295.1638,
+    289.1262,
+    283.8756,
+    273.3636,
+    273.1762,
+    263.6053,
+    261.7398
    ],
    "weekly_bi_state": [
     -1,
     0
    ],
    "daily_bi_state": [
-    1,
-    1
+    -1,
+    0
    ],
    "boll_1w": {
-    "mid_hfq": 272.097,
-    "upper_hfq": 306.392,
-    "lower_hfq": 237.802,
-    "mid_raw": 272.097,
-    "upper_raw": 306.392,
-    "lower_raw": 237.802,
-    "bandwidth": 0.2521,
+    "mid_hfq": 273.7285,
+    "upper_hfq": 308.1094,
+    "lower_hfq": 239.3476,
+    "mid_raw": 273.7285,
+    "upper_raw": 308.1094,
+    "lower_raw": 239.3476,
+    "bandwidth": 0.2512,
     "position": "中轨之上"
    },
    "boll_evidence": {
@@ -4634,9 +4637,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -2.1504,
-    "dea": -1.7822,
-    "hist": -0.7364,
+    "dif": -1.7754,
+    "dea": -1.7935,
+    "hist": 0.0361,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -4669,10 +4672,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 4856,
+   "bars_60m_fed": 4860,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 3.8537,
+   "atr20_hfq": 3.4432,
    "ma5w_recovered": true
   },
   {
@@ -4684,26 +4687,26 @@
    "currency": "CNY",
    "stage": "S2",
    "tv_symbol": "SSE:600276",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 45.55,
-   "close_hfq": 2385.9635,
-   "pct_chg_1d": -5.3,
+   "close_raw": 45.6,
+   "close_hfq": 2388.5826,
+   "pct_chg_1d": 0.11,
    "hfq_factor": 52.381197,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    2508.9546,
-    2523.8067,
-    2515.5197,
-    2527.7625,
-    2494.2497,
-    2495.4226,
-    2574.2138,
-    2725.3261
+    2477.002,
+    2513.411,
+    2512.3269,
+    2523.002,
+    2494.9545,
+    2490.1138,
+    2572.1619,
+    2722.2399
    ],
    "weekly_bi_state": [
     -1,
@@ -4714,13 +4717,13 @@
     1
    ],
    "boll_1w": {
-    "mid_hfq": 2516.4713,
-    "upper_hfq": 2826.0831,
-    "lower_hfq": 2206.8594,
-    "mid_raw": 48.0415,
-    "upper_raw": 53.9522,
-    "lower_raw": 42.1308,
-    "bandwidth": 0.2461,
+    "mid_hfq": 2494.2616,
+    "upper_hfq": 2772.0167,
+    "lower_hfq": 2216.5066,
+    "mid_raw": 47.6175,
+    "upper_raw": 52.9201,
+    "lower_raw": 42.3149,
+    "bandwidth": 0.2227,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -4731,9 +4734,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -28.4156,
-    "dea": -11.432,
-    "hist": -33.9672,
+    "dif": -42.3037,
+    "dea": -27.6567,
+    "hist": -29.2939,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -4766,11 +4769,11 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8300,
+   "bars_60m_fed": 8304,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 25.9425,
-   "ma5w_recovered": true
+   "atr20_hfq": 24.1229,
+   "ma5w_recovered": false
   },
   {
    "code": "sz.002436",
@@ -4781,26 +4784,26 @@
    "currency": "CNY",
    "stage": "S0/S1",
    "tv_symbol": "SZSE:002436",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 30.2,
-   "close_hfq": 407.357,
-   "pct_chg_1d": -0.89,
+   "close_raw": 29.3,
+   "close_hfq": 395.2172,
+   "pct_chg_1d": -2.98,
    "hfq_factor": 13.488643,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    412.9683,
-    424.0414,
-    392.3011,
-    381.3557,
-    422.0106,
-    452.6698,
-    482.5771,
-    426.0329
+    409.4882,
+    422.7652,
+    394.5621,
+    381.7643,
+    418.5747,
+    451.9878,
+    482.2058,
+    426.5045
    ],
    "weekly_bi_state": [
     -1,
@@ -4811,13 +4814,13 @@
     0
    ],
    "boll_1w": {
-    "mid_hfq": 452.0584,
-    "upper_hfq": 601.6909,
-    "lower_hfq": 302.4258,
-    "mid_raw": 33.514,
-    "upper_raw": 44.6072,
-    "lower_raw": 22.4208,
-    "bandwidth": 0.662,
+    "mid_hfq": 453.2656,
+    "upper_hfq": 600.6376,
+    "lower_hfq": 305.8936,
+    "mid_raw": 33.6035,
+    "upper_raw": 44.5291,
+    "lower_raw": 22.6779,
+    "bandwidth": 0.6503,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -4828,9 +4831,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -2.5357,
-    "dea": -1.7971,
-    "hist": -1.4771,
+    "dif": -4.5352,
+    "dea": -2.9101,
+    "hist": -3.2501,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -4863,10 +4866,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8024,
+   "bars_60m_fed": 8028,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 16.3142,
+   "atr20_hfq": 16.6407,
    "ma5w_recovered": true
   },
   {
@@ -4878,26 +4881,26 @@
    "currency": "CNY",
    "stage": "防御底仓",
    "tv_symbol": "SSE:601598",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 7.19,
-   "close_hfq": 10.3517,
-   "pct_chg_1d": -2.18,
+   "close_raw": 7.25,
+   "close_hfq": 10.4381,
+   "pct_chg_1d": 0.83,
    "hfq_factor": 1.439741,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    10.4871,
-    10.4592,
-    10.3634,
-    10.3564,
-    10.0831,
-    9.7664,
-    9.1276,
-    8.7745
+    10.4986,
+    10.4625,
+    10.3579,
+    10.3611,
+    10.1016,
+    9.7811,
+    9.1415,
+    8.7837
    ],
    "weekly_bi_state": [
     1,
@@ -4908,13 +4911,13 @@
     0
    ],
    "boll_1w": {
-    "mid_hfq": 9.6643,
-    "upper_hfq": 10.7065,
-    "lower_hfq": 8.6222,
-    "mid_raw": 6.7126,
-    "upper_raw": 7.4364,
-    "lower_raw": 5.9887,
-    "bandwidth": 0.2157,
+    "mid_hfq": 9.725,
+    "upper_hfq": 10.7986,
+    "lower_hfq": 8.6515,
+    "mid_raw": 6.7547,
+    "upper_raw": 7.5003,
+    "lower_raw": 6.0091,
+    "bandwidth": 0.2208,
     "position": "中轨之上"
    },
    "boll_evidence": {
@@ -4925,9 +4928,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -0.0005,
-    "dea": 0.0356,
-    "hist": -0.0721,
+    "dif": -0.01,
+    "dea": 0.0113,
+    "hist": -0.0425,
     "guard_state": "MIXED",
     "guard_label": "0轴缠绕"
    },
@@ -4960,10 +4963,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 7676,
+   "bars_60m_fed": 7680,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 0.1341,
+   "atr20_hfq": 0.1175,
    "ma5w_recovered": true
   },
   {
@@ -4975,26 +4978,26 @@
    "currency": "CNY",
    "stage": "防御底仓",
    "tv_symbol": "SSE:601088",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "tushare+baostock",
-   "close_raw": 50.2,
-   "close_hfq": 140.9316,
-   "pct_chg_1d": -0.32,
+   "close_raw": 50.99,
+   "close_hfq": 143.1495,
+   "pct_chg_1d": 1.57,
    "hfq_factor": 2.807403,
-   "ma9_tier": 3,
+   "ma9_tier": 9,
    "ma9_values_hfq": [
-    140.6677,
-    139.9598,
-    141.5586,
-    141.0547,
-    139.6691,
-    135.2941,
-    129.3055,
-    125.7797
+    140.9765,
+    140.1801,
+    141.5813,
+    140.9845,
+    139.868,
+    135.5435,
+    129.4556,
+    125.9274
    ],
    "weekly_bi_state": [
     1,
@@ -5005,26 +5008,26 @@
     0
    ],
    "boll_1w": {
-    "mid_hfq": 134.2824,
-    "upper_hfq": 148.6449,
-    "lower_hfq": 119.92,
-    "mid_raw": 47.8316,
-    "upper_raw": 52.9475,
-    "lower_raw": 42.7156,
-    "bandwidth": 0.2139,
+    "mid_hfq": 135.1516,
+    "upper_hfq": 149.4511,
+    "lower_hfq": 120.8521,
+    "mid_raw": 48.1412,
+    "upper_raw": 53.2347,
+    "lower_raw": 43.0476,
+    "bandwidth": 0.2116,
     "position": "中轨之上"
    },
    "boll_evidence": {
     "E_BOLL_1": "MISSING",
     "E_BOLL_2": "VALID",
-    "E_BOLL_3": "MISSING",
+    "E_BOLL_3": "VALID",
     "overrun": "NORMAL",
-    "squeeze": "MISSING"
+    "squeeze": "VALID"
    },
    "macd_60m": {
-    "dif": 0.2506,
-    "dea": 0.2696,
-    "hist": -0.038,
+    "dif": 0.5364,
+    "dea": 0.3649,
+    "hist": 0.343,
     "guard_state": "ABOVE_ZERO",
     "guard_label": "0轴之上"
    },
@@ -5057,7 +5060,7 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 8260,
+   "bars_60m_fed": 8264,
    "radar_5d": [
     {
      "source": "L2",
@@ -5067,7 +5070,7 @@
      "emit_ts": "2026-12-17 15:00:00",
      "prov_state": "PROV",
      "invalid_px_raw": 37.1679,
-     "risk_space_pct": 25.96,
+     "risk_space_pct": 27.11,
      "zone_hi_raw": null,
      "k_final": null,
      "n27": null,
@@ -5075,8 +5078,8 @@
     }
    ],
    "n27_buy_today": [],
-   "atr20_hfq": 1.6283,
-   "ma5w_recovered": false
+   "atr20_hfq": 1.6017,
+   "ma5w_recovered": true
   },
   {
    "code": "hk.06160",
@@ -5087,56 +5090,56 @@
    "currency": "HKD",
    "stage": "S2",
    "tv_symbol": "HKEX:6160",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "yfinance",
-   "close_raw": 268.0,
-   "close_hfq": 268.0,
-   "pct_chg_1d": 0.45,
+   "close_raw": 273.8,
+   "close_hfq": 273.8,
+   "pct_chg_1d": 2.16,
    "hfq_factor": 1.0,
    "ma9_tier": 9,
    "ma9_values_hfq": [
-    266.88,
-    265.7077,
-    258.0381,
-    252.1647,
-    239.6727,
-    231.036,
-    212.0819,
-    203.5923
+    268.6,
+    266.6615,
+    259.5238,
+    253.7235,
+    240.5527,
+    231.6472,
+    212.6931,
+    203.9206
    ],
    "weekly_bi_state": [
     1,
-    1
+    0
    ],
    "daily_bi_state": [
     1,
     1
    ],
    "boll_1w": {
-    "mid_hfq": 226.63,
-    "upper_hfq": 265.7543,
-    "lower_hfq": 187.5057,
-    "mid_raw": 226.63,
-    "upper_raw": 265.7543,
-    "lower_raw": 187.5057,
-    "bandwidth": 0.3453,
+    "mid_hfq": 230.62,
+    "upper_hfq": 271.84,
+    "lower_hfq": 189.4,
+    "mid_raw": 230.62,
+    "upper_raw": 271.84,
+    "lower_raw": 189.4,
+    "bandwidth": 0.3575,
     "position": "上轨之上"
    },
    "boll_evidence": {
     "E_BOLL_1": "VALID",
     "E_BOLL_2": "VALID",
     "E_BOLL_3": "MISSING",
-    "overrun": "NORMAL",
+    "overrun": "OVER_UP",
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": 0.4512,
-    "dea": 0.2159,
-    "hist": 0.4707,
+    "dif": 2.0802,
+    "dea": 1.5653,
+    "hist": 1.0297,
     "guard_state": "ABOVE_ZERO",
     "guard_label": "0轴之上"
    },
@@ -5169,10 +5172,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 5033,
+   "bars_60m_fed": 5040,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 2.8,
+   "atr20_hfq": 2.7684,
    "ma5w_recovered": true
   },
   {
@@ -5184,43 +5187,43 @@
    "currency": "HKD",
    "stage": "S2",
    "tv_symbol": "HKEX:1801",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "yfinance",
-   "close_raw": 85.85,
-   "close_hfq": 85.85,
-   "pct_chg_1d": -1.44,
+   "close_raw": 86.2,
+   "close_hfq": 86.2,
+   "pct_chg_1d": 0.41,
    "hfq_factor": 1.0,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    88.57,
-    89.1923,
-    87.1,
-    86.3426,
-    87.3745,
-    92.0433,
-    89.0653,
-    87.6605
+    87.44,
+    88.9731,
+    87.1357,
+    86.5059,
+    87.1591,
+    91.9427,
+    89.1094,
+    87.6472
    ],
    "weekly_bi_state": [
     -1,
     0
    ],
    "daily_bi_state": [
-    -1,
-    1
+    1,
+    0
    ],
    "boll_1w": {
-    "mid_hfq": 91.8675,
-    "upper_hfq": 106.6502,
-    "lower_hfq": 77.0848,
-    "mid_raw": 91.8675,
-    "upper_raw": 106.6502,
-    "lower_raw": 77.0848,
-    "bandwidth": 0.3218,
+    "mid_hfq": 91.8425,
+    "upper_hfq": 106.6617,
+    "lower_hfq": 77.0233,
+    "mid_raw": 91.8425,
+    "upper_raw": 106.6617,
+    "lower_raw": 77.0233,
+    "bandwidth": 0.3227,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -5231,9 +5234,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -0.9595,
-    "dea": -1.017,
-    "hist": 0.115,
+    "dif": -0.6302,
+    "dea": -0.76,
+    "hist": 0.2596,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -5266,11 +5269,11 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 5035,
+   "bars_60m_fed": 5042,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 1.4816,
-   "ma5w_recovered": true
+   "atr20_hfq": 1.4263,
+   "ma5w_recovered": false
   },
   {
    "code": "hk.03692",
@@ -5281,26 +5284,26 @@
    "currency": "HKD",
    "stage": "S2",
    "tv_symbol": "HKEX:3692",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "yfinance",
-   "close_raw": 35.96,
-   "close_hfq": 38.3838,
-   "pct_chg_1d": 0.9,
+   "close_raw": 36.36,
+   "close_hfq": 38.8108,
+   "pct_chg_1d": 1.11,
    "hfq_factor": 1.067404,
    "ma9_tier": 9,
    "ma9_values_hfq": [
-    38.3198,
-    38.0176,
-    36.6282,
-    36.4883,
-    35.9172,
-    36.04,
-    34.9628,
-    36.3452
+    38.354,
+    38.1556,
+    36.8285,
+    36.6258,
+    35.9377,
+    36.0732,
+    34.9839,
+    36.324
    ],
    "weekly_bi_state": [
     -1,
@@ -5311,13 +5314,13 @@
     1
    ],
    "boll_1w": {
-    "mid_hfq": 35.7743,
-    "upper_hfq": 39.1037,
-    "lower_hfq": 32.4449,
-    "mid_raw": 33.5152,
-    "upper_raw": 36.6344,
-    "lower_raw": 30.396,
-    "bandwidth": 0.1861,
+    "mid_hfq": 36.0111,
+    "upper_hfq": 39.4934,
+    "lower_hfq": 32.5288,
+    "mid_raw": 33.7371,
+    "upper_raw": 36.9995,
+    "lower_raw": 30.4747,
+    "bandwidth": 0.1934,
     "position": "中轨之上"
    },
    "boll_evidence": {
@@ -5328,11 +5331,11 @@
     "squeeze": "VALID"
    },
    "macd_60m": {
-    "dif": 0.039,
-    "dea": -0.0153,
-    "hist": 0.1086,
-    "guard_state": "MIXED",
-    "guard_label": "0轴缠绕"
+    "dif": 0.2387,
+    "dea": 0.1984,
+    "hist": 0.0806,
+    "guard_state": "ABOVE_ZERO",
+    "guard_label": "0轴之上"
    },
    "latest_segment_60m": {
     "direction": -1,
@@ -5363,10 +5366,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 5035,
+   "bars_60m_fed": 5042,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 0.4955,
+   "atr20_hfq": 0.4472,
    "ma5w_recovered": true
   },
   {
@@ -5378,26 +5381,26 @@
    "currency": "HKD",
    "stage": "S1/S2",
    "tv_symbol": "HKEX:9926",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "yfinance",
-   "close_raw": 81.8,
-   "close_hfq": 81.8,
-   "pct_chg_1d": -0.06,
+   "close_raw": 85.15,
+   "close_hfq": 85.15,
+   "pct_chg_1d": 4.1,
    "hfq_factor": 1.0,
-   "ma9_tier": 1,
+   "ma9_tier": 2,
    "ma9_values_hfq": [
-    83.55,
-    85.2385,
-    74.419,
-    76.2868,
-    83.7873,
-    87.6225,
-    90.9094,
-    102.1159
+    83.22,
+    85.7885,
+    75.569,
+    76.4706,
+    83.3591,
+    87.4152,
+    90.7215,
+    101.9337
    ],
    "weekly_bi_state": [
     -1,
@@ -5408,13 +5411,13 @@
     1
    ],
    "boll_1w": {
-    "mid_hfq": 89.085,
-    "upper_hfq": 114.8071,
-    "lower_hfq": 63.3629,
-    "mid_raw": 89.085,
-    "upper_raw": 114.8071,
-    "lower_raw": 63.3629,
-    "bandwidth": 0.5775,
+    "mid_hfq": 88.645,
+    "upper_hfq": 114.3202,
+    "lower_hfq": 62.9698,
+    "mid_raw": 88.645,
+    "upper_raw": 114.3202,
+    "lower_raw": 62.9698,
+    "bandwidth": 0.5793,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -5425,11 +5428,11 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -0.8635,
-    "dea": -1.0721,
-    "hist": 0.4172,
-    "guard_state": "BELOW_ZERO",
-    "guard_label": "0轴之下"
+    "dif": 0.2595,
+    "dea": -0.2522,
+    "hist": 1.0234,
+    "guard_state": "MIXED",
+    "guard_label": "0轴缠绕"
    },
    "latest_segment_60m": {
     "direction": -1,
@@ -5460,10 +5463,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 5034,
+   "bars_60m_fed": 5041,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 2.8526,
+   "atr20_hfq": 3.0263,
    "ma5w_recovered": true
   },
   {
@@ -5475,26 +5478,26 @@
    "currency": "HKD",
    "stage": "S1/S2",
    "tv_symbol": "HKEX:6990",
-   "snapshot_date": "2026-12-17",
-   "last_bar_date": "2026-12-17",
+   "snapshot_date": "2026-12-18",
+   "last_bar_date": "2026-12-18",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "yfinance",
-   "close_raw": 448.4,
-   "close_hfq": 448.4,
-   "pct_chg_1d": -0.75,
+   "close_raw": 450.6,
+   "close_hfq": 450.6,
+   "pct_chg_1d": 0.49,
    "hfq_factor": 1.0,
    "ma9_tier": 1,
    "ma9_values_hfq": [
-    455.12,
-    447.4308,
-    434.3714,
-    438.2471,
-    444.96,
-    464.1202,
-    464.5243,
-    455.0734
+    451.96,
+    449.2769,
+    435.7333,
+    438.9882,
+    444.2982,
+    463.2787,
+    464.4396,
+    454.9627
    ],
    "weekly_bi_state": [
     -1,
@@ -5505,13 +5508,13 @@
     0
    ],
    "boll_1w": {
-    "mid_hfq": 467.845,
-    "upper_hfq": 541.5616,
-    "lower_hfq": 394.1284,
-    "mid_raw": 467.845,
-    "upper_raw": 541.5616,
-    "lower_raw": 394.1284,
-    "bandwidth": 0.3151,
+    "mid_hfq": 466.185,
+    "upper_hfq": 539.8849,
+    "lower_hfq": 392.4851,
+    "mid_raw": 466.185,
+    "upper_raw": 539.8849,
+    "lower_raw": 392.4851,
+    "bandwidth": 0.3162,
     "position": "中轨之下"
    },
    "boll_evidence": {
@@ -5522,9 +5525,9 @@
     "squeeze": "VALID"
    },
    "macd_60m": {
-    "dif": -1.3832,
-    "dea": -1.5688,
-    "hist": 0.3711,
+    "dif": -0.7802,
+    "dea": -0.8158,
+    "hist": 0.0712,
     "guard_state": "BELOW_ZERO",
     "guard_label": "0轴之下"
    },
@@ -5557,10 +5560,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 5025,
+   "bars_60m_fed": 5032,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 8.1053,
+   "atr20_hfq": 7.2211,
    "ma5w_recovered": true
   },
   {
@@ -5572,26 +5575,26 @@
    "currency": "USD",
    "stage": "S2",
    "tv_symbol": "NASDAQ:NVDA",
-   "snapshot_date": "2026-12-16",
-   "last_bar_date": "2026-12-16",
+   "snapshot_date": "2026-12-17",
+   "last_bar_date": "2026-12-17",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "yfinance",
-   "close_raw": 123.28,
-   "close_hfq": 124.0057,
-   "pct_chg_1d": 3.41,
+   "close_raw": 137.77,
+   "close_hfq": 138.581,
+   "pct_chg_1d": 11.75,
    "hfq_factor": 1.005887,
-   "ma9_tier": 1,
+   "ma9_tier": 3,
    "ma9_values_hfq": [
-    124.573,
-    136.3825,
-    141.7263,
-    158.4831,
-    183.8663,
-    198.4117,
-    201.9036,
-    198.0473
+    127.0274,
+    135.2577,
+    140.8908,
+    156.248,
+    182.2158,
+    197.443,
+    201.3676,
+    197.8546
    ],
    "weekly_bi_state": [
     -1,
@@ -5609,7 +5612,7 @@
     "upper_raw": 268.1376,
     "lower_raw": 127.42,
     "bandwidth": 0.7115,
-    "position": "下轨之下"
+    "position": "中轨之下"
    },
    "boll_evidence": {
     "E_BOLL_1": "PENDING",
@@ -5619,11 +5622,11 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": -1.5742,
-    "dea": -2.1473,
-    "hist": 1.1463,
-    "guard_state": "BELOW_ZERO",
-    "guard_label": "0轴之下"
+    "dif": 3.3721,
+    "dea": 1.3547,
+    "hist": 4.0348,
+    "guard_state": "ABOVE_ZERO",
+    "guard_label": "0轴之上"
    },
    "latest_segment_60m": {
     "direction": 1,
@@ -5654,10 +5657,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 5040,
+   "bars_60m_fed": 5047,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 7.3604,
+   "atr20_hfq": 7.8643,
    "ma5w_recovered": false
   },
   {
@@ -5669,26 +5672,26 @@
    "currency": "USD",
    "stage": "S2",
    "tv_symbol": "NASDAQ:AVGO",
-   "snapshot_date": "2026-12-16",
-   "last_bar_date": "2026-12-16",
+   "snapshot_date": "2026-12-17",
+   "last_bar_date": "2026-12-17",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "yfinance",
-   "close_raw": 360.68,
-   "close_hfq": 394.0188,
-   "pct_chg_1d": 3.07,
+   "close_raw": 389.05,
+   "close_hfq": 425.0111,
+   "pct_chg_1d": 7.87,
    "hfq_factor": 1.092433,
-   "ma9_tier": 7,
+   "ma9_tier": 9,
    "ma9_values_hfq": [
-    378.4647,
-    364.5886,
-    359.6269,
-    359.5631,
-    367.1288,
-    378.8873,
-    399.5284,
-    394.7072
+    392.97,
+    370.0298,
+    362.0953,
+    360.9785,
+    367.8808,
+    378.5651,
+    399.3487,
+    394.9464
    ],
    "weekly_bi_state": [
     -1,
@@ -5716,9 +5719,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": 6.3912,
-    "dea": 6.7375,
-    "hist": -0.6926,
+    "dif": 12.1225,
+    "dea": 10.1126,
+    "hist": 4.0199,
     "guard_state": "ABOVE_ZERO",
     "guard_label": "0轴之上"
    },
@@ -5751,10 +5754,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 5040,
+   "bars_60m_fed": 5047,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 11.923,
+   "atr20_hfq": 13.1287,
    "ma5w_recovered": true
   },
   {
@@ -5766,26 +5769,26 @@
    "currency": "USD",
    "stage": "S2",
    "tv_symbol": "NASDAQ:AMD",
-   "snapshot_date": "2026-12-16",
-   "last_bar_date": "2026-12-16",
+   "snapshot_date": "2026-12-17",
+   "last_bar_date": "2026-12-17",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "yfinance",
-   "close_raw": 454.45,
-   "close_hfq": 454.45,
-   "pct_chg_1d": 9.3,
+   "close_raw": 507.18,
+   "close_hfq": 507.18,
+   "pct_chg_1d": 11.6,
    "hfq_factor": 1.0,
-   "ma9_tier": 4,
+   "ma9_tier": 5,
    "ma9_values_hfq": [
-    421.294,
-    437.1362,
-    444.1524,
-    467.4032,
-    510.74,
-    512.827,
-    512.1986,
-    416.9177
+    441.24,
+    443.2438,
+    444.3319,
+    465.6609,
+    508.8385,
+    513.0994,
+    512.4741,
+    418.1348
    ],
    "weekly_bi_state": [
     -1,
@@ -5803,7 +5806,7 @@
     "upper_raw": 630.0048,
     "lower_raw": 379.2632,
     "bandwidth": 0.4969,
-    "position": "中轨之下"
+    "position": "中轨之上"
    },
    "boll_evidence": {
     "E_BOLL_1": "MISSING",
@@ -5813,9 +5816,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": 7.7829,
-    "dea": 3.4506,
-    "hist": 8.6646,
+    "dif": 21.8149,
+    "dea": 15.6833,
+    "hist": 12.2632,
     "guard_state": "ABOVE_ZERO",
     "guard_label": "0轴之上"
    },
@@ -5838,7 +5841,7 @@
     "zg_hfq": 584.73,
     "zd_raw": 492.0,
     "zg_raw": 584.73,
-    "position": "枢下",
+    "position": "枢内",
     "upgraded_9seg": false,
     "depth2_pivots_total": 0,
     "trend_state": "CONSOLIDATION"
@@ -5848,10 +5851,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 5040,
+   "bars_60m_fed": 5047,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 24.73,
+   "atr20_hfq": 25.35,
    "ma5w_recovered": false
   },
   {
@@ -5960,26 +5963,26 @@
    "currency": "USD",
    "stage": "S2",
    "tv_symbol": "NYSE:VRT",
-   "snapshot_date": "2026-12-16",
-   "last_bar_date": "2026-12-16",
+   "snapshot_date": "2026-12-17",
+   "last_bar_date": "2026-12-17",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "yfinance",
-   "close_raw": 181.13,
-   "close_hfq": 182.0683,
-   "pct_chg_1d": 7.67,
+   "close_raw": 190.33,
+   "close_hfq": 191.3159,
+   "pct_chg_1d": 5.08,
    "hfq_factor": 1.00518,
-   "ma9_tier": 2,
+   "ma9_tier": 4,
    "ma9_values_hfq": [
-    173.4298,
-    184.9354,
-    183.7855,
-    193.4529,
-    206.591,
-    227.5375,
-    256.1187,
-    260.1132
+    177.4243,
+    185.1356,
+    183.7884,
+    191.8133,
+    205.6616,
+    226.4328,
+    255.1637,
+    260.1981
    ],
    "weekly_bi_state": [
     -1,
@@ -6007,22 +6010,22 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": 1.3441,
-    "dea": -0.0245,
-    "hist": 2.7371,
-    "guard_state": "MIXED",
-    "guard_label": "0轴缠绕"
+    "dif": 4.736,
+    "dea": 3.4368,
+    "hist": 2.5984,
+    "guard_state": "ABOVE_ZERO",
+    "guard_label": "0轴之上"
    },
    "latest_segment_60m": {
-    "direction": -1,
-    "direction_label": "向下",
-    "start_px_hfq": 360.1156,
-    "end_px_hfq": 221.8908,
-    "start_px_raw": 358.2598,
-    "end_px_raw": 220.7473,
-    "start_t": "2026-06-29",
-    "end_t": "2026-07-30",
-    "seg_index": 18
+    "direction": 1,
+    "direction_label": "向上",
+    "start_px_hfq": 221.8908,
+    "end_px_hfq": 299.6008,
+    "start_px_raw": 220.7473,
+    "end_px_raw": 298.0569,
+    "start_t": "2026-08-06",
+    "end_t": "2026-08-12",
+    "seg_index": 19
    },
    "depth1_pivot": {
     "zs_index": 4,
@@ -6042,10 +6045,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 5039,
+   "bars_60m_fed": 5046,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 8.8765,
+   "atr20_hfq": 8.8614,
    "ma5w_recovered": false
   },
   {
@@ -6057,26 +6060,26 @@
    "currency": "USD",
    "stage": "S2(伴随扩产)",
    "tv_symbol": "NYSE:COHR",
-   "snapshot_date": "2026-12-16",
-   "last_bar_date": "2026-12-16",
+   "snapshot_date": "2026-12-17",
+   "last_bar_date": "2026-12-17",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "yfinance",
-   "close_raw": 258.98,
-   "close_hfq": 258.98,
-   "pct_chg_1d": 3.1,
+   "close_raw": 287.37,
+   "close_hfq": 287.37,
+   "pct_chg_1d": 10.96,
    "hfq_factor": 1.0,
-   "ma9_tier": 6,
+   "ma9_tier": 7,
    "ma9_values_hfq": [
-    251.462,
-    250.0769,
-    233.7567,
-    224.9868,
-    242.8233,
-    263.1962,
-    294.2088,
-    286.221
+    261.098,
+    253.5177,
+    237.4,
+    226.4618,
+    242.8153,
+    262.4291,
+    293.5824,
+    286.6642
    ],
    "weekly_bi_state": [
     -1,
@@ -6094,7 +6097,7 @@
     "upper_raw": 371.2133,
     "lower_raw": 164.9127,
     "bandwidth": 0.7696,
-    "position": "中轨之下"
+    "position": "中轨之上"
    },
    "boll_evidence": {
     "E_BOLL_1": "VALID",
@@ -6104,9 +6107,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": 1.9495,
-    "dea": 1.5851,
-    "hist": 0.7288,
+    "dif": 9.599,
+    "dea": 6.6412,
+    "hist": 5.9156,
     "guard_state": "ABOVE_ZERO",
     "guard_label": "0轴之上"
    },
@@ -6139,10 +6142,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 5037,
+   "bars_60m_fed": 5044,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 12.7768,
+   "atr20_hfq": 14.1605,
    "ma5w_recovered": true
   },
   {
@@ -6154,34 +6157,34 @@
    "currency": "USD",
    "stage": "S2(高估)",
    "tv_symbol": "NYSE:ANET",
-   "snapshot_date": "2026-12-16",
-   "last_bar_date": "2026-12-16",
+   "snapshot_date": "2026-12-17",
+   "last_bar_date": "2026-12-17",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "yfinance",
-   "close_raw": 204.11,
-   "close_hfq": 204.11,
-   "pct_chg_1d": 7.16,
+   "close_raw": 219.67,
+   "close_hfq": 219.67,
+   "pct_chg_1d": 7.62,
    "hfq_factor": 1.0,
    "ma9_tier": 9,
    "ma9_values_hfq": [
-    192.29,
-    193.4762,
-    187.5405,
-    185.0803,
-    188.9129,
-    191.8961,
-    183.7627,
-    167.8045
+    198.61,
+    196.3638,
+    189.1238,
+    186.1229,
+    189.2053,
+    191.9991,
+    184.2185,
+    168.2104
    ],
    "weekly_bi_state": [
     1,
     0
    ],
    "daily_bi_state": [
-    1,
-    1
+    -1,
+    0
    ],
    "boll_1w": {
     "mid_hfq": 189.4765,
@@ -6191,7 +6194,7 @@
     "upper_raw": 217.0526,
     "lower_raw": 161.9004,
     "bandwidth": 0.2911,
-    "position": "中轨之上"
+    "position": "上轨之上"
    },
    "boll_evidence": {
     "E_BOLL_1": "MISSING",
@@ -6201,9 +6204,9 @@
     "squeeze": "VALID"
    },
    "macd_60m": {
-    "dif": 2.9746,
-    "dea": 1.5939,
-    "hist": 2.7613,
+    "dif": 6.9182,
+    "dea": 5.1093,
+    "hist": 3.6178,
     "guard_state": "ABOVE_ZERO",
     "guard_label": "0轴之上"
    },
@@ -6236,10 +6239,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 5039,
+   "bars_60m_fed": 5046,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 6.6247,
+   "atr20_hfq": 7.2147,
    "ma5w_recovered": true
   },
   {
@@ -6251,26 +6254,26 @@
    "currency": "USD",
    "stage": "S2(高估)",
    "tv_symbol": "NASDAQ:LITE",
-   "snapshot_date": "2026-12-16",
-   "last_bar_date": "2026-12-16",
+   "snapshot_date": "2026-12-17",
+   "last_bar_date": "2026-12-17",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "yfinance",
-   "close_raw": 630.44,
-   "close_hfq": 630.44,
-   "pct_chg_1d": 7.72,
+   "close_raw": 699.42,
+   "close_hfq": 699.42,
+   "pct_chg_1d": 10.94,
    "hfq_factor": 1.0,
    "ma9_tier": 5,
    "ma9_values_hfq": [
-    583.63,
-    578.4,
-    554.6971,
-    589.5744,
-    724.0754,
-    794.591,
-    805.6344,
-    767.6036
+    612.994,
+    589.8369,
+    561.3376,
+    583.1006,
+    719.1328,
+    791.9725,
+    803.9158,
+    769.1821
    ],
    "weekly_bi_state": [
     -1,
@@ -6278,7 +6281,7 @@
    ],
    "daily_bi_state": [
     1,
-    1
+    0
    ],
    "boll_1w": {
     "mid_hfq": 792.2805,
@@ -6298,9 +6301,9 @@
     "squeeze": "MISSING"
    },
    "macd_60m": {
-    "dif": 12.4238,
-    "dea": 8.9353,
-    "hist": 6.9771,
+    "dif": 29.5779,
+    "dea": 22.523,
+    "hist": 14.1097,
     "guard_state": "ABOVE_ZERO",
     "guard_label": "0轴之上"
    },
@@ -6323,7 +6326,7 @@
     "zg_hfq": 808.8,
     "zd_raw": 642.37,
     "zg_raw": 808.8,
-    "position": "枢下",
+    "position": "枢内",
     "upgraded_9seg": false,
     "depth2_pivots_total": 1,
     "trend_state": "UPTREND"
@@ -6333,10 +6336,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 5045,
+   "bars_60m_fed": 5052,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 30.3563,
+   "atr20_hfq": 33.149,
    "ma5w_recovered": true
   },
   {
@@ -6348,26 +6351,26 @@
    "currency": "USD",
    "stage": "S3(预警/观察)",
    "tv_symbol": "NASDAQ:MU",
-   "snapshot_date": "2026-12-16",
-   "last_bar_date": "2026-12-16",
+   "snapshot_date": "2026-12-17",
+   "last_bar_date": "2026-12-17",
    "stale": false,
    "warmup": false,
    "warmup_reason": null,
    "data_source": "yfinance",
-   "close_raw": 801.79,
-   "close_hfq": 821.2146,
-   "pct_chg_1d": 7.87,
+   "close_raw": 859.81,
+   "close_hfq": 880.6402,
+   "pct_chg_1d": 7.24,
    "hfq_factor": 1.024227,
-   "ma9_tier": 5,
+   "ma9_tier": 6,
    "ma9_values_hfq": [
-    768.4198,
-    745.5818,
-    719.4767,
-    752.092,
-    845.363,
-    906.5275,
-    936.1142,
-    759.6216
+    799.1548,
+    758.9243,
+    726.6654,
+    749.8489,
+    841.543,
+    905.9367,
+    936.8898,
+    761.9369
    ],
    "weekly_bi_state": [
     -1,
@@ -6395,9 +6398,9 @@
     "squeeze": "VALID"
    },
    "macd_60m": {
-    "dif": 14.3235,
-    "dea": 11.857,
-    "hist": 4.933,
+    "dif": 25.9342,
+    "dea": 20.6926,
+    "hist": 10.4831,
     "guard_state": "ABOVE_ZERO",
     "guard_label": "0轴之上"
    },
@@ -6430,10 +6433,10 @@
    "struct_faults": 0,
    "struct_fault_recovered": 0,
    "l1_frozen": false,
-   "bars_60m_fed": 5043,
+   "bars_60m_fed": 5050,
    "radar_5d": [],
    "n27_buy_today": [],
-   "atr20_hfq": 45.2708,
+   "atr20_hfq": 47.599,
    "ma5w_recovered": true
   }
  ],
