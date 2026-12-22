@@ -1,6 +1,6 @@
 {
   "as_of": "2026-12-21",
-  "generated_at_utc": "2026-12-21T22:09:43Z",
+  "generated_at_utc": "2026-12-22T06:54:22Z",
   "source": "yfinance",
   "vix": {
     "vix": 17.0,
@@ -19,11 +19,11 @@
       "ticker": "SMH",
       "as_of": "2026-12-21",
       "close": 465.93,
-      "sma200": 528.57,
-      "vs_sma200_pct": -11.85,
-      "ret126_pct": -25.1,
-      "ret252_pct": 34.59,
-      "momentum_pct": 4.75,
+      "sma200": 527.18,
+      "vs_sma200_pct": -11.62,
+      "ret126_pct": -24.9,
+      "ret252_pct": 34.95,
+      "momentum_pct": 5.03,
       "eligible": false
     },
     {
@@ -41,11 +41,11 @@
       "ticker": "XLE",
       "as_of": "2026-12-21",
       "close": 60.55,
-      "sma200": 59.92,
-      "vs_sma200_pct": 1.06,
-      "ret126_pct": 11.84,
-      "ret252_pct": 41.12,
-      "momentum_pct": 26.48,
+      "sma200": 59.52,
+      "vs_sma200_pct": 1.73,
+      "ret126_pct": 12.59,
+      "ret252_pct": 42.06,
+      "momentum_pct": 27.33,
       "eligible": true
     },
     {
@@ -63,11 +63,11 @@
       "ticker": "PDBC",
       "as_of": "2026-12-21",
       "close": 10.84,
-      "sma200": 13.49,
-      "vs_sma200_pct": -19.66,
-      "ret126_pct": -10.67,
-      "ret252_pct": 11.05,
-      "momentum_pct": 0.19,
+      "sma200": 11.14,
+      "vs_sma200_pct": -2.69,
+      "ret126_pct": 8.29,
+      "ret252_pct": 34.62,
+      "momentum_pct": 21.46,
       "eligible": false
     }
   ],
