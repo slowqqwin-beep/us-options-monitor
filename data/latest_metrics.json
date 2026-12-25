@@ -1,10 +1,10 @@
 {
   "schema_version": "2.2_pozsar",
   "date": "2026-12-24",
-  "as_of": "2026-12-24 交易日 (抓取于 12-24 15:04 EST)",
-  "updated_at_utc": "2026-12-24T20:04:43Z",
-  "stress_score": 8,
-  "stress_score_raw": 8,
+  "as_of": "2026-12-24 交易日 (抓取于 12-25 01:40 EST)",
+  "updated_at_utc": "2026-12-25T06:40:47Z",
+  "stress_score": 7,
+  "stress_score_raw": 7,
   "stress_coverage": 100.0,
   "stress_missing": [],
   "liquidity_regime": "LOOSE",
@@ -34,12 +34,12 @@
     "vix_vxv": 0.79,
     "vix9d_vix": 0.79,
     "skew": 152.4,
-    "eq_pc": 0.53,
-    "total_pc": 0.72,
+    "eq_pc": 0.44,
+    "total_pc": 0.61,
     "index_pc": 0.74,
-    "gex": 85.0,
-    "dealer_gamma": 6.3,
-    "net_delta": 69,
+    "gex": 68.8,
+    "dealer_gamma": 5.1,
+    "net_delta": 56,
     "sofr_iorb": 2.0,
     "sofr99_tgcr": 10.0,
     "cp_tbill": 5.0,
@@ -271,10 +271,10 @@
     },
     {
       "date": "2026-12-24",
-      "stress_score": 8,
+      "stress_score": 7,
       "vix": 14.8,
       "vix_vxv": 0.79,
-      "gex": 85.0
+      "gex": 68.8
     }
   ],
   "sources": {
@@ -320,7 +320,7 @@
     "hy_oas": "2026-12-23",
     "srf_usage": "2026-12-24"
   },
-  "dealer_obs_date": "2026-12-23",
+  "dealer_obs_date": "2026-12-24",
   "stage3_state": {
     "rule_version": "v1_hysteresis",
     "active": false,
