@@ -1,13 +1,13 @@
 {
   "as_of": "2026-12-29",
-  "generated_at_utc": "2026-12-29T21:24:55Z",
+  "generated_at_utc": "2026-12-30T06:57:41Z",
   "source": "yfinance",
   "vix": {
-    "vix": 15.51,
+    "vix": 15.55,
     "vix_prev": 15.43,
-    "vix3m": 18.43,
-    "ratio": 0.8416,
-    "vix_ma5": 15.76,
+    "vix3m": 18.45,
+    "ratio": 0.8428,
+    "vix_ma5": 15.77,
     "light": "green",
     "right_pool_defensive": false
   },
@@ -19,11 +19,11 @@
       "ticker": "SMH",
       "as_of": "2026-12-29",
       "close": 444.03,
-      "sma200": 528.56,
-      "vs_sma200_pct": -15.99,
-      "ret126_pct": -32.12,
-      "ret252_pct": 21.69,
-      "momentum_pct": -5.22,
+      "sma200": 528.37,
+      "vs_sma200_pct": -15.96,
+      "ret126_pct": -32.1,
+      "ret252_pct": 21.73,
+      "momentum_pct": -5.18,
       "eligible": false
     },
     {
