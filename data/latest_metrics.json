@@ -1,31 +1,51 @@
 {
   "schema_version": "2.2_pozsar",
-  "date": "2026-12-30",
-  "as_of": "2026-12-30 交易日 (抓取于 12-31 01:59 EST)",
-  "updated_at_utc": "2026-12-31T06:59:40Z",
-  "stress_score": 17,
-  "stress_score_raw": 17,
+  "date": "2026-12-31",
+  "as_of": "2026-12-31 交易日 (抓取于 12-31 15:58 EST)",
+  "updated_at_utc": "2026-12-31T20:58:40Z",
+  "stress_score": 20,
+  "stress_score_raw": 20,
   "stress_coverage": 100.0,
   "stress_missing": [],
   "liquidity_regime": "NEUTRAL",
-  "srf_usage": 0.0,
+  "srf_usage": 20.5,
   "srf_stress_alert": false,
   "srf_detail": {
     "threshold": 10.0,
-    "days_over_in_lookback": 0,
+    "days_over_in_lookback": 1,
     "lookback_days": 2,
-    "consecutive_days": 0,
+    "consecutive_days": 1,
     "outside_window_days": 0,
     "latest_in_month_end_window": true,
-    "prev_in_month_end_window": false,
+    "prev_in_month_end_window": true,
     "consec_non_me_days": 0,
-    "max_5d": 0.001,
-    "max_5d_date": "2026-12-23",
+    "max_5d": 20.5,
+    "max_5d_date": "2026-12-31",
     "rule_version": "v2_c4_consec_non_me",
     "srf_scope": "NYFED_FULL_TOTAL_ACCEPTED",
     "baseline_review_note": "annual_review_for_10b_drift"
   },
   "metrics": {
+    "vixeq_vix": 2.36,
+    "dspx": 38.2,
+    "nvda": 134.9,
+    "vix": 17.9,
+    "vvix": 87.6,
+    "vix_vxv": 0.9,
+    "vix9d_vix": 0.87,
+    "skew": 149.1,
+    "eq_pc": 0.63,
+    "total_pc": 0.98,
+    "index_pc": 1.08,
+    "gex": 33.8,
+    "dealer_gamma": 2.5,
+    "net_delta": 28,
+    "sofr_iorb": 6.0,
+    "sofr99_tgcr": 10.0,
+    "cp_tbill": -4.0,
+    "hy_oas": 356.0
+  },
+  "prev_metrics": {
     "vixeq_vix": 2.45,
     "dspx": 37.6,
     "nvda": 136.7,
@@ -43,36 +63,9 @@
     "sofr_iorb": 6.0,
     "sofr99_tgcr": 10.0,
     "cp_tbill": -4.0,
-    "hy_oas": 351.0
-  },
-  "prev_metrics": {
-    "vixeq_vix": 2.54,
-    "dspx": 36.3,
-    "nvda": 140.1,
-    "vix": 15.6,
-    "vvix": 81.0,
-    "vix_vxv": 0.84,
-    "vix9d_vix": 0.84,
-    "skew": 149.9,
-    "eq_pc": 0.6,
-    "total_pc": 0.83,
-    "index_pc": 0.94,
-    "gex": 54.0,
-    "dealer_gamma": 4.0,
-    "net_delta": 44,
-    "sofr_iorb": 6.0,
-    "sofr99_tgcr": 10.0,
-    "cp_tbill": -4.0,
-    "hy_oas": 351.0
+    "hy_oas": 356.0
   },
   "history_30d": [
-    {
-      "date": "2026-11-18",
-      "stress_score": 41,
-      "vix": 24.6,
-      "vix_vxv": 1.01,
-      "gex": 14.9
-    },
     {
       "date": "2026-11-19",
       "stress_score": 61,
@@ -275,6 +268,13 @@
       "vix": 16.8,
       "vix_vxv": 0.88,
       "gex": 33.8
+    },
+    {
+      "date": "2026-12-31",
+      "stress_score": 20,
+      "vix": 17.9,
+      "vix_vxv": 0.9,
+      "gex": 33.8
     }
   ],
   "sources": {
@@ -311,14 +311,14 @@
     "RPONTTLD": "nyfed"
   },
   "pozsar_obs_dates": {
-    "sofr_iorb": "2026-12-29",
-    "sofr99_tgcr": "2026-12-29",
+    "sofr_iorb": "2026-12-30",
+    "sofr99_tgcr": "2026-12-30",
     "cp_tbill": {
       "cp": "2026-12-23",
       "tbill": "2026-12-29"
     },
-    "hy_oas": "2026-12-29",
-    "srf_usage": "2026-12-30"
+    "hy_oas": "2026-12-30",
+    "srf_usage": "2026-12-31"
   },
   "dealer_obs_date": "2026-12-30",
   "stage3_state": {
@@ -329,6 +329,6 @@
     "exit_ok": true,
     "unconfirmed_inversion": false,
     "prev_active": false,
-    "prev_date": "2026-12-29"
+    "prev_date": "2026-12-30"
   }
 }
