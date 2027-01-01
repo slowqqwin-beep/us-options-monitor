@@ -1,10 +1,10 @@
 {
   "schema_version": "2.2_pozsar",
   "date": "2026-12-31",
-  "as_of": "2026-12-31 交易日 (抓取于 12-31 15:58 EST)",
-  "updated_at_utc": "2026-12-31T20:58:40Z",
-  "stress_score": 20,
-  "stress_score_raw": 20,
+  "as_of": "2026-12-31 交易日 (抓取于 01-01 02:25 EST)",
+  "updated_at_utc": "2027-01-01T07:25:25Z",
+  "stress_score": 21,
+  "stress_score_raw": 21,
   "stress_coverage": 100.0,
   "stress_missing": [],
   "liquidity_regime": "NEUTRAL",
@@ -26,23 +26,23 @@
     "baseline_review_note": "annual_review_for_10b_drift"
   },
   "metrics": {
-    "vixeq_vix": 2.36,
+    "vixeq_vix": 2.38,
     "dspx": 38.2,
     "nvda": 134.9,
-    "vix": 17.9,
-    "vvix": 87.6,
-    "vix_vxv": 0.9,
-    "vix9d_vix": 0.87,
-    "skew": 149.1,
-    "eq_pc": 0.63,
-    "total_pc": 0.98,
-    "index_pc": 1.08,
-    "gex": 33.8,
-    "dealer_gamma": 2.5,
-    "net_delta": 28,
+    "vix": 17.7,
+    "vvix": 88.2,
+    "vix_vxv": 0.89,
+    "vix9d_vix": 0.86,
+    "skew": 148.2,
+    "eq_pc": 0.55,
+    "total_pc": 0.95,
+    "index_pc": 1.15,
+    "gex": 10.8,
+    "dealer_gamma": 0.8,
+    "net_delta": 9,
     "sofr_iorb": 6.0,
     "sofr99_tgcr": 10.0,
-    "cp_tbill": -4.0,
+    "cp_tbill": -3.0,
     "hy_oas": 356.0
   },
   "prev_metrics": {
@@ -62,7 +62,7 @@
     "net_delta": 28,
     "sofr_iorb": 6.0,
     "sofr99_tgcr": 10.0,
-    "cp_tbill": -4.0,
+    "cp_tbill": -3.0,
     "hy_oas": 356.0
   },
   "history_30d": [
@@ -271,10 +271,10 @@
     },
     {
       "date": "2026-12-31",
-      "stress_score": 20,
-      "vix": 17.9,
-      "vix_vxv": 0.9,
-      "gex": 33.8
+      "stress_score": 21,
+      "vix": 17.7,
+      "vix_vxv": 0.89,
+      "gex": 10.8
     }
   ],
   "sources": {
@@ -315,12 +315,12 @@
     "sofr99_tgcr": "2026-12-30",
     "cp_tbill": {
       "cp": "2026-12-23",
-      "tbill": "2026-12-29"
+      "tbill": "2026-12-30"
     },
     "hy_oas": "2026-12-30",
     "srf_usage": "2026-12-31"
   },
-  "dealer_obs_date": "2026-12-30",
+  "dealer_obs_date": "2026-12-31",
   "stage3_state": {
     "rule_version": "v1_hysteresis",
     "active": false,
